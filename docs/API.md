@@ -9,6 +9,8 @@ Query: `q`, `toon_inheems`, `toon_ingeburgerd`, `toon_exoot` (bool), `exclude_in
 
 Response: `{ "count": int, "items": [ { "naam", "wetenschappelijke_naam", "beplantingstype", "status_nl", "invasief", "standplaats_licht", "vocht", "bodem"?, "grondsoorten", "hoogte", "breedte", "winterhardheidszone", ... } ] }`
 
+Sinds dec 2026 additief per item (leeg waar onbekend; bron: content/soortkenmerken.yaml uit De Landschapswijzer LEU 2021, cultivars erven van de basissoort): `elementen` (vorm-ids/termen, " / "-gescheiden), `bloeitijd`, `verdraagt` (afzetten/knotten/snoeien/scheren/leivorm), `eetbaar` (ja/nee/leeg), `eetbaar_toelichting`. Eerder al additief: `nederlandse_naam`, `indigeniteit`, `ellenberg_*`.
+
 ## GET /advies/geo
 Query: `lat`, `lon` (verplicht) + dezelfde status/invasief-params als /api/plants.
 
@@ -45,7 +47,17 @@ Response (bestaande velden ongewijzigd):
   "aanbevolen_beplanting": [
     { "vorm": "Houtwal", "omschrijving": str, "waarom_hier": str, "voorbeeldsoorten": [str] }
   ],
-  "bronnen_status": { "fgr": "ok|leeg|fout", "bodem": "...", "gwt": "...", "ahn": "...", "gmm": "...", "nsn": "ok|leeg|fout|ontbreekt" }
+  "bronnen_status": { "fgr": "ok|leeg|fout", "bodem": "...", "gwt": "...", "ahn": "...", "gmm": "...", "nsn": "ok|leeg|fout|ontbreekt" },
+
+  // ── NIEUW dec 2026 (additief) ──
+  "stad_dorp": {                      // alleen gevuld op bebouwde locaties (FGR "Niet indeelbaar"
+    "titel": str, "intro": str,       //  of NSN "Antropogeen Element"; Noordzee uitgezonderd), anders null
+    "waarden": [ { "titel": str, "tekst": str } ],
+    "keuzecriteria": [str], "planttips": [str],
+    "doorverwijzing": str,            // één neutrale regel; nooit subsidie-inhoud
+    "bron": str,
+    "soortsuggesties": [ { "naam", "wetenschappelijke_naam", "hoogte", "standplaats_licht", "bloeitijd"? } ]
+  } | null
 }
 ```
 

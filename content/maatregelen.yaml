@@ -512,9 +512,11 @@ vormen:
       planten en dieren. De voorbeeldsoorten hieronder zijn struiken en grassen voor
       een enkele plek langs de rand; de oeverplanten zelf komen vanzelf.
     past_bij:
-      fgr: [laagveengebied, zeekleigebied, rivierengebied, hogere_zandgronden, afgesloten_zeearmen, getijdengebied]
+      # Bewust géén hogere_zandgronden/zand als brede ingang: op droge zandruggen
+      # zijn geen sloten. Natte zandplekken (beekdalen) matchen via de nsn-lijst.
+      fgr: [laagveengebied, zeekleigebied, rivierengebied, afgesloten_zeearmen, getijdengebied]
       vocht: [zeer_nat, nat, vochtig]
-      bodem: [veen, klei, zand]
+      bodem: [veen, klei]
       nsn: [laagveenvlakte, zeekleivlakte, meerbodem, rivierkom, petgaten, water, beekdal_zand_leem, beekdal_veen, restgeul, kreekbedding]
     voorbeeldsoorten:
       - "Ruwe smele (Deschampsia cespitosa)"
@@ -545,9 +547,13 @@ vormen:
       water- en oeverplanten. Houd opslag van wilg en els op de zuidoever kort, zodat de
       poel zon blijft houden. Zet geen vissen of dieren uit; amfibieën komen vanzelf.
     past_bij:
-      fgr: [hogere_zandgronden, rivierengebied, zeekleigebied, laagveengebied, heuvelland, afgesloten_zeearmen]
+      # Bewust géén hogere_zandgronden/heuvelland/zand als brede ingang: op droge
+      # ruggen en plateaus zonder nat plekje droogt een poel uit. De natte en
+      # leemhoudende plekken dáár (beekdalen, laagtes, pingoruïnes, plateaus met
+      # schijngrondwater) matchen gericht via de nsn-lijst hieronder.
+      fgr: [rivierengebied, zeekleigebied, laagveengebied, afgesloten_zeearmen]
       vocht: [zeer_nat, nat, vochtig]
-      bodem: [zand, klei, leem]
+      bodem: [klei]
       nsn: [dekzandvlakte, beekdal_zand_leem, beekdal, depressie_zand, depressie, pingoruine, rivierkom, zeekleivlakte, laagveenvlakte, grondmorene_plateau, overslaggronden, lossplateau]
     voorbeeldsoorten:
       - "Schietwilg (Salix alba)"
