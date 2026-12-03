@@ -46,11 +46,23 @@ Verrijken met Ellenberg (stap 3, vanuit de projectroot)
   values for European vascular plant species. Journal of Vegetation Science 34(1),
   e13168. https://doi.org/10.1111/jvs.13168
 
+Verrijken met soortkenmerken (stap 4, vanuit de projectroot)
+- .venv\Scripts\python.exe scripts\verrijk_kenmerken.py
+- Leest content\soortkenmerken.yaml (gecureerd uit De Landschapswijzer, Landschap
+  Erfgoed Utrecht, maart 2021; ca. 40 inheemse bomen en struiken).
+- Voegt de kolommen elementen, bloeitijd, verdraagt, eetbaar en eetbaar_toelichting
+  toe (lijsten gescheiden door " / "). Leeg als de soort niet in de bron staat.
+- Matcht op de wetenschappelijke naam (exact of via synoniem, daarna geslacht+soort:
+  cultivars erven de kenmerken van de soort).
+- Overschrijft data\treeebb_planten_allfields.csv (atomair, zonder .bak) en is
+  idempotent: gewoon opnieuw draaien mag altijd.
+
 BELANGRIJKE DRAAIVOLGORDE (na elke nieuwe scrape)
   1) treeebb_scraper_allfields.py
   2) verrijk_treeebb_met_sl2020.py   (zet nsr_status / status_nl)
   3) verrijk_ellenberg.py            (zet ellenberg_*)
-Stap 2 en 3 lezen en herschrijven dezelfde CSV, dus houd deze volgorde aan.
+  4) verrijk_kenmerken.py            (zet elementen / bloeitijd / verdraagt / eetbaar*)
+Stap 2 t/m 4 lezen en herschrijven dezelfde CSV, dus houd deze volgorde aan.
 
 Optioneel normaliseren (stap 4, vanuit de projectroot)
 - .venv\Scripts\python.exe scripts\normalize_treeebb_csv.py

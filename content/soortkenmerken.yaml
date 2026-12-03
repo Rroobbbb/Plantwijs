@@ -1,0 +1,384 @@
+# PlantWijs — kennislaag: soortkenmerken per inheemse boom- en struiksoort
+# Gelezen door scripts/verrijk_kenmerken.py, dat de kenmerken als kolommen
+# elementen / bloeitijd / verdraagt / eetbaar / eetbaar_toelichting in
+# data/treeebb_planten_allfields.csv zet (cultivars erven van de basissoort).
+meta:
+  bron: "De Landschapswijzer, Landschap Erfgoed Utrecht, maart 2021"
+  bron_paginas: "27-47 (soortbeschrijvingen en overzichtstabel bomen en struiken)"
+  toelichting: >-
+    Kenmerken uitsluitend overgenomen uit de genoemde bron; soorten die daar
+    niet in staan hebben (nog) geen kenmerken. Eetbaarheid is indicatief —
+    determinatie en eigen verantwoordelijkheid.
+  velden: >-
+    elementen: waar de bron de soort toepast ("Gebruik"). Vorm-id's uit
+    content/maatregelen.yaml waar dat 1-op-1 kan; overige termen (haag, bosje,
+    bosrand, randstruweel, bos, hakhout, ...) staan als vrije term. "(struweel)hagen"
+    in de bron levert zowel struweelhaag als haag op; "(geriefhout)bosjes" zowel
+    geriefbosje als bosje.
+    bloeitijd: zoals in de soortbeschrijving.
+    verdraagt: beheervormen uit "Beheer" (afzetten, knotten, snoeien, scheren, leivorm).
+    eetbaar: ja/nee alleen waar de bron er iets over zegt; anders weggelaten (leeg).
+    beheer_opmerking: nuance uit de bron die niet in de lijst past (niet geëxporteerd).
+  synoniemen: >-
+    Alleen voor het matchen op de dataset: Tilia x vulgaris staat in TreeEbb als
+    Tilia x europaea; Rhamnus catharticus als Rhamnus cathartica; Frangula alnus
+    noemt de bron ook Rhamnus frangula.
+
+soorten:
+  "Acer campestre":
+    nederlandse_naam: "Veldesdoorn"
+    pagina: 27
+    elementen: [haag, houtsingel, bosje, houtwal]
+    bloeitijd: "mei - juni"
+    verdraagt: [afzetten, snoeien]
+    beheer_opmerking: "Snoeien in najaar (tegen bloeden)."
+
+  "Alnus glutinosa":
+    nederlandse_naam: "Zwarte els"
+    pagina: 27
+    elementen: [houtkade, houtwal, houtsingel, geriefbosje, knotbomen]
+    bloeitijd: "februari - april"
+    verdraagt: [afzetten, knotten]
+
+  "Betula pendula":
+    nederlandse_naam: "Ruwe berk"
+    pagina: 27
+    elementen: [houtwal, geriefbosje, bosje, houtsingel, solitaire_boom]
+    bloeitijd: "april - mei"
+    verdraagt: [afzetten, knotten, snoeien]
+    beheer_opmerking: "Snoeien in najaar (tegen bloeden)."
+    eetbaar: ja
+    eetbaar_toelichting: "Van de bladeren kan thee worden getrokken; berkensap (in het voorjaar gewonnen) wordt gebruikt voor wijn."
+
+  "Betula pubescens":
+    nederlandse_naam: "Zachte berk"
+    pagina: 28
+    elementen: [houtwal, geriefbosje, bosje, houtsingel, solitaire_boom]
+    bloeitijd: "april - mei"
+    verdraagt: [afzetten, knotten, snoeien]
+    beheer_opmerking: "Snoeien in najaar (tegen bloeden)."
+    eetbaar: ja
+    eetbaar_toelichting: "Van de bladeren kan thee worden getrokken; berkensap (in het voorjaar gewonnen) wordt gebruikt voor wijn."
+
+  "Carpinus betulus":
+    nederlandse_naam: "Haagbeuk"
+    pagina: 29
+    elementen: [struweelhaag, houtwal, bosje]
+    bloeitijd: "april - mei"
+    verdraagt: [afzetten, snoeien]
+    beheer_opmerking: "Snoeien in najaar (tegen bloeden)."
+
+  "Cornus mas":
+    nederlandse_naam: "Gele kornoelje"
+    pagina: 29
+    elementen: [struweelhaag, haag, houtwal, bosje, bosrand]
+    bloeitijd: "februari - april"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: ja
+    eetbaar_toelichting: "Rode vruchten zijn wrang van smaak maar eetbaar en rijk aan vitamine C; worden wel tot compote verwerkt."
+
+  "Cornus sanguinea":
+    nederlandse_naam: "Rode kornoelje"
+    pagina: 29
+    elementen: [randstruweel, haag, houtwal, bosje, bosrand]
+    bloeitijd: "juni, soms ook najaar"
+    verdraagt: [afzetten, snoeien]
+
+  "Corylus avellana":
+    nederlandse_naam: "Hazelaar"
+    pagina: 30
+    elementen: [houtwal, struweelhaag, geriefbosje, bosje]
+    bloeitijd: "januari - maart"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: ja
+    eetbaar_toelichting: "Hazelnoten: vers te eten, te roosteren, hakken en raspen; na het oogsten het best in de dop drogen."
+
+  "Crataegus monogyna":
+    nederlandse_naam: "Eenstijlige meidoorn"
+    pagina: 30
+    elementen: [houtsingel, randstruweel, bosrand, vlechtheg, haag, knipheg]
+    bloeitijd: "mei - juni"
+    verdraagt: [afzetten, snoeien, scheren]
+    beheer_opmerking: "Kan goed tegen snoei, ook als geschoren haag. Waardplant voor bacterievuur (minder geliefd in fruitteeltgebieden)."
+    eetbaar: ja
+    eetbaar_toelichting: "Jonge aprilblaadjes eetbaar als groente; rode vruchten rauw of gekookt, ook voor jam en desserts."
+
+  "Euonymus europaeus":
+    nederlandse_naam: "Kardinaalsmuts"
+    pagina: 31
+    elementen: [bosrand, haag, struweelhaag, houtwal]
+    bloeitijd: "mei - juni"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: nee
+    eetbaar_toelichting: "Giftig: de oranje zaden in de vruchten zijn giftig voor mensen."
+
+  "Fagus sylvatica":
+    nederlandse_naam: "Beuk"
+    pagina: 31
+    elementen: [solitaire_boom, bomenrij_laan, houtwal, boomgroep, haag]
+    bloeitijd: "mei"
+    verdraagt: [afzetten, snoeien]
+    beheer_opmerking: "Grote snoeiwonden rotten makkelijk in. Op veengrond beter geschikt voor hagen dan de haagbeuk."
+    eetbaar: ja
+    eetbaar_toelichting: "Beukennootjes alleen geroosterd eetbaar (roosteren verwijdert de licht giftige stof trimethylamine)."
+
+  "Fraxinus excelsior":
+    nederlandse_naam: "Gewone es"
+    pagina: 32
+    elementen: [houtwal, struweelhaag, houtsingel, geriefbosje, bosje, hakhout, knotbomen, solitaire_boom]
+    bloeitijd: "april - mei"
+    verdraagt: [afzetten, knotten, snoeien]
+    beheer_opmerking: "Gevoelig voor nachtvorst en essentakkensterfte."
+
+  "Ilex aquifolium":
+    nederlandse_naam: "Hulst"
+    pagina: 33
+    elementen: [houtwal, haag, bosje]
+    bloeitijd: "mei - juni"
+    verdraagt: [snoeien]
+    beheer_opmerking: "Kan goed tegen snoeien, matig tegen afzetten."
+
+  "Ligustrum vulgare":
+    nederlandse_naam: "Gewone liguster"
+    pagina: 33
+    elementen: [bosrand, houtwal, haag]
+    bloeitijd: "juni - juli"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: nee
+    eetbaar_toelichting: "Giftig: de zwarte bessen zijn giftig voor mensen; voor sommige dieren (zoals geiten) zijn bessen en bladeren giftig."
+
+  "Populus tremula":
+    nederlandse_naam: "Esp"
+    pagina: 33
+    elementen: [bos, bosrand, haag, bomenrij_laan]
+    bloeitijd: "maart - april"
+    verdraagt: [afzetten, snoeien]
+
+  "Malus sylvestris":
+    nederlandse_naam: "Wilde appel"
+    pagina: 34
+    elementen: [solitaire_boom, houtwal, struweelhaag, haag, bosje]
+    bloeitijd: "half april - mei"
+    verdraagt: []
+    beheer_opmerking: "Beheer als opgaande boom."
+
+  "Mespilus germanica":
+    nederlandse_naam: "Wilde mispel"
+    pagina: 34
+    elementen: [houtwal, bosrand, struweelhaag, haag]
+    bloeitijd: "mei - juni"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: ja
+    eetbaar_toelichting: "Vruchten pas eetbaar als ze overrijp (beurs) zijn; vers te eten of tot jam of gelei te verwerken."
+
+  "Prunus avium":
+    nederlandse_naam: "Wilde kers"
+    pagina: 35
+    elementen: [houtwal, struweelhaag, bosje, bomenrij_laan, solitaire_boom]
+    bloeitijd: "april - mei"
+    verdraagt: [snoeien]
+    beheer_opmerking: "Kan goed tegen snoeien, matig tegen afzetten."
+    eetbaar: ja
+    eetbaar_toelichting: "De zoete kersen zijn eetbaar, maar bevatten weinig vruchtvlees."
+
+  "Prunus padus":
+    nederlandse_naam: "Gewone vogelkers"
+    pagina: 35
+    elementen: [houtwal, struweelhaag, bosje, solitaire_boom]
+    bloeitijd: "april - mei"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: ja
+    eetbaar_toelichting: "Van de rijpe vruchten kun je compote, sap of likeur maken."
+
+  "Prunus spinosa":
+    nederlandse_naam: "Sleedoorn"
+    pagina: 35
+    elementen: [houtwal, struweelhaag, bosje, houtsingel, vlechtheg]
+    bloeitijd: "april"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: ja
+    eetbaar_toelichting: "Kleine pruimen eetbaar maar zuur en wrang; best te plukken na de eerste vorst; voor gelei of brandewijn."
+
+  "Pyrus pyraster":
+    nederlandse_naam: "Wilde peer"
+    pagina: 36
+    elementen: [houtwal, struweelhaag, haag, bosje, solitaire_boom]
+    bloeitijd: "april - mei"
+    verdraagt: []
+    beheer_opmerking: "Beheer als opgaande boom."
+
+  "Quercus robur":
+    nederlandse_naam: "Zomereik"
+    pagina: 36
+    elementen: [solitaire_boom, houtwal, bomenrij_laan, knotbomen, bosje]
+    bloeitijd: "april - mei"
+    verdraagt: [afzetten, knotten]
+    beheer_opmerking: "Ook te beheren als solitaire boom."
+
+  "Quercus petraea":
+    nederlandse_naam: "Wintereik"
+    pagina: 37
+    elementen: [bos, houtwal]
+    bloeitijd: "mei"
+    verdraagt: [afzetten, knotten]
+    beheer_opmerking: "Ook te beheren als solitaire boom."
+    eetbaar: ja
+    eetbaar_toelichting: "Eikels bevatten giftige tannine die door roosteren wordt verwijderd; vroeger gegeten en tot eikelkoffie verwerkt."
+
+  "Rhamnus catharticus":
+    nederlandse_naam: "Wegedoorn"
+    pagina: 38
+    synoniemen: ["Rhamnus cathartica"]
+    elementen: [houtwal, struweelhaag, haag, bosje]
+    bloeitijd: "mei - juni"
+    verdraagt: [afzetten, snoeien]
+    beheer_opmerking: "Stoelt na afzetten minder goed uit."
+    eetbaar: nee
+    eetbaar_toelichting: "Giftig: de zwarte bessen zijn giftig."
+
+  "Frangula alnus":
+    nederlandse_naam: "Sporkehout"
+    pagina: 38
+    synoniemen: ["Rhamnus frangula"]
+    elementen: [houtwal, haag, bosje, bosrand]
+    bloeitijd: "mei - september"
+    verdraagt: [afzetten, snoeien]
+    beheer_opmerking: "Stoelt na afzetten makkelijk uit."
+    eetbaar: nee
+    eetbaar_toelichting: "Giftig: de bessen zijn giftig."
+
+  "Rosa canina":
+    nederlandse_naam: "Hondsroos"
+    pagina: 38
+    elementen: [bosrand, struweelhaag, houtsingel, houtwal, langs dijken en wegen]
+    bloeitijd: "juni"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: ja
+    eetbaar_toelichting: "Bladeren voor thee; bloemen als smaakmaker; rozenbottels (veel vitamine C) voor jam, gelei en siroop."
+
+  "Rosa rubiginosa":
+    nederlandse_naam: "Egelantier"
+    pagina: 39
+    elementen: [houtwal, struweelhaag, houtsingel, bosje]
+    bloeitijd: "juni - augustus"
+    verdraagt: [afzetten, snoeien]
+
+  "Salix alba":
+    nederlandse_naam: "Schietwilg"
+    pagina: 39
+    elementen: [knotbomen, houtsingel, solitaire_boom, struweelhaag, haag, bosje]
+    bloeitijd: "april - mei"
+    verdraagt: [knotten]
+    beheer_opmerking: "Gevoelig voor watermerkziekte."
+
+  "Salix aurita":
+    nederlandse_naam: "Geoorde wilg"
+    pagina: 40
+    elementen: [houtsingel, struweelhaag]
+    bloeitijd: "april - mei"
+    verdraagt: [afzetten]
+
+  "Salix caprea":
+    nederlandse_naam: "Boswilg"
+    pagina: 40
+    elementen: [bosje, bosrand, houtwal, houtsingel, struweelhaag, solitaire_boom]
+    bloeitijd: "maart - april"
+    verdraagt: [afzetten]
+
+  "Salix cinerea":
+    nederlandse_naam: "Grauwe wilg"
+    pagina: 41
+    elementen: [houtsingel, struweelhaag]
+    bloeitijd: "maart - april"
+    verdraagt: [afzetten]
+
+  "Salix fragilis":
+    nederlandse_naam: "Kraakwilg"
+    pagina: 41
+    elementen: [knotbomen, opgaande boom]
+    bloeitijd: "april - mei"
+    verdraagt: [knotten]
+
+  "Salix purpurea":
+    nederlandse_naam: "Bittere wilg"
+    pagina: 41
+    elementen: [griend, knotbomen, laagblijvende beplanting]
+    bloeitijd: "maart - april"
+    verdraagt: [afzetten, knotten]
+
+  "Salix triandra":
+    nederlandse_naam: "Amandelwilg"
+    pagina: 42
+    elementen: [griend]
+    bloeitijd: "april - mei"
+    verdraagt: [afzetten]
+
+  "Salix viminalis":
+    nederlandse_naam: "Katwilg"
+    pagina: 42
+    elementen: [griend]
+    bloeitijd: "maart - april"
+    verdraagt: [afzetten, knotten]
+
+  "Sambucus nigra":
+    nederlandse_naam: "Gewone vlier"
+    pagina: 42
+    elementen: [haag, solitaire_boom, bos, bosrand]
+    bloeitijd: "mei - juli"
+    verdraagt: [afzetten, snoeien]
+    beheer_opmerking: "Loopt na afzetten overmatig uit; vraagt veel onderhoud."
+    eetbaar: ja
+    eetbaar_toelichting: "Bloesem voor thee, wijn, sap, siroop of pannenkoekenbeslag; bessen als jam en sap. Let op: onrijpe bessen zijn giftig (sambunigrine)."
+
+  "Sorbus aucuparia":
+    nederlandse_naam: "Lijsterbes"
+    pagina: 43
+    elementen: [houtwal, bosje, struweelhaag, haag]
+    bloeitijd: "mei - juni"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: ja
+    eetbaar_toelichting: "Van de bessen (veel vitamine C) kun je gelei maken."
+
+  "Tilia cordata":
+    nederlandse_naam: "Winterlinde"
+    pagina: 43
+    elementen: [knotbomen, solitaire_boom, leiboom]
+    bloeitijd: "juni - juli"
+    verdraagt: [afzetten, knotten, snoeien, leivorm]
+    beheer_opmerking: "Laat zich gemakkelijk in vorm snoeien (knot- en leilinden); het hout rot snel in."
+    eetbaar: ja
+    eetbaar_toelichting: "Gedroogde bloemen voor lindebloesemthee (vroeger als geneesmiddel gebruikt)."
+
+  "Tilia platyphyllos":
+    nederlandse_naam: "Zomerlinde"
+    pagina: 44
+    elementen: [struweelhaag, haag, bomenrij_laan, leiboom, solitaire_boom, bosje, houtwal]
+    bloeitijd: "juni"
+    verdraagt: [afzetten, knotten, snoeien, leivorm]
+
+  "Tilia x vulgaris":
+    nederlandse_naam: "Hollandse linde"
+    pagina: 44
+    synoniemen: ["Tilia x europaea"]
+    elementen: [struweelhaag, haag, bomenrij_laan, leiboom, solitaire_boom, bosje, houtwal]
+    bloeitijd: "juni - juli"
+    verdraagt: [afzetten, knotten, snoeien, leivorm]
+    beheer_opmerking: "Laat zich gemakkelijk in vorm snoeien; het hout rot snel in."
+    eetbaar: ja
+    eetbaar_toelichting: "Gedroogde bloemen voor lindebloesemthee (vroeger als geneesmiddel gebruikt)."
+
+  "Ulmus laevis":
+    nederlandse_naam: "Fladderiep"
+    pagina: 45
+    elementen: [bosje, knotbomen, houtwal, struweelhaag, haag, bomenrij_laan, solitaire_boom]
+    bloeitijd: "maart - april"
+    verdraagt: [afzetten, knotten, snoeien]
+
+  "Viburnum opulus":
+    nederlandse_naam: "Gelderse roos"
+    pagina: 45
+    elementen: [struweelhaag, houtwal, bosje, bosrand]
+    bloeitijd: "mei - juni"
+    verdraagt: [afzetten, snoeien]
+    eetbaar: nee
+    eetbaar_toelichting: "Licht giftig: de meeste delen van de struik zijn licht giftig."

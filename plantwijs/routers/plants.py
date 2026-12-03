@@ -143,7 +143,9 @@ def api_plants(
         "ellenberg_l_min", "ellenberg_l_max", "ellenberg_f_min", "ellenberg_f_max",
         "ellenberg_t_min", "ellenberg_t_max", "ellenberg_n_min", "ellenberg_n_max",
         "ellenberg_r_min", "ellenberg_r_max", "ellenberg_s_min", "ellenberg_s_max",
-        "hoogte", "breedte", "winterhardheidszone", "grondsoorten", "ecowaarde"
+        "hoogte", "breedte", "winterhardheidszone", "grondsoorten", "ecowaarde",
+        # soortkenmerken (scripts/verrijk_kenmerken.py, bron: De Landschapswijzer 2021)
+        "elementen", "bloeitijd", "verdraagt", "eetbaar", "eetbaar_toelichting"
     ) if c in df.columns]
     items = df[cols].to_dict(orient="records")
     return JSONResponse(_clean({"count": int(len(df)), "items": items}))
