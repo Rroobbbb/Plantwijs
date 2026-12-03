@@ -1,0 +1,130 @@
+# Beplantingswijzer — Inspiratie uit "De Landschapswijzer" + plan landelijke dekking
+
+*3 december 2026. Aanleiding: De Landschapswijzer (Landschap Erfgoed Utrecht, maart 2021, i.o.v.
+Platform Kleine Landschapselementen provincie Utrecht; auteur Hein Pasman) + de vraag of de tool
+compleet is voor élke provincie. Analyse op basis van volledige lezing van het rapport (64 p.) en
+de huidige kennislaag (13 beplantingsvormen, 91 landschapsteksten, 49 NSN-typen, 1642 soorten).*
+
+## 0. Stand van zaken eerst
+
+- Laatste werk: 11 aug 2026 (31 geverifieerde SEO-artikelen klaargezet, indigeniteit-as in de dataset).
+- **De site is nooit live gegaan**: beplantingswijzer.nl toont een GoDaddy-"Launching Soon"-pagina en
+  op Render draait niets. De 31 artikelen en de hele tool wachten dus nog steeds op fase 1–3 van
+  docs/LIVEGANG.md. Dit blijft stap 0 — alles hieronder wordt pas zichtbaar als dít gebeurt.
+
+## 1. Wat De Landschapswijzer is — en waar wij al sterker zijn
+
+Het rapport is een provinciale publieksgids: 16 landschapselementen (beschrijving, soorten, beheer,
+"karakteristiek voor streek X"), een soortengids van ±40 inheemse bomen/struiken (groeiplaats,
+bloeitijd, gebruik per element, eetbaarheid, beheer), een hoogstamfruit-hoofdstuk en een hoofdstuk
+over bomen in stad en dorp.
+
+Waar wij al verder zijn: wij doen dit **per exacte locatie** (zes kaartlagen + soortfiltering +
+wortelbare diepte + rapport), landelijk in plaats van één provincie, met bronverificatie per claim.
+Rob's inschatting klopt: zelfde gedachtegoed, maar wij operationaliseren het. Het rapport bevestigt
+ook onze kernkeuzes (autochtoon/inheems eerst, gefaseerd beheer, element→landschap-koppeling).
+
+## 2. Wat we uit het rapport overnemen (geprioriteerd)
+
+### A. Nieuwe elementen voor de catalogus (nu 13 vormen)
+| Nieuw element | Streek/koppeling | Waarom |
+|---|---|---|
+| **Houtkade / tiendweg / zuwe** | veenweide (W-Utrecht, Groene Hart, ZH) | In het rapport mét beheer en soorten; klassiek veenweide-element dat wij missen |
+| **Poel / veedrinkput** | heel NL, nat (Gt I–IV); Zeeuwse *weel/drinkput*, Texelse *kolk* als streeknamen | Eerste niet-houtige vorm; koppelt perfect aan onze grondwater-data ("jouw plek is nat genoeg voor een poel") |
+| **Natuurvriendelijke oever** | overal langs sloten, m.n. veenweide/klei | Laagdrempelig, grote biodiversiteitswinst |
+| **Rietzoom/rietlandje** | nat veen/klei | Completeert de natte reeks |
+| **Leiboom** | erven + stad/dorp (leilinde als zonwering) | Klein, herkenbaar, past bij stad-en-dorpadvies |
+| **Boomgroep** | weiden/landgoederen | Gat tussen solitair en bosje (rapport: ≥3 bomen; >150 m² = bosje) |
+| **Vlechtheg / Maasheg** | rivierengebied NB/Limburg (Maasheggen, UNESCO) | Struweelhaag-variant met eigen verhaal en beheer (vlechten) |
+
+### B. Regionale element-varianten als nieuwe as
+Het rapport laat zien wat wij nog niet doen: één element heeft per streek een eigen naam, vorm en
+verhaal. Voorstel: veld `streeknamen`/variant-entries met harde regiokoppeling (NSN/FGR), zodat een
+klik in de Noardlike Fryske Wâlden "**dykswâl/elzensingel**" oplevert, op Texel "**tuunwal**" (zoden,
+geen beplanting — wel vermelden), op Goeree "**schurveling/zandwal**", in de Krimpenerwaard
+"**pestbosje/geriefbosje**", in Zuid-Limburg "**graft/holle weg**" (hebben we al). Dit is dé stap
+van "landelijk gemiddeld" naar "overal streekeigen".
+
+### C. Soortverrijking in de dataset (nieuwe kolommen, nieuw verrijk-script)
+Uit het rapport per soort beschikbaar (en elders verifieerbaar voor de rest van de inheemse set):
+- `elementen`: in welke vormen toepasbaar (houtwal, singel, knotboom, griend, haag …) → vormen-
+  kaartjes kunnen soorten dan dynamisch uit de dataset halen i.p.v. statische lijstjes
+- `bloeitijd` (maanden) → facet "vroege bloeiers voor bijen (feb–apr)"
+- `verdraagt`: knotten / afzetten / scheren / leivorm → facet "geschikt als knotboom"
+- `eetbaar` + giftig-waarschuwing → facet "eetbaar landschap" (sluit aan op agroforestry-trend)
+Bronnen: dit rapport (±40 srt), Ecopedia, Bomen en struiken van hier (Heg & Landschap), RCE.
+
+### D. Stad-en-dorp-adviesblok (grootste gebruikerswinst)
+Veel bezoekers klikken op hun eigen (stads)tuin en krijgen nu onze dunste fallback. Het rapport
+levert de complete inhoud: 6 waarden van stadsgroen, 10 keuzecriteria (kroongrootte, boomspiegel,
+allergie, ziektespreiding), 8 planttips (kabels/leidingen, afstand tot buren, bodemleven).
+Bouwen als volwaardige adviessectie wanneer de locatie bebouwd is ("Niet indeelbaar"/antropogeen)
++ soortsuggesties kleine tuin uit de dataset (hoogte/kroon + TreeEbb-veld "verharding").
+
+### E. Kleinere overnames
+- **Hoogstamfruit**: plantafstanden als bandbreedte per soort (bronnen verschillen: LEU appel 10–15,
+  kers 10–15, peer/pruim 8–10 vs. SLG appel ≥10, kers 12, peer/pruim 6) + boomkorf bij vee +
+  verwijzing naar hoogstambrigades per regio + streekrassen-alinea.
+- **Begrippenlijst** (afzetten, stobbe, autochtoon, drachtplant, gesteltak …): tooltips in de app +
+  gidspagina (ook SEO-waarde).
+- **Autochtoon ≠ alleen inheems**: alinea over autochtoon plantmateriaal (herkomst) in kennislaag,
+  advies "vraag naar autochtone herkomst (Rassenlijst)" bij aanplant.
+- **Bronnen toevoegen**: *Leestekens van het landschap* (Landschapsbeheer NL — landelijke
+  elementen-encyclopedie, dé sleutel voor §3), *Behoud groen erfgoed* (RCE 2019), *Bomen en
+  struiken van hier* (2014).
+- Beheer-cycli uit het rapport (houtwal/kade/singel 10–15 jr, knot 4–8 jr, hakgriend 4–6 jr,
+  struweelhaag 5–7 jr) vallen binnen onze reeds geverifieerde bandbreedtes → alleen vastleggen in
+  docs/VERIFICATIE_maatregelen.md, geen tekstwijziging nodig.
+
+## 3. Landelijke dekking: wat er echt nog mist
+
+Belangrijk om scherp te hebben: **de kaartbasis is al landelijk** (PDOK/FGR/BRO/AHN/GMM/BKNSN
+dekken heel Nederland; de 91 verhalen dekken alle FGR-regio's en alle 49 NSN-typen). De perceptie
+"vooral Gelderland" komt door de bronnen van de maatregelen-catalogus (SLG, Landschap Overijssel,
+Limburg). Wat per provincie ontbreekt zijn (1) element-varianten + streeknamen (§2A/B), (2) de
+provinciale landschapstypologieën als verrijking van de verhalen, (3) de subsidie-ingangen.
+
+### Per provincie: kernelement(en) die we missen + leidende documenten (te verifiëren bij uitvoering)
+| Provincie | Ontbrekend/te verrijken | Leidende documenten |
+|---|---|---|
+| Groningen | wierden-erfbeplanting (iep!), maren-oevers, grasdijken | Kwaliteitsgids Groningen; Landschapsbeheer Groningen |
+| Friesland | **dykswâlen + elzensingels NFW**, dobben (=poel-variant) | *Grutsk op 'e Romte* (prov. structuurvisie); NFW-beheerhandboek; LB Friesland |
+| Drenthe | strubben (verhaal), esrand-singels, dobben/pingoruïne-poelen | Kernkwaliteiten Drenthe; LB Drenthe |
+| Overijssel | ✓ goed gedekt; streeknamen aanscherpen | **Catalogus Gebiedskenmerken** (verordening!); Landschap Overijssel |
+| Flevoland | **erfsingel** (hét Flevolandse element), polderlanen | Landschapsvisie Flevoland; Het Flevolandschap |
+| Gelderland | ✓ basis; streekgidsen benutten | SLG (al gebruikt); Gelderse streekgidsen |
+| Utrecht | **houtkade/tiendweg/zuwe** (§2A) | **De Landschapswijzer (dit rapport)**; Kwaliteitsgids Utrechtse Landschappen |
+| Noord-Holland | **tuunwallen (Texel)**, strandwal-hagen | Leidraad Landschap & Cultuurhistorie; Landschap NH |
+| Zuid-Holland | **schurvelingen/zandwallen (Goeree)**, houtkaden, griendrestanten | Gebiedsprofielen ruimtelijke kwaliteit ZH |
+| Zeeland | **welen/drinkputten**, heggen op kreekruggen, elzenmeten | LB Zeeland / Poldernatuur; Handboek Zeeuwse landschapselementen |
+| Noord-Brabant | **Maasheggen/vlechtheggen**, bolle-akkerranden | Brabants Landschap (ErvenPlus); Maasheggen UNESCO-docs |
+| Limburg | ✓ graft/holle weg gedekt; vlechtheg delen met NB | IKL; Landschapskader N- en M-Limburg |
+| Landelijk | — | *Leestekens van het landschap*; Aanvalsplan Landschapselementen (10%-doel); RCE-kennisbank; BIJ12/ANLb (al in gebruik) |
+
+### Subsidiewegwijzer per provincie (nieuw, hoge praktische waarde)
+Het rapport verwijst Utrechtse bewoners naar Platform KLE + collectieven. Elke provincie heeft zo'n
+ingang (regelingen + agrarische collectieven + landschapsbeheer-organisatie). Voorstel: per
+provincie één geverifieerd blokje "subsidie & hulp in jouw provincie" in het advies + op de site
+(SEO-onderzoek 2026: "subsidie bomen planten" was de enige groeiende subsidieterm). Jaarlijks door
+een agent te actualiseren.
+
+## 4. Uitvoeringsplan (werkpakketten, elk met bronverificatie zoals in aug 2026)
+
+| WP | Inhoud | Raakt |
+|---|---|---|
+| U0 | **Livegang** (bestaat al: docs/LIVEGANG.md — Rob doet fase 1–3, ±1 uur) | — |
+| U1 | Catalogus-uitbreiding: 7 nieuwe vormen (§2A) + regiovarianten-as (§2B) + scoring/weging bijwerken + tests | content/maatregelen.yaml, services/advies.py, frontend "Wat kun jij doen" |
+| U2 | Provincieronde: per provincie de leidende documenten verifiëren en NSN/FGR-verhalen verrijken met streeknamen en ontbrekende koppelingen (3 agents × 4 provincies) | content/context_descriptions.yaml, docs/VERIFICATIE_* |
+| U3 | Soortverrijking: kolommen elementen/bloeitijd/verdraagt/eetbaar + verrijk-script + facetten in frontend en rapporten | data/, scripts/, static/ |
+| U4 | Stad-en-dorp-adviesblok (§2D) | content/, services/advies.py, frontend |
+| U5 | Subsidiewegwijzer per provincie (§3) + jaarlijkse actualisatie-taak | content/subsidies.yaml (nieuw), frontend, site/ |
+| U6 | Begrippenlijst + autochtoon-alinea + 3–4 nieuwe gidsartikelen (houtkade, poel aanleggen, eetbaar landschap, bomen in de stad) voor de bestaande publicatiepipeline | content/, site/ |
+
+Volgorde: U1 → U2 ∥ U3 → U4 ∥ U5 → U6. Alles via Opus-agents met de vaste brondiscipline
+(provinciale gidsen, LB-organisaties, RCE, WUR, Ecopedia — geen blogs), zoals vastgelegd in de
+bestaande verificatie-workflow.
+
+## 5. Bewust niet doen
+Geen rassen-database hoogstamfruit (verwijzen naar LEU/pomologische verenigingen), geen
+niet-groene erfgoed-elementen (terpen zelf, forten), geen poel-ontwerptool (wel het advies), geen
+aparte provincie-apps — alles blijft één tool op één kaart.
