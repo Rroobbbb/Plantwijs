@@ -662,17 +662,15 @@ a { color: var(--primary); }
 }
 
 /* ─────────────────────────── 12. Filters ─────────────────────────── */
-/* De drie keuzevragen staan naast elkaar zodra er ruimte is; de
-   invasieve-schakelaar en "Meer filters" blijven over de volle breedte. */
+/* De keuzevragen groeien mee in de beschikbare ruimte en breken alleen af
+   als het echt niet past; "Meer filters" houdt de volle breedte. */
 .filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px 22px; align-items: start;
+  display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: flex-start;
   background: var(--panel); border: 1px solid var(--border);
   border-radius: var(--r-lg); padding: 15px; box-shadow: var(--shadow-sm);
 }
-.filters > .switch,
-.filters > .more-filters { grid-column: 1 / -1; }
+.filters > .filter-group { flex: 1 1 230px; min-width: 0; }
+.filters > .more-filters { flex: 1 1 100%; }
 .filter-group { border: 0; padding: 0; margin: 0; min-width: 0; }
 .filter-group legend {
   padding: 0; margin-bottom: 7px;
@@ -1048,19 +1046,19 @@ a { color: var(--primary); }
 }
 
 /* ─────────────────────────── 17. Beplantingsplan-maker ─────────────────────────── */
+/* Vaste voet van het adviespaneel: altijd in beeld, inhoud scrollt erboven. */
 .plan-bar {
-  position: sticky; bottom: 0; z-index: 40;
-  margin: 6px calc(-1 * var(--scroll-pad, 0px)) 0;
-  padding: 12px 0 10px;
+  flex: none;
+  padding: 10px 16px 12px;
   background: var(--panel);
   border-top: 1px solid var(--border);
   box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, .45);
-  display: flex; flex-direction: column; gap: 5px;
+  display: flex; flex-direction: column; gap: 4px;
 }
 .btn-plan { width: 100%; padding: 12px 16px; font-size: .98rem; font-weight: 700; }
 .plan-bar-hint {
   margin: 0; text-align: center;
-  font-size: .78rem; color: var(--muted); line-height: 1.4;
+  font-size: .76rem; color: var(--muted); line-height: 1.4;
 }
 
 .doen-ook { grid-column: 1 / -1; margin-top: 2px; }
@@ -1084,7 +1082,54 @@ a { color: var(--primary); }
 }
 .doen-ook-sub { font-weight: 400; font-size: .8rem; color: var(--muted); }
 .doen-ook > .doen-grid { margin-top: 8px; }
-.doen-card-ook { background: var(--panel-soft); }
+.doen-card-ook { background: var(--panel-soft); padding: 12px 13px; }
+.doen-card-ook .doen-title { font-size: .9rem; }
+.doen-card-ook .doen-text { font-size: .83rem; margin-bottom: 0; }
+
+/* Wizard-rij: plaatje + naam + korte omschrijving, invoer rechts. */
+.plan-vorm-thumb {
+  width: 76px; height: 57px; flex: none;
+  border-radius: 9px; object-fit: cover;
+  background: var(--panel-soft); border: 1px solid var(--border);
+}
+.plan-row { align-items: flex-start; }
+.plan-row-main {
+  flex: 1 1 240px; min-width: 200px;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.plan-kort { margin: 0; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+
+/* Soorttegels in het resultaat: klik om een soort uit het plan te laten. */
+.plan-soorten {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px; margin: 9px 0 2px;
+}
+.plan-soort {
+  position: relative; display: flex; flex-direction: column; gap: 5px;
+  border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--panel); padding: 7px; cursor: pointer;
+  transition: opacity var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.plan-soort:hover { border-color: var(--primary); }
+.plan-soort.uit { opacity: .42; }
+.plan-soort.uit .plan-soort-foto { filter: grayscale(1); }
+.plan-soort-foto {
+  width: 100%; aspect-ratio: 4 / 3; border-radius: 7px; overflow: hidden;
+  background: var(--panel-soft); border: 1px solid var(--border);
+  display: grid; place-items: center;
+  font-weight: 750; font-size: 1.02rem; color: var(--primary);
+}
+/* Initialen als er (nog) geen soortfoto is; de foto bedekt ze anders. */
+.plan-soort-foto::before { content: attr(data-ini); grid-area: 1 / 1; }
+.plan-soort-foto img {
+  grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.plan-soort-naam { font-size: .73rem; font-weight: 600; line-height: 1.25; }
+.plan-soort-aantal { font-size: .79rem; font-weight: 750; color: var(--primary); }
+.plan-soort-check {
+  position: absolute; top: 6px; right: 6px; width: 15px; height: 15px;
+  accent-color: var(--primary);
+}
 
 /* Modal */
 body.plan-open { overflow: hidden; }

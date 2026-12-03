@@ -143,6 +143,9 @@ def test_api_plan_vormen(regels, client):
     singel = next(v for v in d["vormen"] if v["id"] == "houtsingel")
     assert singel["eenheid_label"] == "meter"
     assert singel["naam"] == "Houtsingel of erfsingel"
+    # één herkenbare zin uit maatregelen.yaml voor bij het plaatje
+    assert singel["kort"].startswith("Een houtsingel is")
+    assert singel["kort"].endswith(".")
 
 
 def test_api_plan_json_en_md(regels, client):

@@ -616,6 +616,57 @@ def _vormenblok(vormen: List[Dict[str, Any]], s: Dict[str, ParagraphStyle]) -> L
     return uit
 
 
+def _plan_data(plan_items: Optional[List[Tuple[str, Any]]]) -> Optional[Dict[str, Any]]:
+    """Het beplantingsplan via services.plan; None zonder items of bij een fout."""
+    if not plan_items:
+        return None
+    try:
+        from .plan import bereken  # lazy: alleen nodig mét een plan
+        plan = bereken(plan_items)
+        return plan if plan.get("vormen") else None
+    except Exception as e:  # extra sectie mag het rapport nooit slopen
+        print("[REPORT] beplantingsplan faalde:", e)
+        return None
+
+
+def _planblok(plan: Dict[str, Any], s: Dict[str, ParagraphStyle]) -> List[Any]:
+    uit: List[Any] = []
+    for v in plan.get("vormen") or []:
+        try:
+            h = float(v.get("hoeveelheid") or 0)
+            getal = f"{h:.0f}" if h.is_integer() else f"{h:.1f}"
+        except (TypeError, ValueError):
+            getal = _tekst(v.get("hoeveelheid"))
+        kop = Paragraph(
+            f'{_esc(_tekst(v.get("vorm")))} — {_esc(getal)} '
+            f'{_esc(_tekst(v.get("eenheid_label")))}', s["subkop"])
+        regels: List[Any] = [kop]
+        if v.get("aantal_planten"):
+            soorten = ", ".join(
+                f'{int(x.get("aantal") or 0)} × {_tekst(x.get("soort"))}'
+                for x in (v.get("soorten") or []) if _tekst(x.get("soort")))
+            regels.append(Paragraph(
+                f'<b>Benodigde planten: {int(v["aantal_planten"])}.</b> {_esc(soorten)}',
+                s["tekst"]))
+        uit.append(KeepTogether(regels))
+        for label, veld in (("Plantmateriaal", "materiaal"), ("Wanneer planten", "plantperiode"),
+                            ("Aanleg", "aanleg"), ("Beheer", "beheer")):
+            t = _tekst(v.get(veld))
+            if t:
+                uit.append(Paragraph(f"<b>{label}:</b> {_esc(t)}", s["klein"]))
+        bron = _tekst(v.get("bron"))
+        if bron:
+            uit.append(Paragraph(f"Bron: {_esc(bron)}", s["klein_muted"]))
+        uit.append(Spacer(1, 4))
+    if plan.get("totaal_planten"):
+        uit.append(Paragraph(
+            f'<b>Totaal benodigde planten: {int(plan["totaal_planten"])}</b>', s["tekst"]))
+    disclaimer = _tekst(plan.get("disclaimer"))
+    if disclaimer:
+        uit.append(Paragraph(_esc(disclaimer), s["klein_muted"]))
+    return uit
+
+
 def _stad_dorp_data(profiel: Dict[str, Optional[str]]) -> Optional[Dict[str, Any]]:
     """Het stad-en-dorp-blok via services.advies; None buiten bebouwd gebied of bij een fout."""
     try:
@@ -819,6 +870,7 @@ def maak_rapport(
     vocht: Optional[List[str]] = None,
     bodem: Optional[List[str]] = None,
     beplantingstype: Optional[List[str]] = None,
+    plan_items: Optional[List[Tuple[str, Any]]] = None,
 ) -> bytes:
     """Bouw het PDF-locatierapport en geef de bytes terug.
 
@@ -827,6 +879,8 @@ def maak_rapport(
         inheems_only, toon_*, exclude_invasief: statusfilters, zoals /api/plants.
         licht, vocht, bodem, beplantingstype: extra filters op de soortentabel.
             Vocht en bodem overschrijven de kaartwaarde van deze locatie.
+        plan_items: optionele (vorm-id, hoeveelheid)-paren; dan krijgt het
+            rapport een sectie "Jouw beplantingsplan" (erfadvies).
 
     Returns:
         De PDF als bytes. Faalt een bron, dan staat er "niet gevonden" in het
@@ -921,6 +975,16 @@ def maak_rapport(
             f"Hulp dichtbij: {_esc(org_weergave)} helpt bewoners en grondeigenaren"
             f"{_esc(waar)} met advies over aanleg en beheer van streekeigen beplanting.",
             s["tekst"]))
+
+    # 6a ── jouw beplantingsplan (erfadvies; alleen met meegegeven vormen)
+    plan_data = _plan_data(plan_items)
+    if plan_data:
+        story.extend(_sectie(
+            "Jouw beplantingsplan",
+            "Jouw keuze uit de beplantingsvormen, doorgerekend naar aantallen per "
+            "soort, plantmateriaal en beheer. De aantallen zijn indicatief; rond "
+            "ruim af en controleer de regels van gemeente en waterschap.", s))
+        story.extend(_planblok(plan_data, s))
 
     # 6b ── groen in stad en dorp (alleen op bebouwde plekken)
     stad = _stad_dorp_data(profiel)

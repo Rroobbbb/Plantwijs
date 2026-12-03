@@ -31,6 +31,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import yaml
 
 from ..config import CONTENT_DIR
+from .advies import _eerste_zin
 from .advies import _vormen as _maatregel_vormen
 
 PLAN_YAML_PATH = os.path.join(CONTENT_DIR, "plan_regels.yaml")
@@ -143,6 +144,8 @@ def invoer_opties() -> List[dict]:
         uit.append({
             "id": vid,
             "naam": _tekst(v.get("naam")) or vid,
+            # Eén herkenbare zin bij het plaatje in de planner.
+            "kort": _eerste_zin(v.get("omschrijving")),
             "eenheid": r["eenheid"],
             "eenheid_label": EENHEID_LABEL[r["eenheid"]],
             "invoer_label": r["invoer_label"] or f"hoeveelheid in {EENHEID_LABEL[r['eenheid']]}",

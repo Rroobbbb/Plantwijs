@@ -30,7 +30,6 @@ const COLUMNS = [
   { key: 'breedte', label: 'Breedte', filterable: false, standard: false, cls: 'cell-num' },
   { key: 'winterhardheidszone', label: 'Winterhardheid', filterable: true, whole: true, standard: false, cls: 'cell-num' },
   { key: 'grondsoorten', label: 'Grondsoorten', filterable: true, standard: false },
-  { key: 'invasief', label: 'Invasief', filterable: true, standard: false },
   { key: 'bloeitijd', label: 'Bloeitijd', filterable: false, standard: true },
   { key: 'eetbaar', label: 'Eetbaar', filterable: false, standard: false },
   { key: 'verdraagt', label: 'Beheer', filterable: true, standard: false },
@@ -138,7 +137,8 @@ function wireFilterForm() {
     state.filters.type = read('type');
     state.filters.vocht = read('vocht');
     state.filters.bodem = read('bodem');
-    state.filters.excludeInvasief = !!qs('#excludeInvasief')?.checked;
+    // Invasieve soorten worden altijd weggelaten; er is geen schakelaar meer.
+    state.filters.excludeInvasief = true;
     emit('filters');
   });
 

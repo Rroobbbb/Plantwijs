@@ -117,6 +117,12 @@ De beplantingsplan-maker: van "dit past hier" naar "dit ga ik aanleggen".
 Query: zelfde als /advies/geo, plus optioneel `licht`/`vocht`/`bodem`/`beplantingstype` filters.
 Response: `application/pdf` (attachment `beplantingswijzer_rapport.pdf`). Zolang WP4 niet klaar is: `501 {"error":"pdf_nog_niet_beschikbaar"}`.
 
+Sinds 3 dec 2026 ook optioneel, herhaalbaar: `vorm=<id>:<hoeveelheid>` (zelfde
+notatie als /api/plan). Dan wordt het rapport een volledig **erfadvies**: de
+sectie "Jouw beplantingsplan" (aantallen per soort, plantmateriaal,
+plantperiode, aanleg en beheer) komt tussen "Wat kun jij doen" en de
+soortenlijst te staan. De webplanner linkt hier rechtstreeks naartoe.
+
 ## GET /export/csv en /export/xlsx
 Ongewijzigd; zelfde query-params als /api/plants.
 

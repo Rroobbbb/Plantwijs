@@ -181,13 +181,16 @@ def test_rivierkom_toont_boomgaard_en_singel_als_ook_passend():
                        vocht="vochtig", gt_code="VIo", provincie="gelderland")
     top = [v["vorm"] for v in r["aanbevolen_beplanting"]]
     ook = [v["vorm"] for v in r["ook_passend"]]
-    for verwacht in ("Hoogstamboomgaard", "Houtsingel of erfsingel", "Struweelhaag"):
+    for verwacht in ("Hoogstamboomgaard", "Houtsingel of erfsingel", "Struweelhaag",
+                     "Knip- of scheerheg", "Bomenrij of laan"):
         assert verwacht in ook, (verwacht, ook)
     assert not set(top) & set(ook)  # nooit dubbel
-    assert len(ook) <= 5
+    assert len(ook) <= 12
     # de uitgesloten vormen blijven ook hier weg
     assert "Vlechtheg (Maasheggen)" not in ook
     assert "Griend" not in ook  # vocht-conflict (griend wil nat)
+    # en wat maar op één as matcht (score < 3) ook: houtwal hoort op zand
+    assert "Houtwal" not in ook
 
 
 def test_ook_passend_leeg_bij_kale_invoer():

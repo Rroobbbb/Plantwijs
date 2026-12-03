@@ -542,23 +542,29 @@ function renderWortelHtml(wortel) {
  * @param {unknown} list
  * @returns {string} lege string als er niets is.
  */
-function doenCardHtml(item, extraClass = '') {
+function doenCardHtml(item, extraClass = '', compact = false) {
   if (!item || typeof item !== 'object') return '';
   const vorm = text(item.vorm);
-  const omschrijving = text(item.omschrijving);
+  let omschrijving = text(item.omschrijving);
   const waarom = text(item.waarom_hier);
   const soorten = Array.isArray(item.voorbeeldsoorten)
     ? item.voorbeeldsoorten.map(text).filter(Boolean)
     : [];
   if (!vorm && !omschrijving) return '';
 
+  if (compact && omschrijving) {
+    // Alleen de eerste zin: de volledige uitleg staat in de planner.
+    const m = omschrijving.match(/^.*?[.!?](?=\s|$)/);
+    if (m) omschrijving = m[0];
+  }
+
   return `
     <article class="doen-card${extraClass ? ` ${extraClass}` : ''}">
       <h3 class="doen-title">${icon('trees', { size: 18 })}${esc(vorm || 'Beplantingsvorm')}</h3>
       ${omschrijving ? `<p class="doen-text">${esc(omschrijving)}</p>` : ''}
-      ${waarom ? `<p class="doen-why"><strong>Waarom hier</strong>${esc(waarom)}</p>` : ''}
+      ${!compact && waarom ? `<p class="doen-why"><strong>Waarom hier</strong>${esc(waarom)}</p>` : ''}
       ${
-        soorten.length
+        !compact && soorten.length
           ? `<div class="species-chips">${soorten
               .map((s) => `<span class="species-chip">${esc(s)}</span>`)
               .join('')}</div>`
@@ -583,12 +589,12 @@ function renderDoenHtml(list, ookList, provincieBlok) {
  */
 function renderOokHtml(list) {
   if (!Array.isArray(list) || !list.length) return '';
-  const cards = list.map((item) => doenCardHtml(item, 'doen-card-ook')).filter(Boolean);
+  const cards = list.map((item) => doenCardHtml(item, 'doen-card-ook', true)).filter(Boolean);
   if (!cards.length) return '';
   return `
-    <details class="doen-ook">
+    <details class="doen-ook" open>
       <summary>Past hier ook <span class="doen-ook-count">${cards.length}</span>
-        <span class="doen-ook-sub">vormen die kunnen, maar minder specifiek bij dit landschapstype horen</span>
+        <span class="doen-ook-sub">deze vormen kunnen ook; ze horen alleen minder specifiek bij dit landschapstype</span>
       </summary>
       <div class="doen-grid">${cards.join('')}</div>
     </details>`;

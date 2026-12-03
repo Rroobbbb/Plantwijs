@@ -28,8 +28,22 @@
 > alleen-advies), download als Markdown; losse filterchips; versleepbare
 > kaart/paneel-scheiding (desktop); soortentabel in een eigen scrollgebied met
 > vaste kop; `Cache-Control: no-cache` op /static tegen half-bijgewerkte
-> pagina's na een release. Testsuite: 382 groen.
-> Nog open: livegang (docs/LIVEGANG.md, actie eigenaar).
+> pagina's na een release.
+>
+> **U8b (vervolgfeedback, zelfde avond):** "Past hier ook" toont nu álle
+> passende vormen (cap 5 → 12, open uitgeklapt, compacte kaartjes — ook de
+> knip- of scheerheg dus); invasieve soorten altijd weggefilterd en de
+> UI-schakelaar weg (voetnoot onder de tabel); planknop als vaste paneelvoet;
+> filters als meegroeiende kolommen; planner-wizard met pictogram + korte
+> omschrijving per vorm (scripts/maak_vorm_placeholders.py →
+> static/assets/vormen/*.svg, placeholders tot er echte foto's zijn); in het
+> planresultaat zijn soorten aan/uit te klikken met automatische herverdeling
+> (tegels met initialen-fallback, foto's komen in static/assets/soorten/);
+> `/advies/pdf?vorm=id:hoeveelheid` maakt van het rapport een volledig
+> erfadvies mét beplantingsplan — de knop "Erfadvies-rapport (PDF)" in de
+> planner. Testsuite: 384 groen.
+> Nog open: livegang (docs/LIVEGANG.md, actie eigenaar); echte vorm- en
+> soortfoto's (rechtenvrij) ter vervanging van de placeholders.
 
 *3 december 2026. Aanleiding: De Landschapswijzer (Landschap Erfgoed Utrecht, maart 2021, i.o.v.
 Platform Kleine Landschapselementen provincie Utrecht; auteur Hein Pasman) + de vraag of de tool

@@ -154,6 +154,29 @@ def test_pdf_bevat_alle_secties(client: TestClient, monkeypatch):
     assert "52.07800, 5.89000" in tekst
     assert "pagina 1 van" in tekst
 
+
+def test_pdf_met_vormen_bevat_beplantingsplan(client: TestClient, monkeypatch):
+    """Erfadvies: met vorm-parameters krijgt het rapport het beplantingsplan."""
+    _mock_bronnen(monkeypatch)
+    _mock_tiles(monkeypatch)
+    tekst = _pdf_tekst(client.get("/advies/pdf", params=[
+        ("lat", "52.078"), ("lon", "5.89"),
+        ("vorm", "houtsingel:100"), ("vorm", "poel:150"),
+    ]).content)
+    assert "Jouw beplantingsplan" in tekst
+    assert "Houtsingel of erfsingel — 100 meter" in tekst
+    assert "Benodigde planten: 201" in tekst  # 100 m / 1,5 m × 3 rijen
+    assert "Poel of veedrinkpoel — 150" in tekst
+    assert "Totaal benodigde planten: 201" in tekst
+
+
+def test_pdf_zonder_vormen_heeft_geen_plansectie(client: TestClient, monkeypatch):
+    _mock_bronnen(monkeypatch)
+    _mock_tiles(monkeypatch)
+    tekst = _pdf_tekst(client.get("/advies/pdf",
+                                  params={"lat": 52.078, "lon": 5.89}).content)
+    assert "Jouw beplantingsplan" not in tekst
+
     # locatieprofiel met bronvermelding
     assert "Hogere zandgronden" in tekst
     assert "12.34 m t.o.v. NAP" in tekst

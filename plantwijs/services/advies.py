@@ -87,11 +87,13 @@ _LABEL_VORM = {"vocht": "de vochtklasse {}"}
 MAX_VORMEN = 5
 MIN_VORMEN = 3
 
-# "Past hier ook": vormen die net buiten de top-5 vallen maar wél passen
-# (minimaal fgr + vocht of een vergelijkbare dubbele treffer). Zo ziet een
-# bewoner in een rivierkom dat een hoogstamboomgaard of struweelhaag ook kan,
-# ook al horen de natte komvormen daar bovenaan.
-MAX_OOK_PASSEND = 5
+# "Past hier ook": álle vormen buiten de top-5 die serieus passen (minimaal
+# fgr + vocht of een vergelijkbare dubbele treffer) en nergens op zijn
+# uitgesloten. Zo ziet een bewoner in een rivierkom dat een hoogstamboomgaard,
+# knipheg of struweelhaag ook kan, ook al horen de natte komvormen bovenaan.
+# De regel is generiek en geldt op elke locatie; de limiet is alleen een
+# bovengrens voor de gekte (de catalogus telt 20 vormen).
+MAX_OOK_PASSEND = 12
 OOK_PASSEND_MIN_SCORE = 3
 
 _CACHE: Dict[str, Any] = {"data": None, "mtime": None, "path": None}

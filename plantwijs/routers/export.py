@@ -79,6 +79,10 @@ def advies_pdf(
     vocht: List[str] = Query(default=[]),
     bodem: List[str] = Query(default=[]),
     beplantingstype: List[str] = Query(default=[]),
+    vorm: List[str] = Query(
+        default=[],
+        description="Optioneel, herhaalbaar: `<vorm-id>:<hoeveelheid>` — neemt het "
+                    "beplantingsplan voor deze vormen op in het rapport (erfadvies)."),
 ):
     """PDF-locatierapport voor één punt (docs/API.md § GET /advies/pdf).
 
@@ -90,9 +94,19 @@ def advies_pdf(
     Worden er géén `toon_*`-parameters meegegeven, dan gebruikt het rapport de
     standaardkeuze van de website: inheems en ingeburgerd aan, exoot uit.
     Expliciete parameters winnen altijd.
+
+    Met één of meer `vorm`-parameters (zelfde notatie als /api/plan) wordt het
+    rapport een volledig erfadvies: het beplantingsplan met aantallen per
+    soort, plantmateriaal, plantperiode, aanleg en beheer komt er als eigen
+    sectie in te staan.
     """
     toon_inheems, toon_ingeburgerd, toon_exoot = rapport_status_defaults(
         toon_inheems, toon_ingeburgerd, toon_exoot)
+    plan_items = []
+    for ruw in vorm:
+        vid, _, hoeveelheid = str(ruw or "").partition(":")
+        if vid.strip():
+            plan_items.append((vid.strip(), hoeveelheid.strip() or "0"))
     pdf = maak_rapport(
         lat, lon,
         inheems_only=inheems_only,
@@ -104,6 +118,7 @@ def advies_pdf(
         vocht=vocht,
         bodem=bodem,
         beplantingstype=beplantingstype,
+        plan_items=plan_items,
     )
     return Response(
         content=pdf,

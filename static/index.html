@@ -241,15 +241,8 @@
             </div>
           </fieldset>
 
-          <label class="switch">
-            <input type="checkbox" id="excludeInvasief" checked>
-            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-            <span class="switch-label">
-              Invasieve soorten weglaten
-              <span class="hint">Soorten die zich hier zo sterk uitbreiden dat ze andere planten verdringen.</span>
-            </span>
-          </label>
-
+          <!-- Invasieve soorten worden altijd weggelaten (serverstandaard);
+               de tabel laat dat onderaan in een voetnootje weten. -->
           <details id="moreFilters" class="more-filters">
             <summary>Meer filters</summary>
             <p class="hint hint-block">
@@ -301,6 +294,10 @@
 
         <div id="tableEmpty" class="table-empty" hidden></div>
         <nav id="pager" class="pager" aria-label="Bladeren door de soortenlijst" hidden></nav>
+        <p class="hint">
+          Invasieve soorten — soorten die zich zo sterk uitbreiden dat ze andere
+          planten verdringen — laten we altijd weg uit de lijst.
+        </p>
       </section>
 
       <!-- f. Meenemen -->
@@ -320,17 +317,6 @@
         <p id="pdfNote" class="hint">Het PDF-rapport met kaartgegevens en landschapsverhaal is nog in de maak.</p>
       </section>
 
-      <!-- g. Beplantingsplan-maker (sticky knop; verschijnt zodra er advies is) -->
-      <div id="planBar" class="plan-bar" hidden>
-        <button id="btnPlan" class="btn btn-accent btn-plan" type="button">
-          Maak je beplantingsplan
-        </button>
-        <p class="plan-bar-hint">
-          Kies de vormen die je aanspreken en hoeveel je wilt aanleggen; wij rekenen
-          soorten, aantallen, aanplant en beheer voor je uit.
-        </p>
-      </div>
-
       <footer class="advice-foot">
         <p>
           Gegevens: PDOK / BRO (bodem, grondwatertrap, hoogte, geomorfologie),
@@ -344,6 +330,17 @@
           <a href="/legacy">Oude weergave</a>
         </p>
       </footer>
+    </div>
+
+    <!-- Vaste paneelvoet: de planknop blijft altijd in beeld, de inhoud
+         scrollt erboven (niet eronderdoor). Verschijnt zodra er advies is. -->
+    <div id="planBar" class="plan-bar" hidden>
+      <button id="btnPlan" class="btn btn-accent btn-plan" type="button">
+        Maak je beplantingsplan
+      </button>
+      <p class="plan-bar-hint">
+        Kies vormen en hoeveelheden; wij rekenen soorten, aantallen, aanplant en beheer uit.
+      </p>
     </div>
   </aside>
 </main>
