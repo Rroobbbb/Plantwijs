@@ -101,6 +101,11 @@
     </p>
   </section>
 
+  <!-- Versleepbare scheiding tussen kaart en paneel (alleen desktop) -->
+  <div id="paneSplitter" class="pane-splitter" role="separator" aria-orientation="vertical"
+       aria-label="Sleep om de kaart groter of kleiner te maken" tabindex="0"
+       title="Sleep om de kaart groter of kleiner te maken"></div>
+
   <!-- ───────────────────────── Adviespaneel ───────────────────────── -->
   <aside id="advies" class="advice-pane is-half" aria-label="Adviespaneel">
 
@@ -315,6 +320,17 @@
         <p id="pdfNote" class="hint">Het PDF-rapport met kaartgegevens en landschapsverhaal is nog in de maak.</p>
       </section>
 
+      <!-- g. Beplantingsplan-maker (sticky knop; verschijnt zodra er advies is) -->
+      <div id="planBar" class="plan-bar" hidden>
+        <button id="btnPlan" class="btn btn-accent btn-plan" type="button">
+          Maak je beplantingsplan
+        </button>
+        <p class="plan-bar-hint">
+          Kies de vormen die je aanspreken en hoeveel je wilt aanleggen; wij rekenen
+          soorten, aantallen, aanplant en beheer voor je uit.
+        </p>
+      </div>
+
       <footer class="advice-foot">
         <p>
           Gegevens: PDOK / BRO (bodem, grondwatertrap, hoogte, geomorfologie),
@@ -332,12 +348,28 @@
   </aside>
 </main>
 
+<!-- Beplantingsplan-maker (modal) -->
+<div id="planModal" class="plan-modal" role="dialog" aria-modal="true"
+     aria-labelledby="planModalTitle" hidden>
+  <div class="plan-backdrop" data-plan-close></div>
+  <div class="plan-dialog" role="document">
+    <header class="plan-head">
+      <h2 id="planModalTitle" class="plan-title">Jouw beplantingsplan</h2>
+      <button type="button" class="icon-btn plan-close" data-plan-close
+              aria-label="Planner sluiten">&times;</button>
+    </header>
+    <div id="planBody" class="plan-body"></div>
+  </div>
+</div>
+
 <!-- Zwevende popovers (buiten de scrollende container gehouden) -->
 <div id="popover" class="popover" role="dialog" aria-modal="false" hidden></div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="/static/js/main.js"></script>
+<!-- De versieparameter dwingt een verse main.js af bij wie de pagina al
+     eerder laadde; de overige modules revalideren via Cache-Control. -->
+<script type="module" src="/static/js/main.js?v=2026-12-03b"></script>
 </body>
 </html>

@@ -270,6 +270,15 @@ def _sectie_doen(data: Dict[str, Any]) -> List[str]:
         soorten = _lijst(vorm.get("voorbeeldsoorten"))
         if soorten:
             regels += [f"**Voorbeeldsoorten:** {'; '.join(soorten)}", ""]
+    ook = [_tekst(v.get("vorm")) for v in (data.get("ook_passend") or [])
+           if isinstance(v, dict) and _tekst(v.get("vorm"))]
+    if ook:
+        regels += [
+            f"**Past hier ook:** {', '.join(ook)}. Deze vormen passen bij de "
+            "omstandigheden van deze plek, maar horen minder specifiek bij dit "
+            "landschapstype dan de vormen hierboven.",
+            "",
+        ]
     regels += _doorverwijzing_provincie(data)
     return regels
 

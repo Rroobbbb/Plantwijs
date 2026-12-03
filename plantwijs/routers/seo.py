@@ -96,6 +96,11 @@ Download the full or filtered species list:
   {b}/export/csv?vocht=nat&bodem=veen
   {b}/export/xlsx
 
+Turn chosen planting forms into a concrete planting plan — plant counts per
+species, planting material, planting season, establishment and management
+advice (form ids and units via /api/plan/vormen):
+  {b}/api/plan?vorm=houtsingel:100&vorm=knotbomen:300&format=md
+
 Machine-readable description of every endpoint (OpenAPI 3):
   {b}/openapi.json
   {b}/docs

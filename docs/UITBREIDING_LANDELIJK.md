@@ -16,7 +16,19 @@
 > kregen daardoor hun natte vormen terug); per provincie één geverifieerde, neutrale
 > doorverwijzing naar de landschapsorganisatie (content/provincies.yaml — alle 12
 > live gecheckt, o.a. IKL Limburg vervangen door Het Limburgs Landschap); filters
-> in de soortenlijst staan in kolommen. Testsuite: 368 groen.
+> in de soortenlijst staan in kolommen.
+>
+> **U8 (zelfde avond) — beplantingsplan-maker + UI-ronde:** veld `ook_passend`
+> in /advies/geo ("Past hier ook": score ≥ 3, net buiten de top-5 — zo blijft de
+> hoogstamboomgaard zichtbaar in een rivierkom); planner (`/api/plan` +
+> `/api/plan/vormen`, sticky knop + wizard in de UI): per gekozen vorm en
+> hoeveelheid het aantal planten per soort, plantmateriaal, plantperiode,
+> aanleg- en beheeradvies, geverifieerd in content/plan_regels.yaml (LEU, SLG,
+> Landschapsbeheer Groningen, Landschap Overijssel; 12 vormen berekenbaar, 8
+> alleen-advies), download als Markdown; losse filterchips; versleepbare
+> kaart/paneel-scheiding (desktop); soortentabel in een eigen scrollgebied met
+> vaste kop; `Cache-Control: no-cache` op /static tegen half-bijgewerkte
+> pagina's na een release. Testsuite: 382 groen.
 > Nog open: livegang (docs/LIVEGANG.md, actie eigenaar).
 
 *3 december 2026. Aanleiding: De Landschapswijzer (Landschap Erfgoed Utrecht, maart 2021, i.o.v.

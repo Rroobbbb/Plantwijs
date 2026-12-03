@@ -13,6 +13,7 @@ from .config import APP_TITLE, STATIC_DIR, VERSION
 from .routers import advies as advies_router
 from .routers import export as export_router
 from .routers import pages as pages_router
+from .routers import plan as plan_router
 from .routers import plants as plants_router
 from .routers import seo as seo_router
 from .services.nsn import warm_nsn
@@ -55,8 +56,23 @@ def create_app() -> FastAPI:
     os.makedirs(STATIC_DIR, exist_ok=True)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
+    @app.middleware("http")
+    async def _static_altijd_revalideren(request, call_next):
+        """Statische bestanden: altijd bij de server navragen (goedkope 304).
+
+        Zonder Cache-Control gebruikt de browser een heuristiek en kan hij na
+        een release minutenlang een oude main.js naast een nieuwe app.css
+        draaien — een half-bijgewerkte pagina. `no-cache` betekent: wél
+        cachen, maar elke keer revalideren via ETag/Last-Modified.
+        """
+        response = await call_next(request)
+        if request.url.path.startswith("/static/"):
+            response.headers["Cache-Control"] = "no-cache"
+        return response
+
     app.include_router(plants_router.router)
     app.include_router(advies_router.router)
+    app.include_router(plan_router.router)
     app.include_router(export_router.router)
     app.include_router(seo_router.router)
     app.include_router(pages_router.router)

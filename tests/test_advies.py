@@ -24,8 +24,8 @@ from plantwijs.services.advies import verrijk_advies  # noqa: E402
 CONTRACT_VELDEN = {
     "fgr", "bodem", "bodem_bron", "gt_code", "vocht", "vocht_bron",
     "ahn", "ahn_bron", "gmm", "gmm_bron", "nsn", "advies", "elapsed_ms",
-    "landschap", "wortelbare_diepte", "aanbevolen_beplanting", "bronnen_status",
-    "provincie",
+    "landschap", "wortelbare_diepte", "aanbevolen_beplanting", "ook_passend",
+    "bronnen_status", "provincie",
 }
 LANDSCHAP_CATEGORIEEN = {"fgr", "nsn", "gmm", "bodem", "vocht"}
 BRONNEN = {"fgr", "bodem", "gwt", "ahn", "gmm", "nsn", "provincie"}
@@ -48,7 +48,8 @@ def test_volledige_input_vult_alle_blokken():
         fgr="Hogere zandgronden", nsn="Dekzandrug", gmm="Dekzandrug",
         bodem="zand", vocht="droog", gt_code="VIo",
     )
-    assert set(r) == {"landschap", "wortelbare_diepte", "aanbevolen_beplanting"}
+    assert set(r) == {"landschap", "wortelbare_diepte", "aanbevolen_beplanting",
+                      "ook_passend"}
 
     assert set(r["landschap"]) == LANDSCHAP_CATEGORIEEN
     for cat, blok in r["landschap"].items():

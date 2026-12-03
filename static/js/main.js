@@ -12,6 +12,7 @@ import { esc, qs, text, toast } from './dom.js';
 import { icon } from './icons.js';
 import { initMap } from './map.js';
 import { initPanel, locationLabel, renderAdvies, showError, showSkeletons, showStart } from './panel.js';
+import { initPlan, setPlanContext } from './plan.js';
 import { addSearchControl } from './search.js';
 import { initSheet } from './sheet.js';
 import { getTheme, hasThemePreference, on, setTheme, state } from './state.js';
@@ -35,6 +36,8 @@ function boot() {
   initPanel({ onRetry: retry });
   initTable();
   initTakeaway();
+  initPlan();
+  initSplitter();
 
   sheet = initSheet({
     pane: qs('#advies'),
@@ -96,6 +99,67 @@ function initTheme() {
   paint();
 }
 
+/* ───────────────────────── splitter kaart/paneel ───────────────────────── */
+
+/** Versleepbare scheiding tussen kaart en paneel (alleen desktopweergave). */
+function initSplitter() {
+  const splitter = qs('#paneSplitter');
+  const shell = qs('.app-shell');
+  if (!splitter || !shell) return;
+
+  const KEY = 'pw_map_share';
+  const klem = (p) => Math.min(72, Math.max(28, p));
+  const zet = (pct) => shell.style.setProperty('--map-share', `${pct}%`);
+  const bewaar = (pct) => {
+    try {
+      window.localStorage.setItem(KEY, pct.toFixed(1));
+    } catch (err) {
+      // privé-modus: niet onthouden is prima
+    }
+  };
+
+  const bewaard = Number.parseFloat((() => {
+    try { return window.localStorage.getItem(KEY) || ''; } catch (err) { return ''; }
+  })());
+  if (Number.isFinite(bewaard)) zet(klem(bewaard));
+
+  let actief = false;
+  let laatste = Number.isFinite(bewaard) ? klem(bewaard) : 55;
+
+  splitter.addEventListener('pointerdown', (ev) => {
+    actief = true;
+    splitter.classList.add('is-dragging');
+    splitter.setPointerCapture(ev.pointerId);
+    ev.preventDefault();
+  });
+  splitter.addEventListener('pointermove', (ev) => {
+    if (!actief) return;
+    const rect = shell.getBoundingClientRect();
+    if (!rect.width) return;
+    laatste = klem(((ev.clientX - rect.left) / rect.width) * 100);
+    zet(laatste);
+  });
+  const stop = () => {
+    if (!actief) return;
+    actief = false;
+    splitter.classList.remove('is-dragging');
+    bewaar(laatste);
+    if (mapApi) mapApi.invalidate();
+  };
+  splitter.addEventListener('pointerup', stop);
+  splitter.addEventListener('pointercancel', stop);
+
+  // Toetsenbord: pijltjes verschuiven de verdeling in stapjes van 3%.
+  splitter.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    ev.preventDefault();
+    laatste = klem(laatste + (ev.key === 'ArrowRight' ? 3 : -3));
+    zet(laatste);
+    bewaar(laatste);
+    if (mapApi) mapApi.invalidate();
+  });
+}
+
 /* ───────────────────────── kiezen van een plek ───────────────────────── */
 
 /**
@@ -124,6 +188,7 @@ async function selectPoint(lat, lon, label) {
 
   showSkeletons(state.point);
   showSkeleton();
+  setPlanContext(null);
   openSheetForResults(lat, lon);
 
   try {
@@ -138,6 +203,7 @@ async function selectPoint(lat, lon, label) {
 
     updateContextHints(state.context);
     renderAdvies(data, state.point);
+    setPlanContext(data);
     setSheetTitle(locationLabel(state.point, data));
     refreshTakeaway();
     loadSpecies();

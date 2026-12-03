@@ -173,6 +173,28 @@ def test_gelderse_rivierkom_krijgt_natte_komvormen():
     assert "Vlechtheg (Maasheggen)" not in namen
 
 
+def test_rivierkom_toont_boomgaard_en_singel_als_ook_passend():
+    """Vervolg Duiven (3 dec avond): de boomgaard hoort op de oeverwal en valt
+    terecht buiten de top-5 van de kom, maar moet zichtbaar blijven als
+    "past hier ook" — net als houtsingel en struweelhaag."""
+    r = verrijk_advies(fgr="Rivierengebied", nsn="Rivierkom", bodem="klei",
+                       vocht="vochtig", gt_code="VIo", provincie="gelderland")
+    top = [v["vorm"] for v in r["aanbevolen_beplanting"]]
+    ook = [v["vorm"] for v in r["ook_passend"]]
+    for verwacht in ("Hoogstamboomgaard", "Houtsingel of erfsingel", "Struweelhaag"):
+        assert verwacht in ook, (verwacht, ook)
+    assert not set(top) & set(ook)  # nooit dubbel
+    assert len(ook) <= 5
+    # de uitgesloten vormen blijven ook hier weg
+    assert "Vlechtheg (Maasheggen)" not in ook
+    assert "Griend" not in ook  # vocht-conflict (griend wil nat)
+
+
+def test_ook_passend_leeg_bij_kale_invoer():
+    r = verrijk_advies()
+    assert r["ook_passend"] == []
+
+
 def test_vlechtheg_niet_buiten_rivierengebied_op_veen():
     namen = _namen(fgr="Laagveengebied", nsn="Laagveenvlakte", bodem="veen",
                    vocht="zeer nat", provincie="noord-brabant")

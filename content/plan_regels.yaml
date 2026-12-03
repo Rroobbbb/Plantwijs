@@ -1,0 +1,416 @@
+# PlantWijs — rekenregels voor de beplantingsplan-maker
+#
+# Doel: per beplantingsvorm (id uit content/maatregelen.yaml) vastleggen hoe de
+# tool uit een ingevoerde lengte (m), oppervlakte (m2) of een aantal (stuks)
+# indicatieve plantaantallen, plantmateriaal en een korte aanleginstructie
+# afleidt.
+#
+# Bronnendiscipline:
+# - Elk getal voor rijen, plantafstand_m of planten_per_m2 is herleidbaar naar
+#   de bron in het veld `bron:` van die vorm. Geven de bronnen geen getal, dan
+#   ontbreekt het veld. Is er voor een vorm geen plantaantal te onderbouwen,
+#   dan staat er `advies_only: true` en alleen een aanlegtekst.
+# - Primaire bron: De Landschapswijzer (Landschap Erfgoed Utrecht, 2021), hierna
+#   "LEU", met paginanummer. LEU geeft alleen voor hoogstamfruit plantafstanden;
+#   voor de overige getallen zijn de informatiebladen van Stichting
+#   Landschapsbeheer Gelderland (SLG), Landschapsbeheer Groningen en de
+#   veelgestelde vragen van Landschap Overijssel gebruikt.
+# - `standaard`, `min` en `max` zijn invoergrenzen voor het formulier, geen
+#   brongetallen; waar een bron een minimum noemt (bv. minimaal aantal bomen)
+#   is dat aangehouden.
+# - Geen `mix:` opgenomen: geen van de bronnen noemt een soortverdeling in
+#   percentages (alleen "bijsoorten maximaal 5%" bij Landschap Overijssel).
+meta:
+  versie: "2026-12-03"
+  disclaimer: >-
+    Indicatieve aantallen op basis van gangbare plantafstanden; rond af naar
+    boven. Controleer de regels van gemeente en waterschap voordat je plant.
+
+vormen:
+  - id: houtwal
+    eenheid: m
+    invoer_label: "lengte van de houtwal in meters"
+    standaard: 50
+    min: 5
+    max: 2000
+    rijen: 3
+    plantafstand_m: 1.5
+    materiaal: "bosplantsoen, 2-jarig, 60-80 cm"
+    plantperiode: "half november tot half maart, niet bij vorst"
+    aanleg: >-
+      Plant op de wal minimaal drie rijen met 1,5 meter tussen de rijen en
+      tussen de planten in de rij. Zet boomvormers in de middelste rij en
+      struiken aan de randen; om de 10 tot 20 meter kan een boom doorgroeien.
+      Plant elke soort in groepjes van minstens 5 tot 7 stuks, zodat langzame
+      groeiers niet overgroeid raken. Maak de grond vooraf los en plant niet te
+      diep. Zet bij vee een raster op 2 meter afstand.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 4 Houtwal; Landschap Overijssel,
+      https://landschapoverijssel.nl/veelgestelde-vragen/houtwal (minimaal 3
+      plantrijen, 1,5 m); SLG informatieblad Houtsingel (geldt voor singel en
+      wal), https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Houtsingel.pdf
+
+  - id: houtsingel
+    eenheid: m
+    invoer_label: "lengte van de singel in meters"
+    standaard: 50
+    min: 5
+    max: 2000
+    rijen: 3
+    plantafstand_m: 1.5
+    materiaal: "bosplantsoen, 2-jarig, 60-80 cm"
+    plantperiode: "half november tot half maart, niet bij vorst"
+    aanleg: >-
+      Plant minimaal drie rijen met 1,5 meter tussen de rijen en tussen de
+      planten in de rij; met meer ruimte kun je extra rijen toevoegen. Zet
+      boomvormers in het midden en struiken aan de randen, en plant elke soort
+      in groepjes van minstens 5 tot 7 stuks. Frees de plantstrook of maak hem
+      op een andere manier los en plant niet te diep. Zet bij vee een raster op
+      2 meter afstand.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 6 (Hout)singel en p. 21 (meerrijige
+      houtsingels); SLG informatieblad Houtsingel,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Houtsingel.pdf
+      (1,50 x 1,50 m, 2-jarig 60-80 cm, half november tot half maart);
+      Landschap Overijssel, https://landschapoverijssel.nl/veelgestelde-vragen/houtsingel
+      (minimaal 3 plantrijen)
+
+  - id: struweelhaag
+    eenheid: m
+    invoer_label: "lengte van de struweelhaag in meters"
+    standaard: 50
+    min: 5
+    max: 2000
+    rijen: 2
+    plantafstand_m: 0.5
+    materiaal: "bosplantsoen, 2-jarig, 60-80 cm"
+    plantperiode: "half november tot half maart, niet bij vorst"
+    aanleg: >-
+      Plant twee rijen met 0,5 meter tussen de rijen en tussen de struiken in
+      de rij, overwegend doornige soorten zoals meidoorn, sleedoorn en
+      hondsroos. Je kunt een plantsleuf graven in plaats van de hele strook te
+      frezen. Plant niet te diep. Zet bij vee een raster op 1 tot 2 meter
+      afstand.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 15 Struweelhaag; Landschap Overijssel,
+      https://landschapoverijssel.nl/veelgestelde-vragen/struweelhaag
+      (minimaal 2 plantrijen, 0,5 m, 4 stuks per meter); SLG informatieblad
+      Struweelhaag,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_struweelhaag.pdf
+      (enkele of dubbele rij, 1 tot 2 stuks per meter per rij, 2-jarig 60-80 cm)
+
+  - id: knipheg
+    eenheid: m
+    invoer_label: "lengte van de heg in meters"
+    standaard: 20
+    min: 1
+    max: 1000
+    rijen: 1
+    plantafstand_m: 0.25
+    materiaal: "bosplantsoen, 3-jarig, 80-100 cm"
+    plantperiode: "half november tot half maart, niet bij vorst"
+    aanleg: >-
+      Voor een dichte knip- of scheerheg is één rij voldoende, met vier
+      planten per strekkende meter. Graaf een sleuf langs een gespannen lijn en
+      zet de planten met goed uitgespreide wortels. Knip de heg altijd in
+      A-vorm, onder breder dan boven, zodat ook de onderkant licht krijgt. Zet
+      bij vee een raster op 1 meter afstand.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 14 Knip- en scheerheg (A-vorm);
+      Landschapsbeheer Groningen, instructieblad Haag,
+      https://landschapsbeheergroningen.nl/media/1753/plantinstructie_haag_web.pdf
+      (één rij, vier stuks per strekkende meter, 3-jarig 80-100 cm, half
+      november tot half maart)
+
+  - id: bomenrij_laan
+    eenheid: m
+    invoer_label: "lengte van de bomenrij in meters (bij een laan: tel beide zijden op)"
+    standaard: 100
+    min: 50
+    max: 5000
+    rijen: 1
+    plantafstand_m: 10
+    aanleg: >-
+      Plant de bomen minimaal 10 meter uit elkaar, zodat ze de ruimte krijgen.
+      Een bomenrij telt minimaal vijf à zes bomen; bij een laan staat aan
+      beide zijden van de weg een rij, recht tegenover elkaar of verspringend.
+      Gebruik bij voorkeur verschillende boomsoorten om plagen zoals de
+      eikenprocessierups te voorkomen. Snoei de jonge bomen de eerste vijf jaar
+      op vorm.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 7 Bomenrij (minimaal vijf bomen,
+      soorten mengen) en p. 8 Laan; Landschap Overijssel,
+      https://landschapoverijssel.nl/veelgestelde-vragen/bomenrijen-en-lanen
+      (plantafstand minimaal 10 m, bomenrij minimaal 6 bomen, laan in
+      driehoeks- of blokverband); content/maatregelen.yaml (meestal 8 tot 12 m)
+
+  - id: solitaire_boom
+    eenheid: stuks
+    invoer_label: "aantal solitaire bomen"
+    standaard: 1
+    min: 1
+    max: 50
+    aanleg: >-
+      Een solitaire boom moet zijn kroon vrij kunnen uitbouwen; reken op een
+      kroon van tien tot twintig meter breed. Plant hem niet te dicht op
+      gebouwen, leidingen of de erfgrens en volg de gemeentelijke regels voor
+      de afstand tot de erfscheiding. Pas op voor kabels en leidingen bij het
+      graven van het plantgat. Snoei de jonge boom de eerste vijf jaar op vorm.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 10 Solitaire boom en p. 52 (tips voor
+      het planten van een boom: plantgat, erfscheiding); content/maatregelen.yaml
+      (kroon van tien tot twintig meter)
+
+  - id: hoogstamboomgaard
+    eenheid: m2
+    invoer_label: "oppervlakte van de boomgaard in m²"
+    standaard: 1000
+    min: 100
+    max: 50000
+    plantafstand_m: 10
+    materiaal: "hoogstamfruitbomen van oude rassen, stamomtrek 8-10 cm"
+    plantperiode: "half november tot half maart, niet bij vorst"
+    aanleg: >-
+      Houd ruime plantafstanden aan: richtlijn appel 10 tot 15 meter, peer en
+      pruim 8 tot 10 meter, kers 10 tot 15 meter; één afstand van 10 meter voor
+      de hele boomgaard kan ook. Graaf een ruim plantgat (ongeveer 100 x 100 cm
+      en 50 cm diep), plant de boom niet dieper dan hij op de kwekerij stond en
+      zet hem vast aan boompalen. Plant op zware klei iets ondieper en werk de
+      grond bolvormig af. Bescherm de bomen tegen vee, hazen en konijnen met een
+      boomkorf of gaas.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 49-50 Hoogstamfruitbomen (plantafstanden
+      appel 10-15, peer 8-10, pruim 8-10, kers 10-15 m; half november tot half
+      maart; plantgat 100 x 100 x 50 cm; boomkorf); SLG informatieblad
+      Hoogstamboomgaard,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_hoogstamboomgaard.pdf
+      (één plantafstand van 10 tot 12 m voor alles mogelijk; oude rassen 8-10 cm
+      omtrek); content/maatregelen.yaml (50 tot 150 bomen per hectare)
+
+  - id: geriefbosje
+    eenheid: m2
+    invoer_label: "oppervlakte van het bosje in m²"
+    standaard: 500
+    min: 150
+    max: 5000
+    planten_per_m2: 0.5
+    aanleg: >-
+      Plant minimaal 50 stuks per 100 m², met ongeveer 1,5 meter tussen de
+      planten, in blokverband, driehoeksverband of wildverband. Zet
+      boomvormers in het midden en struikvormers aan de randen. Kies de soorten
+      op de bodem: op natte grond zwarte els, wilgen en es, op droge grond
+      zomereik, berk en haagbeuk. Maak het bosje bij voorkeur minimaal 200 m²,
+      dan kun je het later gefaseerd afzetten.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 12 Geriefhoutbosje (soorten nat/droog)
+      en p. 9 (groter dan 150 m² heet een bosje); Landschap Overijssel,
+      https://landschapoverijssel.nl/veelgestelde-vragen/hakhoutbosje (minimaal
+      50 stuks per 100 m², plantafstand 1,5 m, minimaal 200 m² voor gefaseerd
+      beheer)
+
+  - id: knotbomen
+    eenheid: m
+    invoer_label: "lengte van de knotbomenrij in meters"
+    standaard: 60
+    min: 6
+    max: 2000
+    rijen: 1
+    plantafstand_m: 6
+    materiaal: "wilg: staak van 250-300 cm; els, es, populier, eik: bewortelde stek van 250 cm"
+    plantperiode: "half november tot half maart, niet bij vorst"
+    aanleg: >-
+      Plant de bomen minstens 3 meter uit elkaar; 5 à 6 meter is landschappelijk
+      het beste, en ze hoeven niet strak op een rij. Een wilgenstaak van
+      ongeveer 5 cm dik schil je onderaan over de eerste meter, steek je
+      ongeveer 1 meter diep in de grond en knot je op minimaal 2 meter hoogte.
+      Els, es, populier en eik plant je als bewortelde stek in een plantgat van
+      40 x 40 cm en zaag je af op minimaal 2 meter. Zet bij vee een raster op
+      2 meter afstand.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 11 Knotboom en p. 21 (knotbomenrijen
+      meestal één rij); SLG informatieblad Knotbomen,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_knotboom.pdf
+      (minstens 3 m, 5-6 m landschappelijk het beste); Landschap Overijssel,
+      https://landschapoverijssel.nl/veelgestelde-vragen/knotbomen (minimaal 6 m
+      in de rij)
+
+  - id: griend
+    eenheid: m2
+    invoer_label: "oppervlakte van de griend in m²"
+    standaard: 500
+    min: 50
+    max: 10000
+    advies_only: true
+    aanleg: >-
+      Een griend bestaat uit verschillende soorten wilg, soms met es. Hij wordt
+      jaarlijks gesneden (snijgriend) of eens in de vier tot zes jaar tot op de
+      stobbe afgezet (hakgriend). Voor de plantdichtheid geven de bronnen geen
+      richtlijn; vraag hiervoor advies bij de landschapsbeheerorganisatie in je
+      provincie.
+    bron: "De Landschapswijzer (LEU 2021), p. 16 Griend"
+
+  - id: elzensingel
+    eenheid: m
+    invoer_label: "lengte van de elzensingel in meters"
+    standaard: 100
+    min: 5
+    max: 2000
+    rijen: 1
+    plantafstand_m: 1.0
+    materiaal: "zwarte els, bewortelde stek van 200-250 cm"
+    plantperiode: "half november tot half maart, niet bij vorst"
+    aanleg: >-
+      Plant één rij zwarte elzen op ongeveer 1 meter van elkaar, vaak in het
+      talud langs een sloot, aan één of aan beide zijden. Plant in onbewerkte
+      grond in een plantgat van ongeveer 40 x 40 cm; een boompaal is niet
+      nodig. Zet bij vee een raster op minimaal 1 meter afstand.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 6 en p. 21 (elzensingels meestal één
+      rij); SLG informatieblad Elzensingel,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Elzensingel.pdf
+      (enkele rij, 1 m, bewortelde stek 200-250 cm, plantgat 40 x 40 cm);
+      Landschap Overijssel, https://landschapoverijssel.nl/veelgestelde-vragen/elzensingel
+      (in het talud van sloten)
+
+  - id: bloemrijke_zoom
+    eenheid: m
+    invoer_label: "lengte van de zoom in meters"
+    standaard: 50
+    min: 5
+    max: 2000
+    advies_only: true
+    aanleg: >-
+      Een zoom plant je niet aan maar laat je ontstaan: houd aan de zonzijde
+      van een bosje, houtwal of haag een strook van twee tot zes meter breed
+      vrij en maai die één keer per jaar in de nazomer, met afvoer van het
+      maaisel. Maai gefaseerd en laat elk jaar een deel staan. De
+      struikenmantel ertussen zet je eens in de vijf tot tien jaar terug.
+    bron: "content/maatregelen.yaml (bloemrijke_zoom: breedte, maaibeheer)"
+
+  - id: graft
+    eenheid: m
+    invoer_label: "lengte van de graft in meters"
+    standaard: 50
+    min: 5
+    max: 2000
+    advies_only: true
+    aanleg: >-
+      Een graft is een strook struiken en bomen op de perceelgrens dwars op de
+      helling, die afspoelende grond tegenhoudt. Laat bij aanleg en herstel de
+      grondwal en de wortels intact, want die houden de helling vast. Voor
+      plantafstanden geven de bronnen geen richtlijn; vraag advies bij IKL in
+      Limburg.
+    bron: "content/maatregelen.yaml (graft); geen plantafstand gevonden in LEU of bij IKL"
+
+  - id: houtkade
+    eenheid: m
+    invoer_label: "lengte van de houtkade in meters"
+    standaard: 50
+    min: 5
+    max: 2000
+    advies_only: true
+    aanleg: >-
+      Een houtkade is een lage aarden kade, beplant met bomen en struiken zoals
+      zwarte els, es, lijsterbes, meidoorn en schietwilg. De wortels verankeren
+      de kade. Bij een tiendweg ligt aan beide zijden een watervoerende sloot.
+      Voor plantafstanden geven de bronnen geen richtlijn; overleg met het
+      waterschap voordat je aan een kade werkt.
+    bron: "De Landschapswijzer (LEU 2021), p. 5 Houtkade"
+
+  - id: vlechtheg
+    eenheid: m
+    invoer_label: "lengte van de vlechtheg in meters"
+    standaard: 50
+    min: 5
+    max: 2000
+    advies_only: true
+    aanleg: >-
+      Een vlechtheg begint als een vrij uitgroeiende haag van vooral meidoorn.
+      Zodra de struiken hoog en dik genoeg zijn, worden ze ingehakt en
+      neergebogen (leggen) of worden takken ingehakt en omgebogen (invlechten).
+      Een specifieke plantafstand voor vlechtheggen geven de bronnen niet. Volg
+      een cursus of vraag een vrijwilligersgroep om hulp bij het vlechten.
+    bron: >-
+      content/maatregelen.yaml (vlechtheg); SLG informatieblad Struweelhaag,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_struweelhaag.pdf
+      (leggen en invlechten)
+
+  - id: natuurvriendelijke_oever
+    eenheid: m
+    invoer_label: "lengte van de oever in meters"
+    standaard: 50
+    min: 5
+    max: 2000
+    advies_only: true
+    aanleg: >-
+      Graaf de oever flauw af, zodat een geleidelijke overgang van sloot naar
+      land ontstaat. Oever- en waterplanten vestigen zich vanzelf; na drie tot
+      vijf jaar is de oever begroeid met soorten die bij de streek horen.
+      Overleg vooraf met het waterschap, want dat gaat over de sloten.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 19 Natuurvriendelijke oever;
+      content/maatregelen.yaml (overleg waterschap)
+
+  - id: poel
+    eenheid: m2
+    invoer_label: "oppervlakte van de poel in m²"
+    standaard: 100
+    min: 10
+    max: 2000
+    advies_only: true
+    aanleg: >-
+      Leg de poel op een zonnige plek en los van sloten en ander water. Graaf
+      tot 50 cm onder de laagste grondwaterstand, maar niet dieper dan 2 meter
+      onder het maaiveld. Maak de noordoever zo flauw mogelijk (1:8 tot 1:10)
+      en houd hem open, want die vangt de meeste zon; de zuidoever mag niet
+      steiler zijn dan 1:3. Leg struweel als landbiotoop op enige afstand achter
+      de noordoever. Zet geen planten, vissen of dieren uit en vraag bij de
+      gemeente na welke vergunning nodig is.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 18 Poel/Klein water (geïsoleerd van
+      sloten, landbiotoop); SLG informatieblad Poel,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Poel.pdf
+      (zonnige plek, taluds 1:8-1:10 noord en max. 1:3 zuid, diepte 50 cm onder
+      laagste grondwaterstand en max. 2 m, vergunning, niets uitzetten)
+
+  - id: rietzoom
+    eenheid: m2
+    invoer_label: "oppervlakte van de rietzoom in m²"
+    standaard: 200
+    min: 10
+    max: 10000
+    advies_only: true
+    aanleg: >-
+      Riet en moerasplanten komen vanzelf op een laaggelegen plek met een hoge
+      grondwaterstand. Voor een bloemrijk rietland maai je jaarlijks tussen half
+      augustus en half september en voer je het maaisel af; voor overjarig riet
+      maai je eens in de twee tot drie jaar, bij voorkeur bij vorst.
+    bron: "De Landschapswijzer (LEU 2021), p. 20 Rietlandje"
+
+  - id: boomgroep
+    eenheid: stuks
+    invoer_label: "aantal bomen in de groep"
+    standaard: 5
+    min: 3
+    max: 30
+    aanleg: >-
+      Een boomgroep bestaat uit minstens drie bomen die samen een groep vormen;
+      wordt de groep groter dan 150 m², dan spreek je van een bosje. Gebruik
+      verschillende boomsoorten, dan is de groep minder kwetsbaar voor plagen
+      zoals de eikenprocessierups. Snoei de jonge bomen de eerste vijf jaar op
+      vorm en bescherm ze tegen vraat door vee.
+    bron: "De Landschapswijzer (LEU 2021), p. 9 Boomgroep"
+
+  - id: leiboom
+    eenheid: stuks
+    invoer_label: "aantal leibomen"
+    standaard: 2
+    min: 1
+    max: 20
+    aanleg: >-
+      Een leiboom wordt in een platte vorm gesnoeid, met de takken horizontaal
+      langs een rek of draden geleid. Zet hem met voldoende afstand tot de
+      gevel. Snoei elk jaar, vaak en dun in plaats van zelden en zwaar.
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 61 Verklarende woordenlijst (Leiboom);
+      content/maatregelen.yaml (leiboom)

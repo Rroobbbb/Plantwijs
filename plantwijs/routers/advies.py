@@ -254,6 +254,7 @@ def advies_geo(
         out.setdefault("landschap", {})
         out.setdefault("wortelbare_diepte", None)
         out.setdefault("aanbevolen_beplanting", [])
+        out.setdefault("ook_passend", [])
 
     # ── additief (U4): advies voor groen in stad en dorp op bebouwde plekken
     try:

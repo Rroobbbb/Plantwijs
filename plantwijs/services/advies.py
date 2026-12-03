@@ -87,6 +87,13 @@ _LABEL_VORM = {"vocht": "de vochtklasse {}"}
 MAX_VORMEN = 5
 MIN_VORMEN = 3
 
+# "Past hier ook": vormen die net buiten de top-5 vallen maar wél passen
+# (minimaal fgr + vocht of een vergelijkbare dubbele treffer). Zo ziet een
+# bewoner in een rivierkom dat een hoogstamboomgaard of struweelhaag ook kan,
+# ook al horen de natte komvormen daar bovenaan.
+MAX_OOK_PASSEND = 5
+OOK_PASSEND_MIN_SCORE = 3
+
 _CACHE: Dict[str, Any] = {"data": None, "mtime": None, "path": None}
 _LOCK = threading.Lock()
 
@@ -307,13 +314,14 @@ def aanbevolen_beplanting(
     return aanbevolen_beplanting_voor_ids(ids, provincie=provincie)
 
 
-def aanbevolen_beplanting_voor_ids(
+def _rangschik(
     ids: Dict[str, Optional[str]],
     provincie: Any = None,
-) -> List[dict]:
+) -> Tuple[List[Tuple[dict, List[str]]], List[Tuple[dict, List[str]]]]:
+    """(top-vormen, past-hier-ook) voor deze locatie, als (vorm, treffers)-paren."""
     vormen = _vormen()
     if not vormen:
-        return []
+        return [], []
 
     # Vocht-conflicten mogen in uiterste nood als aanvuller terugkomen;
     # provincie-conflicten nooit (streekgebonden vorm buiten zijn streek).
@@ -353,7 +361,36 @@ def aanbevolen_beplanting_voor_ids(
                 gekozen.append((v, []))
                 gekozen_ids.add(v.get("id"))
 
+    # "Past hier ook": de volgende vormen met een serieuze score, nooit
+    # uitgesloten of al gekozen.
+    al_gekozen = {v.get("id") for v, _ in gekozen}
+    ook: List[Tuple[dict, List[str]]] = []
+    for s, _r, _i, v, tr in gescoord[MAX_VORMEN:]:
+        if s < OOK_PASSEND_MIN_SCORE:
+            break  # gesorteerd aflopend, dus de rest is ook te laag
+        if v.get("id") in al_gekozen:
+            continue
+        ook.append((v, tr))
+        if len(ook) >= MAX_OOK_PASSEND:
+            break
+    return gekozen, ook
+
+
+def aanbevolen_beplanting_voor_ids(
+    ids: Dict[str, Optional[str]],
+    provincie: Any = None,
+) -> List[dict]:
+    gekozen, _ook = _rangschik(ids, provincie=provincie)
     return [_vorm_naar_advies(v, tr, ids, provincie=provincie) for v, tr in gekozen]
+
+
+def ook_passend_voor_ids(
+    ids: Dict[str, Optional[str]],
+    provincie: Any = None,
+) -> List[dict]:
+    """De "past hier ook"-lijst, in dezelfde vorm als het hoofdadvies."""
+    _gekozen, ook = _rangschik(ids, provincie=provincie)
+    return [_vorm_naar_advies(v, tr, ids, provincie=provincie) for v, tr in ook]
 
 
 def landschap(
@@ -395,11 +432,15 @@ def verrijk_advies(
         "vocht": ctx.entry_id("vocht", vocht),
         "bodem": ctx.entry_id("bodem", bodem),
     }
+    gekozen, ook = _rangschik(ids, provincie=provincie)
     return {
         "landschap": landschap(fgr=fgr, nsn=nsn, gmm=gmm, bodem=bodem, vocht=vocht,
                                provincie=provincie),
         "wortelbare_diepte": wortel.bepaal(bodem=bodem, gt_code=gt_code, nsn=nsn),
-        "aanbevolen_beplanting": aanbevolen_beplanting_voor_ids(ids, provincie=provincie),
+        "aanbevolen_beplanting": [
+            _vorm_naar_advies(v, tr, ids, provincie=provincie) for v, tr in gekozen],
+        "ook_passend": [
+            _vorm_naar_advies(v, tr, ids, provincie=provincie) for v, tr in ook],
     }
 
 

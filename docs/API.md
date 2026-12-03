@@ -47,6 +47,10 @@ Response (bestaande velden ongewijzigd):
   "aanbevolen_beplanting": [
     { "vorm": "Houtwal", "omschrijving": str, "waarom_hier": str, "voorbeeldsoorten": [str] }
   ],
+  // ── NIEUW 3 dec 2026 (additief): vormen die nét buiten de top-5 vallen
+  //    maar wél passen (score ≥ 3, nooit uitgesloten op vocht of streek).
+  //    Zo blijft bv. de hoogstamboomgaard zichtbaar in een rivierkom.
+  "ook_passend": [ { /* zelfde vorm als aanbevolen_beplanting */ } ],
   "bronnen_status": { "fgr": "ok|leeg|fout", "bodem": "...", "gwt": "...", "ahn": "...", "gmm": "...", "nsn": "ok|leeg|fout|ontbreekt" },
 
   // ── NIEUW dec 2026 (additief) ──
@@ -89,6 +93,25 @@ hebben in de Gt-kaart vaak geen waarde; `vocht` is daar null.
 Query: `category` (fgr|nsn|gmm|bodem|vocht), `value` (ruwe kaartwaarde),
 optioneel `provincie` (id of naam, bijv. `gelderland`) voor de regionale zinnen.
 Response: `{ "titel", "ontstaan", "versterken": [], "bron" }` of `404 {"error":"not_found"}`.
+
+## GET /api/plan en /api/plan/vormen  (NIEUW 3 dec 2026)
+De beplantingsplan-maker: van "dit past hier" naar "dit ga ik aanleggen".
+
+- `GET /api/plan/vormen` → `{ "beschikbaar": bool, "vormen": [ { "id", "naam",
+  "eenheid" (m|m2|stuks), "eenheid_label", "invoer_label", "standaard", "min",
+  "max", "advies_only" } ] }` — de invoervelden voor de planner, in
+  catalogusvolgorde.
+- `GET /api/plan?vorm=<id>:<hoeveelheid>&vorm=…&format=json|md` → per vorm het
+  aantal benodigde planten (ceil; lijnvormen: lengte/plantafstand × rijen,
+  vlakken: oppervlakte/rasterafstand² of × dichtheid, stuks: het aantal zelf),
+  de verdeling over de voorbeeldsoorten, plantmateriaal, plantperiode, aanleg-
+  en beheeradvies en de bron per vorm; plus `totaal_planten`, `overgeslagen`
+  (onbekende id's) en `disclaimer`. Zonder geldige `vorm`-parameters: 422.
+- Rekenregels: `content/plan_regels.yaml`, per vorm geverifieerd (LEU
+  Landschapswijzer, SLG-informatiebladen, Landschapsbeheer Groningen,
+  Landschap Overijssel). Vormen zonder onderbouwde aantallen (poel, griend,
+  rietzoom, oever, bloemrijke zoom, houtkade, graft, vlechtheg) zijn
+  `advies_only`: wel aanleg- en beheeradvies, geen aantallen.
 
 ## GET /advies/pdf  (NIEUW)
 Query: zelfde als /advies/geo, plus optioneel `licht`/`vocht`/`bodem`/`beplantingstype` filters.

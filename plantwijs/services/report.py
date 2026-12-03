@@ -385,7 +385,8 @@ def _kennislaag(profiel: Dict[str, Optional[str]]) -> Dict[str, Any]:
         )
     except Exception as e:
         print("[REPORT] kennislaag faalde:", e)
-        return {"landschap": {}, "wortelbare_diepte": None, "aanbevolen_beplanting": []}
+        return {"landschap": {}, "wortelbare_diepte": None,
+                "aanbevolen_beplanting": [], "ook_passend": []}
 
 
 # ───────────────────── soortenselectie
@@ -904,6 +905,13 @@ def maak_rapport(
         "Beplantingsvormen die bij dit landschap horen. Kies er één of twee die passen "
         "bij de ruimte die je hebt.", s))
     story.extend(_vormenblok(kennis.get("aanbevolen_beplanting") or [], s))
+    ook_namen = [_tekst(v.get("vorm")) for v in (kennis.get("ook_passend") or [])
+                 if isinstance(v, dict) and _tekst(v.get("vorm"))]
+    if ook_namen:
+        story.append(Paragraph(
+            f"<b>Past hier ook:</b> {_esc(', '.join(ook_namen))}. Deze vormen passen "
+            "bij de omstandigheden van deze plek, maar horen minder specifiek bij dit "
+            "landschapstype dan de vormen hierboven.", s["tekst"]))
     org_naam = _tekst(profiel.get("organisatie_naam"))
     if org_naam:
         org_url = _tekst(profiel.get("organisatie_url"))

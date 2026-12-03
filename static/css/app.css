@@ -191,6 +191,9 @@ a { color: var(--primary); }
 
 .map-pane { position: relative; height: 100%; }
 
+/* Scheiding kaart/paneel: alleen zichtbaar in de desktopgrid (zie media query). */
+.pane-splitter { display: none; }
+
 #map {
   position: absolute; inset: 0;
   background: var(--panel-soft);
@@ -675,12 +678,12 @@ a { color: var(--primary); }
   padding: 0; margin-bottom: 7px;
   font-size: .8rem; font-weight: 650; color: var(--fg);
 }
+/* Losse keuzechips (geen omhulsel: dat liep lelijk om bij smalle kolommen). */
 .segmented {
-  display: inline-flex; flex-wrap: wrap; gap: 6px;
-  background: var(--panel-soft); border: 1px solid var(--border);
-  border-radius: 999px; padding: 4px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  background: transparent; border: 0; border-radius: 0; padding: 0;
 }
-.segmented-wrap { border-radius: var(--r); }
+.segmented-wrap { border-radius: 0; }
 .seg { position: relative; display: inline-flex; }
 .seg input {
   position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer;
@@ -690,13 +693,15 @@ a { color: var(--primary); }
   display: inline-flex; align-items: center; gap: 6px;
   padding: 6px 13px; border-radius: 999px;
   font-size: .845rem; font-weight: 550; color: var(--muted);
-  border: 1px solid transparent;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  background: var(--panel-soft); border: 1px solid var(--border);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
   user-select: none;
 }
-.seg:hover span { color: var(--fg); }
+.seg:hover span { color: var(--fg); border-color: var(--muted); }
 .seg input:checked + span {
-  background: var(--primary); color: var(--primary-ink); font-weight: 600;
+  background: var(--primary); border-color: var(--primary);
+  color: var(--primary-ink); font-weight: 600;
   box-shadow: var(--shadow-sm);
 }
 .seg input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -764,7 +769,10 @@ a { color: var(--primary); }
 .species-count span { color: var(--muted); font-weight: 400; }
 
 .table-scroll {
-  overflow-x: auto;
+  overflow: auto;
+  /* Eigen scrollgebied: de kolomkoppen zijn sticky, dus de lijst blijft
+     leesbaar zonder dat de hele pagina meescrollt. */
+  max-height: min(64vh, 640px);
   border: 1px solid var(--border); border-radius: var(--r);
   background: var(--panel);
   -webkit-overflow-scrolling: touch;
@@ -932,12 +940,25 @@ a { color: var(--primary); }
 
   .app-shell {
     display: grid;
-    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    /* --map-share is instelbaar via de versleepbare scheiding (main.js);
+       de clamp garandeert dat het paneel nooit onder ±380px zakt. */
+    grid-template-columns:
+      clamp(300px, var(--map-share, 55%), calc(100% - 386px)) 6px minmax(0, 1fr);
   }
   .advice-pane {
     border-left: 1px solid var(--border);
     height: 100%;
   }
+  .pane-splitter {
+    display: block;
+    cursor: col-resize;
+    background: var(--border);
+    touch-action: none;
+    transition: background var(--dur) var(--ease);
+  }
+  .pane-splitter:hover,
+  .pane-splitter.is-dragging { background: var(--primary); }
+  .pane-splitter:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
   .brand-mark { width: 36px; height: 36px; }
   .brand-name { font-size: 1.22rem; }
   .brand-tagline { font-size: .82rem; }
@@ -1025,3 +1046,107 @@ a { color: var(--primary); }
   .advice-pane { position: static; transform: none; height: auto; }
   .advice-scroll { overflow: visible; height: auto; }
 }
+
+/* ─────────────────────────── 17. Beplantingsplan-maker ─────────────────────────── */
+.plan-bar {
+  position: sticky; bottom: 0; z-index: 40;
+  margin: 6px calc(-1 * var(--scroll-pad, 0px)) 0;
+  padding: 12px 0 10px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, .45);
+  display: flex; flex-direction: column; gap: 5px;
+}
+.btn-plan { width: 100%; padding: 12px 16px; font-size: .98rem; font-weight: 700; }
+.plan-bar-hint {
+  margin: 0; text-align: center;
+  font-size: .78rem; color: var(--muted); line-height: 1.4;
+}
+
+.doen-ook { grid-column: 1 / -1; margin-top: 2px; }
+.doen-ook > summary {
+  cursor: pointer; list-style: none;
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  padding: 9px 0; font-weight: 650; color: var(--fg); font-size: .92rem;
+  user-select: none;
+}
+.doen-ook > summary::-webkit-details-marker { display: none; }
+.doen-ook > summary::before {
+  content: ""; width: 7px; height: 7px; flex: none; align-self: center;
+  border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor;
+  transform: rotate(-45deg); transition: transform var(--dur) var(--ease);
+}
+.doen-ook[open] > summary::before { transform: rotate(45deg); }
+.doen-ook-count {
+  font-size: .74rem; font-weight: 700; color: var(--primary);
+  background: var(--panel-soft); border: 1px solid var(--border);
+  border-radius: 999px; padding: 1px 8px;
+}
+.doen-ook-sub { font-weight: 400; font-size: .8rem; color: var(--muted); }
+.doen-ook > .doen-grid { margin-top: 8px; }
+.doen-card-ook { background: var(--panel-soft); }
+
+/* Modal */
+body.plan-open { overflow: hidden; }
+.plan-modal { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; }
+.plan-modal[hidden] { display: none; }
+.plan-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(11, 17, 14, .55);
+  backdrop-filter: blur(2px);
+}
+.plan-dialog {
+  position: relative; display: flex; flex-direction: column;
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(88vh, 880px);
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  box-shadow: 0 24px 70px -20px rgba(0, 0, 0, .55);
+}
+.plan-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+}
+.plan-title { margin: 0; font-size: 1.08rem; }
+.plan-close { font-size: 1.35rem; line-height: 1; }
+.plan-body { padding: 14px 18px 18px; overflow: auto; }
+.plan-intro { margin: 0 0 6px; font-size: .885rem; color: var(--muted); line-height: 1.5; }
+
+.plan-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.plan-check {
+  flex: 1 1 auto; min-width: 210px;
+  display: flex; align-items: center; gap: 9px;
+  font-weight: 600; font-size: .92rem; cursor: pointer;
+}
+.plan-check input { width: 17px; height: 17px; accent-color: var(--primary); flex: none; }
+.plan-badge {
+  font-size: .7rem; font-weight: 650; color: var(--muted);
+  background: var(--panel-soft); border: 1px solid var(--border);
+  border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+}
+.plan-badge.best { color: var(--primary); border-color: var(--primary); }
+.plan-amount { display: flex; align-items: center; gap: 7px; }
+.plan-amount input {
+  width: 92px; padding: 7px 10px;
+  border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--panel-soft); color: var(--fg); font: inherit;
+}
+.plan-amount input:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.plan-unit { font-size: .82rem; color: var(--muted); min-width: 40px; }
+.plan-note { font-size: .83rem; color: var(--muted); line-height: 1.5; margin: 8px 0 0; }
+.plan-note-rij { flex-basis: 100%; margin: 0; }
+.plan-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+.plan-result-card {
+  border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--panel-soft); padding: 13px 14px; margin: 0 0 12px;
+}
+.plan-result-title { margin: 0 0 4px; font-size: .98rem; }
+.plan-result-sub { font-weight: 500; color: var(--muted); font-size: .88rem; }
+.plan-count { margin: 2px 0 7px; font-size: 1.02rem; font-weight: 750; color: var(--primary); }
+.plan-kv { margin: 7px 0 0; font-size: .865rem; line-height: 1.55; }
+.plan-bron { margin: 8px 0 0; font-size: .76rem; color: var(--muted); font-style: italic; }
+.plan-total { margin: 4px 0 2px; font-weight: 750; font-size: 1rem; }

@@ -169,7 +169,7 @@ export function renderAdvies(data, point) {
 
   const landschapHtml = renderLandschapHtml(safe.landschap);
   const wortelHtml = renderWortelHtml(safe.wortelbare_diepte);
-  const doenHtml = renderDoenHtml(safe.aanbevolen_beplanting, safe.provincie);
+  const doenHtml = renderDoenHtml(safe.aanbevolen_beplanting, safe.ook_passend, safe.provincie);
   const stadDorpHtml = renderStadDorpHtml(safe.stad_dorp);
   const nothingYet = !landschapHtml && !wortelHtml && !doenHtml;
 
@@ -542,39 +542,56 @@ function renderWortelHtml(wortel) {
  * @param {unknown} list
  * @returns {string} lege string als er niets is.
  */
-function renderDoenHtml(list, provincieBlok) {
+function doenCardHtml(item, extraClass = '') {
+  if (!item || typeof item !== 'object') return '';
+  const vorm = text(item.vorm);
+  const omschrijving = text(item.omschrijving);
+  const waarom = text(item.waarom_hier);
+  const soorten = Array.isArray(item.voorbeeldsoorten)
+    ? item.voorbeeldsoorten.map(text).filter(Boolean)
+    : [];
+  if (!vorm && !omschrijving) return '';
+
+  return `
+    <article class="doen-card${extraClass ? ` ${extraClass}` : ''}">
+      <h3 class="doen-title">${icon('trees', { size: 18 })}${esc(vorm || 'Beplantingsvorm')}</h3>
+      ${omschrijving ? `<p class="doen-text">${esc(omschrijving)}</p>` : ''}
+      ${waarom ? `<p class="doen-why"><strong>Waarom hier</strong>${esc(waarom)}</p>` : ''}
+      ${
+        soorten.length
+          ? `<div class="species-chips">${soorten
+              .map((s) => `<span class="species-chip">${esc(s)}</span>`)
+              .join('')}</div>`
+          : ''
+      }
+    </article>`;
+}
+
+function renderDoenHtml(list, ookList, provincieBlok) {
   if (!Array.isArray(list) || !list.length) return '';
 
-  const cards = list
-    .filter((item) => item && typeof item === 'object')
-    .map((item) => {
-      const vorm = text(item.vorm);
-      const omschrijving = text(item.omschrijving);
-      const waarom = text(item.waarom_hier);
-      const soorten = Array.isArray(item.voorbeeldsoorten)
-        ? item.voorbeeldsoorten.map(text).filter(Boolean)
-        : [];
-      if (!vorm && !omschrijving) return '';
-
-      return `
-        <article class="doen-card">
-          <h3 class="doen-title">${icon('trees', { size: 18 })}${esc(vorm || 'Beplantingsvorm')}</h3>
-          ${omschrijving ? `<p class="doen-text">${esc(omschrijving)}</p>` : ''}
-          ${waarom ? `<p class="doen-why"><strong>Waarom hier</strong>${esc(waarom)}</p>` : ''}
-          ${
-            soorten.length
-              ? `<div class="species-chips">${soorten
-                  .map((s) => `<span class="species-chip">${esc(s)}</span>`)
-                  .join('')}</div>`
-              : ''
-          }
-        </article>`;
-    })
-    .filter(Boolean)
-    .join('');
-
+  const cards = list.map((item) => doenCardHtml(item)).filter(Boolean).join('');
   if (!cards) return '';
-  return cards + renderOrganisatieFootHtml(provincieBlok);
+  return cards + renderOokHtml(ookList) + renderOrganisatieFootHtml(provincieBlok);
+}
+
+/**
+ * "Past hier ook": vormen die net buiten de top-5 vallen maar wél kunnen
+ * (veld `ook_passend` van /advies/geo), ingeklapt onder de hoofdkaartjes.
+ * @param {unknown} list
+ * @returns {string}
+ */
+function renderOokHtml(list) {
+  if (!Array.isArray(list) || !list.length) return '';
+  const cards = list.map((item) => doenCardHtml(item, 'doen-card-ook')).filter(Boolean);
+  if (!cards.length) return '';
+  return `
+    <details class="doen-ook">
+      <summary>Past hier ook <span class="doen-ook-count">${cards.length}</span>
+        <span class="doen-ook-sub">vormen die kunnen, maar minder specifiek bij dit landschapstype horen</span>
+      </summary>
+      <div class="doen-grid">${cards.join('')}</div>
+    </details>`;
 }
 
 /**
