@@ -204,7 +204,8 @@ def advies_geo(
         "status_nl", "inheems", "invasief",
         "standplaats_licht", "vocht", "bodem",
         "ellenberg_l", "ellenberg_f", "ellenberg_t", "ellenberg_n", "ellenberg_r", "ellenberg_s",
-        "hoogte", "breedte", "winterhardheidszone", "grondsoorten", "ecowaarde"
+        "hoogte", "breedte", "winterhardheidszone", "grondsoorten", "ecowaarde",
+        "elementen", "bloeitijd", "verdraagt", "eetbaar", "eetbaar_toelichting",
     ) if c in df.columns]
     items = df[cols].to_dict(orient="records")
 
