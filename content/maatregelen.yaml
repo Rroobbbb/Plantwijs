@@ -491,7 +491,9 @@ vormen:
       het broedseizoen. Er zijn cursussen en vrijwilligersgroepen die het vak leren.
     past_bij:
       fgr: [rivierengebied]
-      vocht: [vochtig, nat, droog]
+      # Meidoorn verdraagt droogte goed; de Maasterrassen zelf zijn Gt VII (zeer droog).
+      # Alleen permanent natte plekken sluiten we uit.
+      vocht: [zeer_droog, droog, vochtig, nat]
       bodem: [klei, zand]
       # restgeul en rivierduin erbij: daar landen de echte Maasheggen op de kaart
       # (rivierterras_zand bewust niet — dat zou de vorm ook in de Achterhoek bovenaan zetten)

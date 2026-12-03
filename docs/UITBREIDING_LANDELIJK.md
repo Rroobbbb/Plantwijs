@@ -1,5 +1,12 @@
 # Beplantingswijzer — Inspiratie uit "De Landschapswijzer" + plan landelijke dekking
 
+> **Status 3 december 2026: uitgevoerd.** U1 (7 nieuwe vormen, catalogus nu 20), U2 (alle 12
+> provincies geverifieerd en verrijkt in drie rondes — zie docs/VERIFICATIE_provincies_*.md),
+> U3 (soortkenmerken uit de Landschapswijzer: element-toepassing, bloeitijd, beheer, eetbaarheid),
+> U4 (stad-en-dorp-adviesblok incl. rapporten), U6 (tabel-kolommen + 5 gidsartikelen).
+> U5 vervallen conform afspraak (subsidie alleen doorverwijzen). Testsuite: 326 groen.
+> Nog open: livegang (docs/LIVEGANG.md, actie eigenaar).
+
 *3 december 2026. Aanleiding: De Landschapswijzer (Landschap Erfgoed Utrecht, maart 2021, i.o.v.
 Platform Kleine Landschapselementen provincie Utrecht; auteur Hein Pasman) + de vraag of de tool
 compleet is voor élke provincie. Analyse op basis van volledige lezing van het rapport (64 p.) en
