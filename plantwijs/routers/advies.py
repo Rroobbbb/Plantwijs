@@ -9,7 +9,7 @@ from typing import Any, Callable, Dict, Optional, Tuple
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 
-from ..services.advies import verrijk_advies
+from ..services.advies import stad_dorp, verrijk_advies
 from ..services.context import beschrijf, categorieen
 from ..services.dataset import (
     _apply_status_nl_filter,
@@ -243,6 +243,14 @@ def advies_geo(
         out.setdefault("landschap", {})
         out.setdefault("wortelbare_diepte", None)
         out.setdefault("aanbevolen_beplanting", [])
+
+    # ── additief (U4): advies voor groen in stad en dorp op bebouwde plekken
+    try:
+        out["stad_dorp"] = stad_dorp(
+            fgr=None if fgr == "Onbekend" else fgr, nsn=nsn_val, df=get_df())
+    except Exception as e:  # mag de rest nooit slopen
+        print("[ADVIES] stad_dorp faalde:", e)
+        out["stad_dorp"] = None
     out["bronnen_status"] = bronnen_status
     out["elapsed_ms"] = int((time.time()-t0)*1000)
 

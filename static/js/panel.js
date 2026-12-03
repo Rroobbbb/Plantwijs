@@ -110,7 +110,7 @@ export function showStart() {
   show(qs('#emptyState'), true);
   show(qs('#errorState'), false);
   show(qs('#loadStatus'), false);
-  for (const id of ['#secPlek', '#secLandschap', '#secWortel', '#secDoen', '#secSoorten', '#secMeenemen']) {
+  for (const id of ['#secPlek', '#secLandschap', '#secWortel', '#secStadDorp', '#secDoen', '#secSoorten', '#secMeenemen']) {
     show(qs(id), false);
   }
 }
@@ -147,6 +147,7 @@ export function showSkeletons(point) {
     }
   }
   show(qs('#secMeenemen'), false);
+  show(qs('#secStadDorp'), false); // verschijnt pas als het antwoord een bebouwde plek meldt
   startStatusTicker();
 }
 
@@ -169,6 +170,7 @@ export function renderAdvies(data, point) {
   const landschapHtml = renderLandschapHtml(safe.landschap);
   const wortelHtml = renderWortelHtml(safe.wortelbare_diepte);
   const doenHtml = renderDoenHtml(safe.aanbevolen_beplanting);
+  const stadDorpHtml = renderStadDorpHtml(safe.stad_dorp);
   const nothingYet = !landschapHtml && !wortelHtml && !doenHtml;
 
   const steps = [
@@ -208,6 +210,16 @@ export function renderAdvies(data, point) {
       done('#secWortel');
     },
     () => {
+      // Los van `nothingYet`: dit blok heeft eigen content en staat alleen
+      // op bebouwde plekken in het antwoord.
+      if (!stadDorpHtml) {
+        show(qs('#secStadDorp'), false);
+        return;
+      }
+      setHtml('#stadDorpBody', stadDorpHtml);
+      done('#secStadDorp');
+    },
+    () => {
       if (nothingYet) return;
       if (!doenHtml) {
         show(qs('#secDoen'), false);
@@ -234,7 +246,7 @@ export function showError(message) {
   const node = qs('#errorText');
   if (node) node.textContent = message;
   show(qs('#errorState'), true);
-  for (const id of ['#secPlek', '#secLandschap', '#secWortel', '#secDoen', '#secSoorten', '#secMeenemen']) {
+  for (const id of ['#secPlek', '#secLandschap', '#secWortel', '#secStadDorp', '#secDoen', '#secSoorten', '#secMeenemen']) {
     show(qs(id), false);
   }
 }
@@ -562,6 +574,113 @@ function renderDoenHtml(list) {
     .join('');
 
   return cards;
+}
+
+/**
+ * Tekst van een lijstitem: een string of een `{titel, tekst}`-object.
+ * @param {unknown} item
+ * @returns {{titel:string, tekst:string}}
+ */
+function listItem(item) {
+  if (item && typeof item === 'object') {
+    const o = /** @type {Object} */ (item);
+    return { titel: text(o.titel), tekst: text(o.tekst) };
+  }
+  return { titel: '', tekst: text(item) };
+}
+
+/**
+ * "Groen in stad en dorp": advies voor bebouwde plekken (veld `stad_dorp`).
+ * @param {unknown} blok
+ * @returns {string} lege string als het blok ontbreekt of leeg is.
+ */
+function renderStadDorpHtml(blok) {
+  if (!blok || typeof blok !== 'object') return '';
+  const b = /** @type {Object} */ (blok);
+  const asList = (v) =>
+    (Array.isArray(v) ? v : []).map(listItem).filter((i) => i.titel || i.tekst);
+
+  const intro = text(b.intro);
+  const waarden = asList(b.waarden);
+  const criteria = asList(b.keuzecriteria);
+  const tips = asList(b.planttips);
+  const soorten = (Array.isArray(b.soortsuggesties) ? b.soortsuggesties : []).filter(
+    (s) => s && typeof s === 'object' && (text(s.naam) || text(s.wetenschappelijke_naam)),
+  );
+  if (!intro && !waarden.length && !criteria.length && !tips.length && !soorten.length) return '';
+
+  const parts = [];
+  if (intro) parts.push(`<p class="section-intro">${esc(intro)}</p>`);
+
+  if (waarden.length) {
+    parts.push('<p class="story-sub" id="stadDorpWaardenKop">Waarom groen hier telt</p>');
+    parts.push(
+      `<ul class="city-values" aria-labelledby="stadDorpWaardenKop">${waarden
+        .map(
+          (w) => `
+          <li class="city-value">
+            ${w.titel ? `<strong>${esc(w.titel)}</strong>` : ''}
+            ${w.tekst ? `<span>${esc(w.tekst)}</span>` : ''}
+          </li>`,
+        )
+        .join('')}</ul>`,
+    );
+  }
+
+  const acc = (titel, items, ordered) => {
+    if (!items.length) return '';
+    const tag = ordered ? 'ol' : 'ul';
+    const cls = ordered ? 'city-steps' : 'bullets';
+    return `
+      <details class="acc">
+        <summary>${esc(titel)}</summary>
+        <div class="acc-body">
+          <${tag} class="${cls}">${items
+            .map((i) => `<li>${i.titel ? `<strong>${esc(i.titel)}.</strong> ` : ''}${esc(i.tekst)}</li>`)
+            .join('')}</${tag}>
+        </div>
+      </details>`;
+  };
+  const accordions = [
+    acc('Welke boom kies je?', criteria, false),
+    acc('Zo plant je hem goed', tips, true),
+  ].join('');
+  if (accordions.trim()) parts.push(`<div class="accordions city-accordions">${accordions}</div>`);
+
+  if (soorten.length) {
+    const cards = soorten
+      .map((s) => {
+        const naam = text(s.naam) || text(s.wetenschappelijke_naam);
+        const wet = text(s.wetenschappelijke_naam);
+        const meta = [
+          text(s.hoogte) ? `Hoogte ${text(s.hoogte)}` : '',
+          text(s.standplaats_licht),
+          text(s.bloeitijd) ? `Bloei ${text(s.bloeitijd)}` : '',
+        ].filter(Boolean);
+        return `
+          <li class="city-species">
+            <span class="city-species-name">${icon('trees', { size: 16 })}${esc(naam)}</span>
+            ${wet && wet !== naam ? `<span class="city-species-latin">${esc(wet)}</span>` : ''}
+            ${
+              meta.length
+                ? `<span class="species-chips">${meta
+                    .map((m) => `<span class="species-chip">${esc(m)}</span>`)
+                    .join('')}</span>`
+                : ''
+            }
+          </li>`;
+      })
+      .join('');
+    parts.push('<p class="story-sub" id="stadDorpSoortenKop">Soorten voor een kleinere tuin</p>');
+    parts.push(`<ul class="city-species-list" aria-labelledby="stadDorpSoortenKop">${cards}</ul>`);
+  }
+
+  const voetnoot = text(b.doorverwijzing);
+  const bron = text(b.bron);
+  if (voetnoot) parts.push(`<p class="city-footnote">${esc(voetnoot)}</p>`);
+  if (bron) parts.push(`<p class="story-source">Bron: ${esc(bron)}</p>`);
+
+  return parts.join('');
 }
 
 /* ───────────────────────── hulp ───────────────────────── */

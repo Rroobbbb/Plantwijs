@@ -615,6 +615,44 @@ a { color: var(--primary); }
   background: var(--panel-soft); border: 1px solid var(--border); color: var(--muted);
 }
 
+/* ─────────────────────────── 11b. Groen in stad en dorp ─────────────────────────── */
+#stadDorpBody > .story-sub:first-child,
+#stadDorpBody > .section-intro + .story-sub { margin-top: 0; }
+.city-values {
+  display: grid; gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.city-value {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 9px 11px; border-radius: var(--r-sm);
+  background: var(--primary-soft); border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+  font-size: .835rem;
+}
+.city-value strong { color: var(--primary); font-weight: 650; font-size: .86rem; }
+.city-value span { color: var(--fg); }
+.city-accordions { margin-top: 14px; }
+/* geen flex: dan verdwijnen de nummers (li verliest display: list-item) */
+.city-steps { padding-left: 1.4em; list-style: decimal; }
+.city-steps li { font-size: .885rem; padding-left: 2px; }
+.city-steps li + li { margin-top: 7px; }
+.city-steps li::marker { color: var(--primary); font-weight: 650; }
+.city-species-list {
+  display: grid; gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.city-species {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 10px 12px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 5px;
+}
+.city-species-name { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: .9rem; }
+.city-species-name svg { width: 16px; height: 16px; color: var(--primary); flex: none; }
+.city-species-latin { font-size: .8rem; font-style: italic; color: var(--muted); }
+.city-footnote {
+  margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border);
+  font-size: .8rem; color: var(--muted);
+}
+
 /* ─────────────────────────── 12. Filters ─────────────────────────── */
 .filters {
   display: flex; flex-direction: column; gap: 14px;

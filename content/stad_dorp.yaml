@@ -1,0 +1,60 @@
+# Adviesblok "Groen in stad en dorp" voor bebouwde locaties.
+#
+# Wordt getoond als de kaartlagen geen natuurlijk landschap meer zien: FGR
+# "Niet indeelbaar" (entry fgr_niet_ingedeeld) of NSN "Antropogeen Element"
+# (entry antropogeen_element). Zie plantwijs/services/advies.py → stad_dorp().
+#
+# Herschreven in eigen woorden (taalniveau B1) op basis van het hoofdstuk
+# "Bomen/struiken in stad en dorp" uit De Landschapswijzer (Landschap Erfgoed
+# Utrecht, 2021), p. 51–53.
+#
+# Afspraak: GEEN subsidie-inhoud (geen regelingen, bedragen of voorwaarden).
+# Alleen de ene neutrale doorverwijsregel hieronder.
+
+titel: "Groen in stad en dorp"
+
+intro: >-
+  Deze plek ligt in bebouwd gebied. De kaarten zien hier geen natuurlijk landschap
+  meer, omdat huizen, wegen en opgebrachte grond het oorspronkelijke landschap
+  hebben vervangen. Daarom krijg je hier advies voor groen in een tuin, straat of
+  buurt: welke boom past, en hoe plant je hem zo dat hij lang en gezond blijft staan.
+
+waarden:
+  - titel: "Meer leven in de wijk"
+    tekst: "Bomen en struiken geven vogels, vleermuizen, egels, vlinders en wilde bijen voedsel en een plek om te wonen."
+  - titel: "Verkoeling"
+    tekst: "Bomen geven schaduw en verdampen water. Zo blijft het in een stenige wijk op hete dagen koeler."
+  - titel: "Minder wateroverlast"
+    tekst: "In groene grond zakt regenwater weg in plaats van het riool te overbelasten bij een flinke bui."
+  - titel: "Gezondheid"
+    tekst: "Wonen en werken tussen het groen geeft minder stress en nodigt uit om te bewegen en te ontspannen."
+  - titel: "Samen in de buurt"
+    tekst: "Een groene straat of buurttuin brengt bewoners bij elkaar, bijvoorbeeld bij het samen onderhouden."
+  - titel: "Woonplezier"
+    tekst: "Een groene omgeving is prettiger om te wonen. Huizen in een groene wijk zijn vaak ook meer waard."
+
+keuzecriteria:
+  - "Hoe groot wordt de boom? Kijk naar de hoogte én de breedte als hij volwassen is."
+  - "Welke bodem is er? Zand, klei of veen, en is de grond los of juist vast?"
+  - "Kan de soort tegen droogte, of heeft hij snel last van een droge zomer?"
+  - "Hoe nat of droog is de plek? Blijft er na een bui water staan, of is de grond snel droog?"
+  - "Draagt de soort bij aan de natuur, bijvoorbeeld met bloemen voor insecten of bessen voor vogels?"
+  - "Welke soorten staan er al in de straat, het park of het plantsoen? Meer verschillende soorten is beter."
+  - "Hoeveel ruimte is er tussen de bomen, zodat ze elkaar niet in de weg groeien?"
+  - "Hoe groot is de boomspiegel, het stuk open grond rond de stam?"
+  - "Hebben bewoners last van allergieën, zoals hooikoorts door stuifmeel?"
+  - "Is de soort gevoelig voor ziekten en plagen, zoals de eikenprocessierups?"
+
+planttips:
+  - "Kies een boom die past bij de grootte van je tuin. Bepaal eerst hoe hoog hij mag worden en kies dan pas een soort."
+  - "Plant niet te dicht bij de erfgrens. Zo komen bladeren, bloesem en takken minder bij de buren terecht. Kijk naar de regels van je gemeente en overleg vooraf met je buren."
+  - "Geef de boom een ruime boomspiegel: een flink stuk open grond rond de stam, zonder tegels."
+  - "Een boom geeft schaduw en koelte. Denk vooraf na waar die schaduw valt, in je eigen tuin en bij de buren."
+  - "Graaf het plantgat voorzichtig. In de grond kunnen kabels, leidingen en rioolbuizen liggen. De wortels hebben ook ruimte nodig om te groeien."
+  - "Zorg voor een levende bodem. Laat afgevallen blad liggen en voeg compost, bladaarde of ruige mest toe. Daar leven wormen, schimmels en bacteriën van, en die maken de grond beter."
+  - "Plant je samen met de buurt? Spreek af wie de boom water geeft in droge periodes en wie de grond eromheen verzorgt."
+  - "Reken op de ruimte die de boom later inneemt. Een volwassen boom heeft al snel een kroon van 5 tot 10 meter breed."
+
+doorverwijzing: "Subsidie of hulp is soms mogelijk; kijk bij de landschapsorganisatie van jouw provincie."
+
+bron: "De Landschapswijzer, hoofdstuk Bomen/struiken in stad en dorp (Landschap Erfgoed Utrecht, 2021), p. 51–53"
