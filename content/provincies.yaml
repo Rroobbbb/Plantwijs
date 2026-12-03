@@ -1,0 +1,84 @@
+# PlantWijs — kennislaag: provincies en hun landschapsorganisatie
+#
+# Doel: per provincie één neutrale doorverwijzing naar de organisatie die
+# bewoners en grondeigenaren helpt bij aanleg en beheer van streekeigen
+# beplanting (het netwerk rond LandschappenNL: de provinciale stichtingen
+# landschapsbeheer en waar die niet meer bestaan de organisatie die hun rol
+# vervult). Géén subsidie-informatie: alleen naam + startpagina.
+#
+# De `id`-waarden zijn vast en worden ook gebruikt in `provincies:`-lijsten in
+# content/context_descriptions.yaml en content/maatregelen.yaml.
+
+provincies:
+  - id: drenthe
+    naam: Drenthe
+    organisatie:
+      naam: Landschapsbeheer Drenthe
+      url: https://lbdrenthe.nl
+
+  - id: flevoland
+    naam: Flevoland
+    organisatie:
+      naam: Landschapsbeheer Flevoland
+      url: https://www.landschapsbeheerflevoland.nl
+
+  - id: friesland
+    naam: Friesland
+    organisatie:
+      naam: Landschapsbeheer Friesland
+      url: https://www.landschapsbeheerfriesland.nl
+
+  - id: gelderland
+    naam: Gelderland
+    organisatie:
+      naam: Stichting Landschapsbeheer Gelderland
+      url: https://slgelderland.nl
+
+  - id: groningen
+    naam: Groningen
+    organisatie:
+      naam: Landschapsbeheer Groningen
+      url: https://www.landschapsbeheergroningen.nl
+
+  - id: limburg
+    naam: Limburg
+    # IKL failliet; rol overgenomen door Steunpunt Landschapsbeheer van Het Limburgs Landschap
+    organisatie:
+      naam: Het Limburgs Landschap (Steunpunt Landschapsbeheer)
+      url: https://www.limburgs-landschap.nl
+
+  - id: noord-brabant
+    naam: Noord-Brabant
+    organisatie:
+      naam: Brabants Landschap (Coördinatiepunt Landschapsbeheer)
+      url: https://www.brabantslandschap.nl
+
+  - id: noord-holland
+    naam: Noord-Holland
+    organisatie:
+      naam: Landschap Noord-Holland
+      url: https://www.landschapnoordholland.nl
+
+  - id: overijssel
+    naam: Overijssel
+    organisatie:
+      naam: Landschap Overijssel
+      url: https://www.landschapoverijssel.nl
+
+  - id: utrecht
+    naam: Utrecht
+    organisatie:
+      naam: Landschap Erfgoed Utrecht
+      url: https://www.landschaperfgoedutrecht.nl
+
+  - id: zeeland
+    naam: Zeeland
+    organisatie:
+      naam: Stichting Landschapsbeheer Zeeland
+      url: https://landschapsbeheerzeeland.nl
+
+  - id: zuid-holland
+    naam: Zuid-Holland
+    organisatie:
+      naam: Het Zuid-Hollands Landschap
+      url: https://www.zuidhollandslandschap.nl

@@ -75,6 +75,7 @@ from .pdok import (
     gmm_from_wms,
     vocht_from_gwt,
 )
+from .provincie import provincie_blok
 
 # ───────────────────── constanten
 BESTANDSNAAM = "beplantingswijzer_rapport.pdf"
@@ -105,10 +106,12 @@ BRON_LABELS: Dict[str, str] = {
     "ahn": "PDOK AHN WMS (DTM 0,5 m)",
     "gmm": "BRO Geomorfologische kaart (GMM) WMS",
     "nsn": "BKNSN 2023 (Natuurlijk Systeem Nederland)",
+    "provincie": "PDOK Locatieserver (reverse)",
 }
 
 BRONNENLIJST: Tuple[str, ...] = (
     "PDOK — Fysisch-geografische regio's (WFS), Ministerie van LNV.",
+    "PDOK Locatieserver (reverse geocoding) — gemeente en provincie, Kadaster.",
     "BRO Bodemkaart van Nederland 1:50.000 (WMS), via PDOK.",
     "BRO Grondwaterspiegeldiepte — grondwatertrap Gt/GHG/GLG (WMS), via PDOK.",
     "AHN — Actueel Hoogtebestand Nederland, DTM 0,5 m (WMS), via PDOK.",
@@ -343,13 +346,15 @@ def _veilig(naam: str, fn: Callable[[], Any], leeg: Any) -> Any:
 
 
 def _locatieprofiel(lat: float, lon: float) -> Dict[str, Optional[str]]:
-    """FGR, NSN, bodem, Gt/vocht, AHN en GMM voor een punt (elk apart afgevangen)."""
+    """FGR, NSN, bodem, Gt/vocht, AHN, GMM en provincie voor een punt."""
     fgr = _veilig("fgr", lambda: fgr_from_point(lat, lon), None)
     nsn = _veilig("nsn", lambda: nsn_from_point(lat, lon), None)
     bodem, _ = _veilig("bodem", lambda: bodem_from_bodemkaart(lat, lon), (None, {}))
     vocht, _, gt_code = _veilig("gwt", lambda: vocht_from_gwt(lat, lon), (None, {}, None))
     ahn, _ = _veilig("ahn", lambda: ahn_from_wms(lat, lon), (None, {}))
     gmm, _ = _veilig("gmm", lambda: gmm_from_wms(lat, lon), (None, {}))
+    prov = _veilig("provincie", lambda: provincie_blok(lat, lon), None) or {}
+    org = prov.get("organisatie") or {}
     return {
         "fgr": _tekst(fgr) or None,
         "nsn": _tekst(nsn) or None,
@@ -358,6 +363,11 @@ def _locatieprofiel(lat: float, lon: float) -> Dict[str, Optional[str]]:
         "gt_code": _tekst(gt_code) or None,
         "ahn": _tekst(ahn) or None,
         "gmm": _tekst(gmm) or None,
+        "gemeente": _tekst(prov.get("gemeente")) or None,
+        "provincie": _tekst(prov.get("naam")) or None,
+        "provincie_id": _tekst(prov.get("id")) or None,
+        "organisatie_naam": _tekst(org.get("naam")) or None,
+        "organisatie_url": _tekst(org.get("url")) or None,
     }
 
 
@@ -371,6 +381,7 @@ def _kennislaag(profiel: Dict[str, Optional[str]]) -> Dict[str, Any]:
             bodem=profiel.get("bodem"),
             vocht=profiel.get("vocht"),
             gt_code=profiel.get("gt_code"),
+            provincie=profiel.get("provincie_id"),
         )
     except Exception as e:
         print("[REPORT] kennislaag faalde:", e)
@@ -468,7 +479,10 @@ def _profieltabel(profiel: Dict[str, Optional[str]], s: Dict[str, ParagraphStyle
         vocht_weergave = ""
 
     ahn = _tekst(profiel.get("ahn"))
+    plaats = ", ".join(p for p in (_tekst(profiel.get("gemeente")),
+                                   _tekst(profiel.get("provincie"))) if p)
     regels = [
+        ("Gemeente en provincie", plaats, "provincie"),
         ("Landschapsregio (FGR)", _hoofdletter(profiel.get("fgr")), "fgr"),
         ("Bodem", _hoofdletter(profiel.get("bodem")), "bodem"),
         ("Vochtklasse (Gt)", vocht_weergave, "gwt"),
@@ -890,6 +904,15 @@ def maak_rapport(
         "Beplantingsvormen die bij dit landschap horen. Kies er één of twee die passen "
         "bij de ruimte die je hebt.", s))
     story.extend(_vormenblok(kennis.get("aanbevolen_beplanting") or [], s))
+    org_naam = _tekst(profiel.get("organisatie_naam"))
+    if org_naam:
+        org_url = _tekst(profiel.get("organisatie_url"))
+        waar = f" in {_tekst(profiel.get('provincie'))}" if _tekst(profiel.get("provincie")) else ""
+        org_weergave = f"{org_naam} ({org_url})" if org_url else org_naam
+        story.append(Paragraph(
+            f"Hulp dichtbij: {_esc(org_weergave)} helpt bewoners en grondeigenaren"
+            f"{_esc(waar)} met advies over aanleg en beheer van streekeigen beplanting.",
+            s["tekst"]))
 
     # 6b ── groen in stad en dorp (alleen op bebouwde plekken)
     stad = _stad_dorp_data(profiel)

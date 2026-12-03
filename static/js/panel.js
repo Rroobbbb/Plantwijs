@@ -169,7 +169,7 @@ export function renderAdvies(data, point) {
 
   const landschapHtml = renderLandschapHtml(safe.landschap);
   const wortelHtml = renderWortelHtml(safe.wortelbare_diepte);
-  const doenHtml = renderDoenHtml(safe.aanbevolen_beplanting);
+  const doenHtml = renderDoenHtml(safe.aanbevolen_beplanting, safe.provincie);
   const stadDorpHtml = renderStadDorpHtml(safe.stad_dorp);
   const nothingYet = !landschapHtml && !wortelHtml && !doenHtml;
 
@@ -542,7 +542,7 @@ function renderWortelHtml(wortel) {
  * @param {unknown} list
  * @returns {string} lege string als er niets is.
  */
-function renderDoenHtml(list) {
+function renderDoenHtml(list, provincieBlok) {
   if (!Array.isArray(list) || !list.length) return '';
 
   const cards = list
@@ -573,7 +573,31 @@ function renderDoenHtml(list) {
     .filter(Boolean)
     .join('');
 
-  return cards;
+  if (!cards) return '';
+  return cards + renderOrganisatieFootHtml(provincieBlok);
+}
+
+/**
+ * Eén neutrale doorverwijsregel naar de provinciale landschapsorganisatie
+ * (veld `provincie.organisatie` van /advies/geo). Geen subsidie-informatie.
+ * @param {unknown} provincieBlok
+ * @returns {string}
+ */
+function renderOrganisatieFootHtml(provincieBlok) {
+  if (!provincieBlok || typeof provincieBlok !== 'object') return '';
+  const blok = /** @type {Object} */ (provincieBlok);
+  const org = blok.organisatie && typeof blok.organisatie === 'object'
+    ? /** @type {Object} */ (blok.organisatie) : null;
+  if (!org) return '';
+  const naam = text(org.naam);
+  const url = text(org.url);
+  if (!naam) return '';
+  const provincie = text(blok.naam);
+  const waar = provincie && !isEmpty(provincie) ? ` in ${esc(provincie)}` : '';
+  const wie = url && /^https:\/\//.test(url)
+    ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(naam)}</a>`
+    : esc(naam);
+  return `<p class="doen-foot">Hulp dichtbij: ${wie} helpt bewoners en grondeigenaren${waar} met advies over aanleg en beheer van streekeigen beplanting.</p>`;
 }
 
 /**
@@ -768,5 +792,20 @@ export function locationLabel(point, data) {
   const coords = `${fmtCoord(point.lat)}, ${fmtCoord(point.lon)}`;
   const found = data && data.locatie ? text(data.locatie.adres_gevonden) : '';
   const label = found || text(point.label);
-  return label && !isEmpty(label) ? `${label} · ${coords}` : coords;
+
+  // Gemeente + provincie uit het antwoord (PDOK Locatieserver reverse).
+  const prov = data && data.provincie && typeof data.provincie === 'object'
+    ? /** @type {Object} */ (data.provincie) : null;
+  const gemeente = prov ? text(prov.gemeente) : '';
+  const provincie = prov ? text(prov.naam) : '';
+  let plaats = [gemeente, provincie].filter((s) => s && !isEmpty(s)).join(', ');
+  if (plaats && label && gemeente && label.toLowerCase().includes(gemeente.toLowerCase())) {
+    plaats = provincie; // gemeente zit al in het adreslabel
+  }
+
+  const delen = [];
+  if (label && !isEmpty(label)) delen.push(label);
+  if (plaats && !isEmpty(plaats)) delen.push(plaats);
+  delen.push(coords);
+  return delen.join(' · ');
 }

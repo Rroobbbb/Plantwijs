@@ -65,6 +65,11 @@ or coordinate pair it returns:
 - the indicative rootable depth, with its limiting factors;
 - planting forms that belong in that landscape (wooded bank, shrub hedge,
   pollard trees, orchard, flowery field margin, ...), with example species;
+  region-bound forms (such as the braided Maasheggen hedge) only appear in
+  their own region;
+- the municipality and province of the point, province-specific sentences in
+  the landscape stories, and a neutral referral to the provincial landscape
+  organisation that helps residents with planting and maintenance;
 - a species list of 1644 trees and shrubs, filtered on the soil and moisture of
   that spot, with the Dutch status native / naturalised / exotic and a flag for
   invasive species.

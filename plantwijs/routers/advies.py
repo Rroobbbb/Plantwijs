@@ -22,6 +22,7 @@ from ..services.dataset import (
 )
 from ..services.geocode import zoek_adres
 from ..services.nsn import nsn_from_point, nsn_status
+from ..services.provincie import provincie_blok
 from ..services.pdok import (
     RUWE_BODEM_KEY,
     ahn_from_wms,
@@ -164,6 +165,11 @@ def advies_geo(
         "ahn", bronnen_status, lambda: ahn_from_wms(lat, lon), (None, {}))
     gmm_val, _props_gmm = _veilig(
         "gmm", bronnen_status, lambda: gmm_from_wms(lat, lon), (None, {}))
+    # Provincie + gemeente (PDOK Locatieserver reverse): lokaliseert de
+    # landschapsverhalen en de streekgebonden vormen; None = landelijke tekst.
+    prov_blok = _veilig(
+        "provincie", bronnen_status, lambda: provincie_blok(lat, lon), None)
+    provincie_id = (prov_blok or {}).get("id")
 
     bodem_val = bodem_raw
     vocht_val = vocht_raw
@@ -226,6 +232,9 @@ def advies_geo(
         "advies": items,
         # ── additief (WP6): waar dit advies over gaat
         "locatie": {"adres_gevonden": adres_gevonden, "lat": lat, "lon": lon},
+        # ── additief (U7): provincie, gemeente en de provinciale
+        #    landschapsorganisatie (neutrale doorverwijzing, geen subsidie-info)
+        "provincie": prov_blok,
         "elapsed_ms": int((time.time()-t0)*1000),
     }
 
@@ -238,6 +247,7 @@ def advies_geo(
             bodem=bodem_val,
             vocht=vocht_val,
             gt_code=gt_code,
+            provincie=provincie_id,
         ))
     except Exception as e:  # kennislaag mag de rest nooit slopen
         print("[ADVIES] kennislaag faalde:", e)
@@ -276,6 +286,9 @@ def advies_geo(
 def api_context(
     category: str = Query(...),
     value: str = Query(...),
+    provincie: Optional[str] = Query(
+        None,
+        description="Provincie(-id) van de locatie, bijv. 'gelderland'; voegt de regionale zinnen toe."),
 ):
     """Landschapsverhaal per kaartwaarde (content/context_descriptions.yaml).
 
@@ -286,7 +299,7 @@ def api_context(
     cat = str(category or "").strip().lower()
     if cat not in categorieen() or not str(value or "").strip():
         return JSONResponse({"error": "not_found"}, status_code=404)
-    data = beschrijf(cat, value)
+    data = beschrijf(cat, value, provincie=provincie)
     if not data:
         return JSONResponse({"error": "not_found"}, status_code=404)
     return JSONResponse(_clean(data))

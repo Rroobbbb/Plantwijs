@@ -21,6 +21,7 @@ meta:
     titel: "kopregel voor de gebruiker"
     ontstaan: "hoe dit landschap is ontstaan, 3-6 zinnen"
     versterken: "concrete maatregelen die een bewoner zelf kan nemen"
+    regionaal: "optioneel; lijst blokken met 'provincies' (id's) en 'ontstaan' en/of 'versterken' die alleen in die provincies achter de landelijke tekst worden geplakt"
     bron: "herkomst van de kaartwaarde"
 
 categorieen:
@@ -45,19 +46,7 @@ categorieen:
         het eind van de negentiende eeuw plaggen en mest op hun akkers, waardoor een
         dik donker esdek groeide; de lagere en nattere delen bleven heide en woeste
         grond tot ze in de negentiende en twintigste eeuw werden ontgonnen tot akker,
-        weiland en bos. In het noorden heeft dit landschap herkenbare streekvormen. In
-        de Friese Wouden en het Zuidelijk Westerkwartier liggen lange smalle kavels,
-        omzoomd door houtwallen en door elzensingels langs de sloten. In Drenthe en
-        Westerwolde liggen esdorpen met open essen, bosjes langs de esrand en beekdalen
-        met houtwallen. In Salland en Twente bepalen essen, oude hoeven met het erf op
-        de flank van de es, beken en lanen het beeld. Rond Winterswijk ligt een
-        kleinschalig coulisselandschap van bosjes, houtwallen, beken en open essen. Op
-        het Oude Land van Texel scheiden op de hogere grond geen houtwallen maar wallen
-        van gestapelde graszoden de percelen. In de Meierij en de Kempen in Noord-Brabant
-        wisselen dekzandruggen, beekdalen en natte laagtes elkaar af; op de randen van de
-        beekdalen liggen open akkers met een bolle vorm, en in de Meierij staan van oudsher
-        populieren langs wegen en perceelranden. De Peel is een jong ontginningslandschap
-        met rechte wegen en grote open ruimtes.
+        weiland en bos.
       versterken:
         - "Leg een houtwal of houtsingel aan langs de perceelrand. Dat is hier van oudsher de manier om een erf of akker af te bakenen; op nattere grond langs een sloot past een elzensingel beter."
         - "Kies soorten die met arme, droge grond overweg kunnen: zomereik, ruwe berk, lijsterbes, hazelaar en sporkehout."
@@ -65,6 +54,37 @@ categorieen:
         - "Maak aan de zonzijde van de beplanting een kruidenrijke zoom van twee tot vier meter breed. Maai die één keer per jaar en voer het maaisel af."
         - "Bemest niet en breng geen tuinaarde aan. De schraalheid hoort bij dit landschap en levert juist de meeste bloemen en insecten op."
         - "Laat dood hout liggen en stapel snoeihout op tot een takkenril langs de houtwal."
+      regionaal:
+        - provincies: [friesland, groningen]
+          ontstaan: >-
+            In de Friese Wouden en het Zuidelijk Westerkwartier liggen lange smalle
+            kavels, omzoomd door houtwallen en door elzensingels langs de sloten.
+        - provincies: [drenthe, groningen]
+          ontstaan: >-
+            In Drenthe en Westerwolde liggen esdorpen met open essen, bosjes langs de
+            esrand en beekdalen met houtwallen.
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Salland en Twente bepalen essen, oude hoeven met het erf op de flank van
+            de es, beken en lanen het beeld.
+        - provincies: [gelderland]
+          ontstaan: >-
+            Rond Winterswijk ligt een kleinschalig coulisselandschap van bosjes,
+            houtwallen, beken en open essen.
+        - provincies: [noord-holland]
+          ontstaan: >-
+            Op het Oude Land van Texel scheiden op de hogere grond geen houtwallen maar
+            wallen van gestapelde graszoden de percelen.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In de Meierij en de Kempen in Noord-Brabant wisselen dekzandruggen, beekdalen
+            en natte laagtes elkaar af; op de randen van de beekdalen liggen open akkers
+            met een bolle vorm, en in de Meierij staan van oudsher populieren langs wegen
+            en perceelranden.
+        - provincies: [noord-brabant, limburg]
+          ontstaan: >-
+            De Peel is een jong ontginningslandschap met rechte wegen en grote open
+            ruimtes.
       bron: "FGR (PDOK); Geologie van Nederland (TNO-GDN), dekzand en podzolbodem; RCE, Oude akkercomplexen; RCE, Elzensingels (cultuurhistorisch beheer); provincie Groningen, Omgevingsvisie 2026-2050 (deelgebieden uit de Kwaliteitsgids); provincie Drenthe, Omgevingsvisie Drenthe 2022; provincie Overijssel, Catalogus Gebiedskenmerken (essenlandschap, oude hoevenlandschap); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Winterswijk); provincie Noord-Holland, Bijzonder Provinciaal Landschap Texel en Leidraad Landschap en Cultuurhistorie (ensemble Texel); RCE, Panorama Landschap (Meierij, Eindhoven en de Kempen, De Peel)"
 
     - id: heuvelland
@@ -105,27 +125,40 @@ categorieen:
         kommen. Mensen gingen wonen en boeren op de oeverwallen, met boomgaarden,
         hagen en akkers, terwijl de kommen grasland, wilg en els bleven. Vanaf de
         middeleeuwen zijn er dijken aangelegd; sindsdien overstroomt alleen nog het
-        gebied buitendijks, de uiterwaard. In de Betuwe en langs de Linge zijn de
-        oeverwallen kleinschalig, met boomgaarden waarin vaak nog hoogstambomen staan;
-        de kommen erachter zijn open, met grienden, populierenbosjes en rechte wegen met
-        populieren. In het Kromme Rijngebied horen hoogstamboomgaarden bij het beeld, en
-        tussen de Kromme Rijn en de Utrechtse Heuvelrug ligt het halfopen landschap van
-        de Langbroekerwetering met weilanden en landgoedbossen. In de Ooijpolder staan
-        de open kommen en smalle oeverwallen in scherp contrast met de beboste stuwwal
-        van Nijmegen. Langs de Maas in Noord- en Midden-Limburg en het Land van Cuijk
-        liggen de dorpen in een rij op de hogere terrassen, met de akkers op de hoge
-        terrassen en wei- en hooiland in de lage overstromingsvlakte. In de uiterwaarden
-        bij Boxmeer ligt het Maasheggengebied: kleine weilanden, gescheiden door dichte
-        heggen en houtsingels, veelal van meidoorn. Die heggen dienden als veekering en
-        leverden brand- en geriefhout; bij hoogwater remden ze het water af, waardoor er
-        meer slib bezonk.
+        gebied buitendijks, de uiterwaard.
       versterken:
-        - "Plant een meidoornhaag als erfgrens of veekering op de hogere oeverwal. Dat is hier de klassieke perceelscheiding. Langs de Maas bij Boxmeer hoort de gevlochten meidoornheg rond kleine weilanden bij het streekbeeld."
+        - "Plant een meidoornhaag als erfgrens of veekering op de hogere oeverwal. Dat is hier de klassieke perceelscheiding."
         - "Leg een hoogstamboomgaard aan op de oeverwal; de grond is daar van nature geschikt en boomgaarden horen bij het streekbeeld."
         - "Zet knotwilgen langs een sloot of kavelgrens en knot ze om de drie tot vijf jaar."
         - "Kies in de lage, natte kom voor zwarte els, schietwilg en gelderse roos in plaats van soorten van droge grond."
         - "Combineer een haag met een brede bloemrijke zoom aan de zonzijde; dat levert veel op voor insecten, vogels en kleine zoogdieren."
         - "Informeer bij de rivierbeheerder of het waterschap voordat je in de uiterwaard of vlak langs een watergang plant; daar gelden beperkingen vanwege de waterafvoer."
+      regionaal:
+        - provincies: [gelderland]
+          ontstaan: >-
+            In de Betuwe en langs de Linge zijn de oeverwallen kleinschalig, met
+            boomgaarden waarin vaak nog hoogstambomen staan; de kommen erachter zijn
+            open, met grienden, populierenbosjes en rechte wegen met populieren. In de
+            Ooijpolder staan de open kommen en smalle oeverwallen in scherp contrast met
+            de beboste stuwwal van Nijmegen.
+        - provincies: [utrecht]
+          ontstaan: >-
+            In het Kromme Rijngebied horen hoogstamboomgaarden bij het beeld, en tussen
+            de Kromme Rijn en de Utrechtse Heuvelrug ligt het halfopen landschap van de
+            Langbroekerwetering met weilanden en landgoedbossen.
+        - provincies: [limburg, noord-brabant]
+          ontstaan: >-
+            Langs de Maas in Noord- en Midden-Limburg en het Land van Cuijk liggen de
+            dorpen in een rij op de hogere terrassen, met de akkers op de hoge terrassen
+            en wei- en hooiland in de lage overstromingsvlakte.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In de uiterwaarden bij Boxmeer ligt het Maasheggengebied: kleine weilanden,
+            gescheiden door dichte heggen en houtsingels, veelal van meidoorn. Die heggen
+            dienden als veekering en leverden brand- en geriefhout; bij hoogwater remden
+            ze het water af, waardoor er meer slib bezonk.
+          versterken:
+            - "Langs de Maas bij Boxmeer hoort de gevlochten meidoornheg rond kleine weilanden bij het streekbeeld."
       bron: "FGR (PDOK); Geologie van Nederland (TNO-GDN), rivierlandschap; Rijkswaterstaat, beheer van uiterwaarden; provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Gelderse Poort, Rivierengebied); provincie Utrecht, Kwaliteitsgids Utrechtse Landschappen (Rivierengebied); Landschap Erfgoed Utrecht, De Landschapswijzer (2021); RCE, Panorama Landschap - Maasvallei; Kenniscentrum Immaterieel Erfgoed Nederland, Maasheggenvlechten"
 
     - id: zeekleigebied
@@ -141,25 +174,39 @@ categorieen:
         nu juist iets hoger in het veld liggen: kreekruggen. Vanaf de middeleeuwen
         legden mensen dijken aan en polderden ze stuk voor stuk gebieden in. Het
         resultaat is een open landschap met rechte kavels, brede sloten en weinig
-        opgaand groen. In het noorden van Groningen en Friesland liggen oude dorpen en
-        boerderijen op wierden en terpen, verbonden door slingerende natuurlijke
-        waterlopen; langs de kust staan boerderijen in rijen langs oude dijken, elk als
-        een groen eiland in de open ruimte. Ook de Flevolandse polders vallen op deze
-        kaart onder het zeekleigebied, maar die zijn pas in de twintigste eeuw uit de
-        Zuiderzee drooggemalen. In West-Friesland liggen de dorpen als lange, licht
-        gebogen linten op de kreekruggen, waar erfbeplanting en tuinen het groene beeld
-        bepalen. In droogmakerijen als de Beemster horen lanen langs de wegen en beplante
-        erven bij het beeld. Op Walcheren en in de Zak van Zuid-Beveland liggen de dorpen,
-        boerderijen en wegen op kreekruggen, waar beplanting het beeld kleinschalig maakt,
-        terwijl de lage gronden ertussen open zijn. Veel binnendijken zijn er beplant, vaak
-        met populieren en hier en daar struweel.
+        opgaand groen.
       versterken:
-        - "Houd de openheid in stand: concentreer beplanting op en rond het erf en niet midden in het open veld. Plant nooit op of vlak langs een dijk zonder overleg met het waterschap, ook niet op de beplante binnendijken in Zeeland."
+        - "Houd de openheid in stand: concentreer beplanting op en rond het erf en niet midden in het open veld. Plant nooit op of vlak langs een dijk zonder overleg met het waterschap."
         - "Leg een erfsingel aan aan de wind- en noordzijde van het erf; een dichte, gelaagde singel is hier de gebruikelijke vorm."
         - "Kies soorten die zware klei en wind verdragen: schietwilg, fladderiep, gladde iep, eenstijlige meidoorn en vlier."
         - "Plant een enkele grote solitaire boom of een kleine boomgroep bij de oprit als markering van het erf."
         - "Maak een kruidenrijke rand langs de sloot; die verbindt het erf met het slotenpatroon van de polder."
         - "Vermijd soorten van arme zandgrond en van zure bodems; op kalkrijke, zware klei komen die niet tot hun recht."
+      regionaal:
+        - provincies: [groningen, friesland]
+          ontstaan: >-
+            In het noorden van Groningen en Friesland liggen oude dorpen en boerderijen
+            op wierden en terpen, verbonden door slingerende natuurlijke waterlopen;
+            langs de kust staan boerderijen in rijen langs oude dijken, elk als een
+            groen eiland in de open ruimte.
+        - provincies: [flevoland]
+          ontstaan: >-
+            Ook de Flevolandse polders vallen op deze kaart onder het zeekleigebied,
+            maar die zijn pas in de twintigste eeuw uit de Zuiderzee drooggemalen.
+        - provincies: [noord-holland]
+          ontstaan: >-
+            In West-Friesland liggen de dorpen als lange, licht gebogen linten op de
+            kreekruggen, waar erfbeplanting en tuinen het groene beeld bepalen. In
+            droogmakerijen als de Beemster horen lanen langs de wegen en beplante erven
+            bij het beeld.
+        - provincies: [zeeland]
+          ontstaan: >-
+            Op Walcheren en in de Zak van Zuid-Beveland liggen de dorpen, boerderijen en
+            wegen op kreekruggen, waar beplanting het beeld kleinschalig maakt, terwijl
+            de lage gronden ertussen open zijn. Veel binnendijken zijn er beplant, vaak
+            met populieren en hier en daar struweel.
+          versterken:
+            - "Plant ook op de beplante binnendijken in Zeeland niet zonder overleg met het waterschap."
       bron: "FGR (PDOK); Geologie van Nederland (TNO-GDN), zeekleilandschap en kreekrug; provincie Groningen, Omgevingsvisie 2026-2050 (Wierdenland en Waddenkust, Oldambt); Rijkswaterstaat, 100 jaar Zuiderzeewet; provincie Noord-Holland, Leidraad Landschap en Cultuurhistorie (ensembles West-Friesland Midden en Schermer-Beemster); provincie Zeeland, Uitvoeringsprogramma Nationaal Landschap Zuidwest Zeeland (2006)"
 
     - id: laagveengebied
@@ -175,25 +222,40 @@ categorieen:
         sloten om het veen te ontwateren en er te kunnen boeren, maar door die
         ontwatering klonk het veen in en zakte het land. Later is er op veel plaatsen
         veen gebaggerd voor turf, waardoor petgaten en plassen ontstonden. Wat overbleef
-        is een nat, open landschap met lange smalle kavels en heel veel water. In
-        Friesland rekent de provincie het veenweidelandschap, naast het
-        kleiterpenlandschap en het houtwallenlandschap, tot de bijzondere historische
-        cultuurlandschappen. In de Kop van Overijssel staan de boerderijen in linten
-        langs vaarten en wegen; bij Staphorst en Rouveen horen daar lange smalle kavels
-        met houtsingels bij, en in Polder Mastenbroek staan de boerderijen op huisterpen.
-        In het westen van Utrecht is het veen vanaf de elfde eeuw in strakke blokken
-        ontgonnen. Daar liggen houtkaden: lage kaden beplant met hakhout, die er ook
-        tiendwegen worden genoemd. In het middengebied van de Krimpenerwaard zijn de
-        oude ontginningsverkaveling en het watersysteem nog grotendeels intact; daar maken erfbeplanting, rijen
-        knotwilgen en het opgaande groen van eendenkooien en geriefbosjes het vlakke,
-        open veenweidelandschap beleefbaar.
+        is een nat, open landschap met lange smalle kavels en heel veel water.
       versterken:
-        - "Plant elzensingels langs de kavelsloten. Dat is hier de klassieke lijn in het landschap en het houdt de smalle verkaveling zichtbaar. In West-Utrecht past ook een houtkade: een lage kade met hakhout van zwarte els, schietwilg en meidoorn, die je eens in de tien tot vijftien jaar gefaseerd afzet."
+        - "Plant elzensingels langs de kavelsloten. Dat is hier de klassieke lijn in het landschap en het houdt de smalle verkaveling zichtbaar."
         - "Kies soorten die natte voeten verdragen: zwarte els, schietwilg, grauwe wilg, geoorde wilg, gelderse roos en sporkehout."
-        - "Zet knotwilgen langs de sloot en knot ze in cyclus; oude knotwilgen leveren nestholtes op voor vogels en vleermuizen. In de Krimpenerwaard passen ook erfbeplanting en een klein geriefbosje bij het open veenweidebeeld."
+        - "Zet knotwilgen langs de sloot en knot ze in cyclus; oude knotwilgen leveren nestholtes op voor vogels en vleermuizen."
         - "Plant in lijnen langs de kavelrichting en niet in blokken; de lange strookvormige verkaveling is het kenmerk van dit gebied."
         - "Houd afstand tot de slootkant en stem het onderhoudspad af met het waterschap voordat je plant."
         - "Laat oevers gefaseerd staan: maai niet alles tegelijk, zodat riet- en ruigtezomen blijven bestaan voor vogels en insecten."
+      regionaal:
+        - provincies: [friesland]
+          ontstaan: >-
+            In Friesland rekent de provincie het veenweidelandschap, naast het
+            kleiterpenlandschap en het houtwallenlandschap, tot de bijzondere historische
+            cultuurlandschappen.
+        - provincies: [overijssel]
+          ontstaan: >-
+            In de Kop van Overijssel staan de boerderijen in linten langs vaarten en
+            wegen; bij Staphorst en Rouveen horen daar lange smalle kavels met
+            houtsingels bij, en in Polder Mastenbroek staan de boerderijen op huisterpen.
+        - provincies: [utrecht]
+          ontstaan: >-
+            In het westen van Utrecht is het veen vanaf de elfde eeuw in strakke blokken
+            ontgonnen. Daar liggen houtkaden: lage kaden beplant met hakhout, die er ook
+            tiendwegen worden genoemd.
+          versterken:
+            - "In West-Utrecht past ook een houtkade: een lage kade met hakhout van zwarte els, schietwilg en meidoorn, die je eens in de tien tot vijftien jaar gefaseerd afzet."
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            In het middengebied van de Krimpenerwaard zijn de oude
+            ontginningsverkaveling en het watersysteem nog grotendeels intact; daar maken
+            erfbeplanting, rijen knotwilgen en het opgaande groen van eendenkooien en
+            geriefbosjes het vlakke, open veenweidelandschap beleefbaar.
+          versterken:
+            - "In de Krimpenerwaard passen ook erfbeplanting en een klein geriefbosje bij het open veenweidebeeld."
       bron: "FGR (PDOK); Geologie van Nederland (TNO-GDN), veenlandschap; natuurkennis.nl (OBN), Laagveen- en zeekleilandschap; provincie Fryslân, Omgevingsprogramma Erf-Goed 2025-2028; provincie Overijssel, Catalogus Gebiedskenmerken (laagveenontginningen); Landschap Erfgoed Utrecht, De Landschapswijzer (2021), houtkade; Hoogheemraadschap De Stichtse Rijnlanden, Duizend jaar waterbeheer in de Stichtse Rijnlanden (cope-ontginningen); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Middengebied Krimpenerwaard)"
 
     - id: duinen
@@ -210,24 +272,33 @@ categorieen:
         is het van nature kalkarm. Bovendien spoelt kalk in de loop van de eeuwen uit de
         bovengrond weg, waardoor de oude duinen zuur en arm zijn. In de laagtes tussen de
         duinen komt het grondwater dicht aan de oppervlakte, waardoor daar juist vochtige
-        en soms kalkrijke omstandigheden heersen. Op Texel ligt achter de duinen het Oude
-        Land rond de Hoge Berg: een glooiende bult van keileem, waar wallen van gestapelde
-        graszoden de percelen scheiden en wadkreken in de polders aan het vroegere
-        waddenlandschap herinneren. Op de Kop van Goeree, ten westen en noorden van
-        Ouddorp, legden boeren in de middeleeuwen in de binnenduinrand kleine akkers aan,
-        omgeven door een aarden wal van ongeveer een meter hoog met een greppel erlangs,
-        beplant met stekelige struiken zoals meidoorn; wal en greppel dienden als
-        perceelgrens en veekering. Later groeven boeren de akkers af om dichter bij het
-        grondwater te komen en wierpen de grond langs de randen op. Zo ontstonden
-        zandwallen tot wel vier meter hoog, die later begroeid raakten met meidoorn en
-        iep en daarna vooral met eik.
+        en soms kalkrijke omstandigheden heersen.
       versterken:
         - "Gebruik struiken die zout en wind verdragen: duindoorn, wilde liguster, eenstijlige meidoorn, vlier, kruipwilg en duinroos."
         - "Houd de beplanting laag en gesloten. Losse, hoge bomen waaien in de zeewind snel scheef of sterven af aan de zeezijde."
-        - "Plant aan de luwe kant van het erf en laat de zeezijde open of laag begroeid. Op de Kop van Goeree versterk je vooral de beplanting op de bestaande aarden wallen en zandwallen rond de kleine akkers; graaf die wallen niet af."
+        - "Plant aan de luwe kant van het erf en laat de zeezijde open of laag begroeid."
         - "Vermijd soorten die zich in de duinen agressief uitbreiden, zoals rimpelroos, Amerikaanse vogelkers en pontische rododendron."
         - "Bemest niet en geef geen extra water. De duinbodem hoort schraal en droog te zijn; juist daar horen de bijzondere soorten."
         - "Laat open zand en korte, schrale vegetatie waar mogelijk in stand; veel duinsoorten hebben kaal, stuivend zand nodig."
+      regionaal:
+        - provincies: [noord-holland]
+          ontstaan: >-
+            Op Texel ligt achter de duinen het Oude Land rond de Hoge Berg: een
+            glooiende bult van keileem, waar wallen van gestapelde graszoden de percelen
+            scheiden en wadkreken in de polders aan het vroegere waddenlandschap
+            herinneren.
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            Op de Kop van Goeree, ten westen en noorden van Ouddorp, legden boeren in de
+            middeleeuwen in de binnenduinrand kleine akkers aan, omgeven door een aarden
+            wal van ongeveer een meter hoog met een greppel erlangs, beplant met
+            stekelige struiken zoals meidoorn; wal en greppel dienden als perceelgrens
+            en veekering. Later groeven boeren de akkers af om dichter bij het
+            grondwater te komen en wierpen de grond langs de randen op. Zo ontstonden
+            zandwallen tot wel vier meter hoog, die later begroeid raakten met meidoorn
+            en iep en daarna vooral met eik.
+          versterken:
+            - "Op de Kop van Goeree versterk je vooral de beplanting op de bestaande aarden wallen en zandwallen rond de kleine akkers; graaf die wallen niet af."
       bron: "FGR (PDOK); Geologie van Nederland (TNO-GDN), kustduin; natuurkennis.nl (OBN), Duin- en kustlandschap; provincie Noord-Holland, Bijzonder Provinciaal Landschap Texel - Oude Land en aandijkingen; eigen puntsteekproef FGR op Texel (Hoge Berg, Eierland); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Zandwallen- en Schurvelingenlandschap Ouddorp); gemeente Goeree-Overflakkee, toelichting zandwallen en schurvelingen (2019); eigen puntsteekproef FGR bij Ouddorp"
 
     - id: getijdengebied
@@ -544,22 +615,38 @@ categorieen:
         dat van dertig centimeter tot ruim een meter dik kan zijn. Zulke essen liggen
         bijna altijd op de hogere, droge delen van het zandlandschap, vlak bij het dorp.
         De randen zijn vaak nog te herkennen aan een steilrandje met oude eiken of een
-        houtwal eromheen. In Drenthe en Westerwolde horen de essen bij het
-        esdorpenlandschap en zijn ze omzoomd door bosjes, houtwallen of soms een ringwal.
-        In Overijssel beschermt de provincie de openheid en het reliëf van de essen en
-        hoort de rand van de es zichtbaar te blijven als groene mantel. Rond Winterswijk
-        en aan de oostflank van de Veluwe, bij Wissel, Emst en Tongeren, liggen nog grote
-        open essen. Ook in Noord-Brabant kregen de oude akkers door het opbrengen van
-        het mengsel van mest en plaggen een kenmerkende bolle vorm. In de
-        Meierij en de Kempen liggen nog op veel plaatsen open, bolle akkercomplexen op de
-        randen van de beekdalen en op de dekzandruggen. In de Peel lagen daarnaast losse
-        ontginningen, kampen, omgeven door houtwallen of heggen.
+        houtwal eromheen.
       versterken:
         - "Houd het open middenveld van de es open. De waarde zit juist in het bolle, onbebouwde akkervlak."
-        - "Versterk de rand: een houtwal, een eikenrij of een steilrandbeplanting langs de esrand maakt de vorm weer zichtbaar, als groene mantel om de open es. Rond een kleine kamp in de Peel past een houtwal of heg rondom."
+        - "Versterk de rand: een houtwal, een eikenrij of een steilrandbeplanting langs de esrand maakt de vorm weer zichtbaar, als groene mantel om de open es."
         - "Kies soorten van de zandgrond: zomereik, ruwe berk, hazelaar, lijsterbes en sleedoorn."
         - "Leg langs de esrand een bloemrijke akkerrand of kruidenzoom aan van enkele meters breed."
         - "Plant geen bos midden op de es; dat wist het historische patroon uit."
+      regionaal:
+        - provincies: [drenthe, groningen]
+          ontstaan: >-
+            In Drenthe en Westerwolde horen de essen bij het esdorpenlandschap en zijn ze
+            omzoomd door bosjes, houtwallen of soms een ringwal.
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Overijssel beschermt de provincie de openheid en het reliëf van de essen
+            en hoort de rand van de es zichtbaar te blijven als groene mantel.
+        - provincies: [gelderland]
+          ontstaan: >-
+            Rond Winterswijk en aan de oostflank van de Veluwe, bij Wissel, Emst en
+            Tongeren, liggen nog grote open essen.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In Noord-Brabant kregen de oude akkers door het opbrengen van het mengsel van
+            mest en plaggen een kenmerkende bolle vorm. In de Meierij en de Kempen liggen
+            nog op veel plaatsen open, bolle akkercomplexen op de randen van de beekdalen
+            en op de dekzandruggen.
+        - provincies: [noord-brabant, limburg]
+          ontstaan: >-
+            In de Peel lagen losse ontginningen, kampen, omgeven door houtwallen of
+            heggen.
+          versterken:
+            - "Rond een kleine kamp in de Peel past een houtwal of heg rondom."
       bron: "BRO Geomorfologische kaart (GMM, PDOK); RCE, Oude akkercomplexen (cultuurhistorisch beheer); provincie Drenthe, Omgevingsvisie Drenthe 2022 (Esdorpenlandschap); provincie Groningen, Omgevingsvisie 2026-2050 (Westerwolde); provincie Overijssel, Catalogus Gebiedskenmerken (essenlandschap); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Veluwe, Winterswijk); RCE, Panorama Landschap (Meierij, Eindhoven en de Kempen, De Peel)"
 
     - id: dekzandrug
@@ -574,19 +661,28 @@ categorieen:
         en ongeveer honderd meter breed worden en zijn meestal maar één tot enkele meters
         hoog, maar in het vlakke zandlandschap is dat genoeg om droog te liggen. Juist
         daarom lagen de eerste akkers, boerderijen, kerken en wegen op deze ruggen. Het
-        zand is arm en doorlatend, dus regenwater zakt snel weg. In Salland en Twente
-        liggen op zulke ruggen de essen en de oude hoeven, met de erven op de flank. Op
-        de flanken van de Utrechtse Heuvelrug en in de Gelderse Vallei horen houtwallen
-        en kleine akkers, kampen, bij het beeld. In Zeeuws-Vlaanderen, ten zuiden van
-        Aardenburg, ligt op evenwijdige dekzandruggen een besloten, kleinschalig landschap
-        met kreken en kleine akkers, als overgang van de polders naar het
-        zuidelijker gelegen dekzandgebied.
+        zand is arm en doorlatend, dus regenwater zakt snel weg.
       versterken:
         - "Leg een houtwal of houtsingel aan langs de rug; die volgt de vorm van het landschap en maakt hem zichtbaar."
         - "Kies droogteverdragende soorten: zomereik, wintereik, ruwe berk, lijsterbes, hazelaar en sleedoorn."
         - "Plant een solitaire eik of een kleine eikengroep op het hoogste punt; dat is hier een oud en herkenbaar beeld."
         - "Maak een brede kruidenrijke zoom aan de zuidzijde en maai die maar één keer per jaar."
         - "Vermijd bemesting en het aanvoeren van grond; de schraalheid is hier de landschapswaarde."
+      regionaal:
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Salland en Twente liggen op zulke ruggen de essen en de oude hoeven, met
+            de erven op de flank.
+        - provincies: [utrecht, gelderland]
+          ontstaan: >-
+            Op de flanken van de Utrechtse Heuvelrug en in de Gelderse Vallei horen
+            houtwallen en kleine akkers, kampen, bij het beeld.
+        - provincies: [zeeland]
+          ontstaan: >-
+            In Zeeuws-Vlaanderen, ten zuiden van Aardenburg, ligt op evenwijdige
+            dekzandruggen een besloten, kleinschalig landschap met kreken en kleine
+            akkers, als overgang van de polders naar het zuidelijker gelegen
+            dekzandgebied.
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Overijssel, Catalogus Gebiedskenmerken (essenlandschap, oude hoevenlandschap); provincie Utrecht, Kwaliteitsgids Utrechtse Landschappen (Rivierengebied, kampen op de flank); Landschap Erfgoed Utrecht, De Landschapswijzer (2021), houtwal; provincie Zeeland, Uitvoeringsprogramma Nationaal Landschap Zuidwest Zeeland (2006), West Zeeuws-Vlaanderen; eigen puntsteekproef GMM bij Aardenburg"
 
     - id: dekzandvlakte
@@ -598,22 +694,32 @@ categorieen:
         zand neergelegd, maar zonder dat er duidelijke ruggen ontstonden. Omdat deze
         delen lager liggen, staat het grondwater er dichter onder het maaiveld. Van
         oudsher waren dit natte heidevelden, broekbossen en later, na ontwatering,
-        weilanden en akkers. In de laagtes kan water in de winter lang blijven staan. In
-        Overijssel liggen in zulke laagtes en langs de beken natte hooi- en weilanden,
-        door de provincie het maten- en flierenlandschap genoemd. Langs de sloten haaks
-        op de beek werd daar hakhout geplant als perceelgrens, zodat open kamers
-        ontstonden tussen coulissen van struweel. In de Meierij in Noord-Brabant werden
-        van oudsher veel populieren geplant langs wegen en perceelranden. Dat kwam door het voorpootrecht: het recht om bomen te planten op
-        gemeenschappelijke grond die aan het eigen land grensde. Het hout werd vooral
-        gebruikt voor klompen. In de Peel werden bij de ontginning langs perceelranden en
-        wegen loofbomen geplant, meestal berk.
+        weilanden en akkers. In de laagtes kan water in de winter lang blijven staan.
       versterken:
         - "Kies soorten die een natte winter aankunnen: zwarte els, zachte berk, boswilg, sporkehout en gelderse roos."
         - "Gebruik de kleine hoogteverschillen: plant droogteminnende soorten op de flanken en natte soorten in de laagte."
         - "Leg een singel of struweel aan langs de perceelrand; in het vlakke land geeft dat direct structuur."
         - "Ga niet extra draineren om te kunnen planten, maar kies soorten die bij het natte karakter passen."
         - "Laat laagtes waar water blijft staan met rust; die zijn waardevol voor amfibieën en insecten."
-        - "Zet in de Meierij een bomenrij langs de weg of de perceelrand; daar stonden van oudsher vaak populieren."
+      regionaal:
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Overijssel liggen in zulke laagtes en langs de beken natte hooi- en
+            weilanden, door de provincie het maten- en flierenlandschap genoemd. Langs de
+            sloten haaks op de beek werd daar hakhout geplant als perceelgrens, zodat
+            open kamers ontstonden tussen coulissen van struweel.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In de Meierij in Noord-Brabant werden van oudsher veel populieren geplant
+            langs wegen en perceelranden. Dat kwam door het voorpootrecht: het recht om
+            bomen te planten op gemeenschappelijke grond die aan het eigen land grensde.
+            Het hout werd vooral gebruikt voor klompen.
+          versterken:
+            - "Zet in de Meierij een bomenrij langs de weg of de perceelrand; daar stonden van oudsher vaak populieren."
+        - provincies: [noord-brabant, limburg]
+          ontstaan: >-
+            In de Peel werden bij de ontginning langs perceelranden en wegen loofbomen
+            geplant, meestal berk.
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Overijssel, Catalogus Gebiedskenmerken (maten- en flierenlandschap); RCE, Panorama Landschap (Meierij, De Peel)"
 
     - id: stuifzand_landduinen
@@ -649,11 +755,7 @@ categorieen:
         Heuvelrug; de hoogste komen tot ruim honderd meter boven zeeniveau. Doordat ze
         hoog liggen, zakt regenwater diep weg en is de bovengrond droog en arm. In de
         schuin opgestuwde lagen zit soms leem, waardoor water plaatselijk juist blijft
-        hangen. De Twentse stuwwallen bestaan voor een groot deel uit klei en keileem en
-        zijn daardoor juist nat, met veel bronnen. Aan de oostflank van de Veluwe en bij
-        Nijmegen zijn sprengen gegraven: kunstmatige bronnen tot op het grondwater, die
-        beken voedden voor watermolens, wasserijen en landgoederen. Op de Utrechtse
-        Heuvelrug horen statige lanen bij het beeld.
+        hangen.
       versterken:
         - "Kies soorten die droogte en armoede verdragen: zomereik, wintereik, ruwe berk, grove den, lijsterbes en hazelaar."
         - "Plant op de hellingen dwars op het verhang; dat houdt regenwater en bodem beter vast."
@@ -661,6 +763,19 @@ categorieen:
         - "Let op leemlagen in de ondergrond; waar water blijft staan passen zachte berk en sporkehout beter."
         - "Laat oude, dikke bomen en dood hout staan; op de stuwwal zijn dat de rijkste plekken voor paddenstoelen, insecten en vogels."
         - "Kies bij nieuw bos vooral loofbomen of een menging van loof- en naaldbomen; loofbomen verdampen minder water dan dennen en dat helpt de stuwwal tegen verdroging."
+      regionaal:
+        - provincies: [overijssel]
+          ontstaan: >-
+            De Twentse stuwwallen bestaan voor een groot deel uit klei en keileem en zijn
+            daardoor juist nat, met veel bronnen.
+        - provincies: [gelderland]
+          ontstaan: >-
+            Aan de oostflank van de Veluwe en bij Nijmegen zijn sprengen gegraven:
+            kunstmatige bronnen tot op het grondwater, die beken voedden voor
+            watermolens, wasserijen en landgoederen.
+        - provincies: [utrecht]
+          ontstaan: >-
+            Op de Utrechtse Heuvelrug horen statige lanen bij het beeld.
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Overijssel, Catalogus Gebiedskenmerken (stuwwal, ontginningsbos); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Veluwe, Gelderse Poort); Landschap Erfgoed Utrecht, De Landschapswijzer (2021)"
 
     - id: smeltwaterwaaier
@@ -737,22 +852,35 @@ categorieen:
         dalbodem. Vanaf de zijkanten komt bovendien grondwater omhoog dat op de hogere
         gronden is ingezijgd; dat noemen we kwel. Beekdalen waren daardoor te nat voor
         akkers en werden gebruikt als hooiland en weide, met elzen en wilgen langs de
-        randen. Veel beken zijn later rechtgetrokken en dieper gemaakt. In Overijssel
-        werd langs de sloten haaks op de beek vaak hakhout geplant als perceelgrens;
-        zo ontstonden open hooi- en weilanden tussen coulissen van struweel, met
-        broekbos op de natste plekken. Rond Winterswijk kronkelen de beken door een
-        kleinschalig landschap van bosjes en houtwallen. Langs de Maas valt ook de lage
-        dalbodem van de rivier zelf onder deze kaartwaarde. Daar heeft niet een beek maar
-        de Maas het dal gevormd; het is de overstromingsvlakte met wei- en hooiland, en
-        bij Boxmeer ligt daar het Maasheggengebied met kleine weilanden tussen dichte
-        meidoornheggen.
+        randen. Veel beken zijn later rechtgetrokken en dieper gemaakt.
       versterken:
         - "Kies natte soorten: zwarte els, schietwilg, boswilg, grauwe wilg, vogelkers en gelderse roos."
-        - "Plant elzensingels of struweel langs de dalrand; dat is hier het klassieke beeld. Hakhout langs de sloten haaks op de beek maakt de oude kamers van het beekdal weer zichtbaar."
+        - "Plant elzensingels of struweel langs de dalrand; dat is hier het klassieke beeld."
         - "Houd de dalbodem zelf open als hooiland of weide en plant vooral op de overgang naar de hogere grond."
         - "Plant niet strak tot aan de beek. Een onbeplante, kruidenrijke oeverstrook is waardevol en houdt de beek licht."
         - "Voer maaisel af en bemest niet; in een beekdal levert verschraling snel bloemrijk grasland op."
         - "Overleg met het waterschap over de onderhoudsstrook langs de beek voordat je plant."
+      regionaal:
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Overijssel werd langs de sloten haaks op de beek vaak hakhout geplant als
+            perceelgrens; zo ontstonden open hooi- en weilanden tussen coulissen van
+            struweel, met broekbos op de natste plekken.
+          versterken:
+            - "Hakhout langs de sloten haaks op de beek maakt de oude kamers van het beekdal weer zichtbaar."
+        - provincies: [gelderland]
+          ontstaan: >-
+            Rond Winterswijk kronkelen de beken door een kleinschalig landschap van
+            bosjes en houtwallen.
+        - provincies: [limburg, noord-brabant]
+          ontstaan: >-
+            Langs de Maas valt ook de lage dalbodem van de rivier zelf onder deze
+            kaartwaarde. Daar heeft niet een beek maar de Maas het dal gevormd; het is de
+            overstromingsvlakte met wei- en hooiland.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            Bij Boxmeer ligt in die overstromingsvlakte van de Maas het
+            Maasheggengebied, met kleine weilanden tussen dichte meidoornheggen.
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Overijssel, Catalogus Gebiedskenmerken (maten- en flierenlandschap); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Winterswijk); RCE, Panorama Landschap - Maasvallei; eigen puntsteekproef GMM in het Maasheggengebied ('Rivierdalbodem')"
 
     - id: rivierduin_donk
@@ -768,18 +896,24 @@ categorieen:
         Zulke koppen heten donken; het grootste deel van het duin ligt daaronder nog
         begraven onder veen en klei. Ze waren eeuwenlang de enige droge plek in de
         omgeving en werden daarom al vroeg bewoond; vaak staan er nu nog een dorp of
-        een boerderij op. Bij Kinderdijk in de Alblasserwaard ligt de Schoonenburgsche
-        Heuvel, met 3,9 meter de hoogste donk van Zuid-Holland. Langs de Maas in
-        Noord-Limburg en het Land van Cuijk liggen de rivierduinen juist aan de
-        oppervlakte, als zandruggen aan weerszijden van de rivier, zoals de Groeningse en
-        Vortumsche Bergen; het grootste gebied is Nationaal Park De Maasduinen op de
-        oostoever.
+        een boerderij op.
       versterken:
         - "Kies droogteverdragende soorten die bij zandgrond horen: zomereik, ruwe berk, hazelaar, sleedoorn en lijsterbes."
         - "Zet een solitaire eik of een kleine boomgroep op de kop; dat maakt de hoogte in het vlakke land zichtbaar."
         - "Houd de overgang van de droge kop naar het natte omringende land geleidelijk met een struweelrand."
         - "Kies aan de voet van de kop juist natte soorten: zwarte els, schietwilg en gelderse roos."
         - "Graaf niet af en hoog niet op; het hoogteverschil is hier de historische en landschappelijke waarde."
+      regionaal:
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            Bij Kinderdijk in de Alblasserwaard ligt de Schoonenburgsche Heuvel, met 3,9
+            meter de hoogste donk van Zuid-Holland.
+        - provincies: [limburg, noord-brabant]
+          ontstaan: >-
+            Langs de Maas in Noord-Limburg en het Land van Cuijk liggen de rivierduinen
+            juist aan de oppervlakte, als zandruggen aan weerszijden van de rivier, zoals
+            de Groeningse en Vortumsche Bergen; het grootste gebied is Nationaal Park De
+            Maasduinen op de oostoever.
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Panorama Kinderdijk); RCE, Panorama Landschap - Maasvallei"
 
     - id: oeverwal_stroomrug
@@ -794,16 +928,24 @@ categorieen:
         bewerkbaar. Dat maakte hem tot de aantrekkelijkste plek in het rivierengebied:
         dorpen, boerderijen, akkers en boomgaarden liggen er van oudsher op. Waar de
         rivier later verlegd is, ligt de oude stroomrug nog altijd als een flauwe
-        verhoging in het land. In de Betuwe en langs de Linge zijn de oeverwallen
-        kleinschalig, met boomgaarden waarin vaak nog hoogstambomen staan. In het Kromme
-        Rijngebied horen hoogstamboomgaarden en geschoren hagen als erfgrens bij het
-        beeld.
+        verhoging in het land.
       versterken:
-        - "Plant een meidoornhaag of struweelhaag als erfgrens; dat is hier de klassieke perceelscheiding. In het Kromme Rijngebied is ook een geschoren haag van haagbeuk of veldesdoorn een vertrouwde erfgrens."
+        - "Plant een meidoornhaag of struweelhaag als erfgrens; dat is hier de klassieke perceelscheiding."
         - "Leg een hoogstamboomgaard aan met appel, peer, pruim en kers. Op de oeverwal is dat van oudsher de plek."
         - "Kies soorten van rijke, goed doorlatende grond: zoete kers, walnoot, veldesdoorn, hazelaar en kardinaalsmuts."
         - "Zet een bomenrij of laan langs de weg of de oprit; die versterkt de lijn van de stroomrug."
         - "Houd het hoogteverschil met de lager gelegen kom zichtbaar en plant daar juist wilg en els."
+      regionaal:
+        - provincies: [gelderland]
+          ontstaan: >-
+            In de Betuwe en langs de Linge zijn de oeverwallen kleinschalig, met
+            boomgaarden waarin vaak nog hoogstambomen staan.
+        - provincies: [utrecht]
+          ontstaan: >-
+            In het Kromme Rijngebied horen hoogstamboomgaarden en geschoren hagen als
+            erfgrens bij het beeld.
+          versterken:
+            - "In het Kromme Rijngebied is ook een geschoren haag van haagbeuk of veldesdoorn een vertrouwde erfgrens."
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Rivierengebied); Landschap Erfgoed Utrecht, De Landschapswijzer (2021), hoogstamfruit en knip- of scheerheg"
 
     - id: komvlakte
@@ -817,16 +959,24 @@ categorieen:
         doorlaat. In de winter staat het water er lang op het land en in de zomer
         scheurt de grond open. Kommen waren te nat voor akkers en bleven eeuwenlang
         grasland, moeras en broekbos, met wilgengrienden en elzen op de natste plekken.
-        In de Betuwe zijn de kommen open, met grienden, populierenbosjes en rechte wegen
-        met populieren. Tussen de Kromme Rijn en de Utrechtse Heuvelrug is zo'n kom met
-        moerasbos rond 1125 ontgonnen vanuit de gegraven Langbroekerwetering; nu liggen
-        daar lange smalle kavels, weilanden, landgoedbossen en kastelen.
       versterken:
         - "Kies soorten die zware, natte klei verdragen: zwarte els, schietwilg, gelderse roos, sporkehout en eenstijlige meidoorn."
         - "Zet knotwilgen langs sloten en kavelgrenzen; die passen bij dit natte deel van het rivierenland."
         - "Plant iets verhoogd of op een lichte rug waar water blijft staan, zodat de wortelhals niet verdrinkt."
         - "Werk nooit op natte klei. Verdichte komklei herstelt zich jarenlang niet."
-        - "Houd de openheid van de kom in stand; plant in lijnen langs de kavelgrenzen en niet in blokken midden in het veld. Rond de Langbroekerwetering passen juist singels en bosjes langs de kavels bij het halfopen beeld."
+        - "Houd de openheid van de kom in stand; plant in lijnen langs de kavelgrenzen en niet in blokken midden in het veld."
+      regionaal:
+        - provincies: [gelderland]
+          ontstaan: >-
+            In de Betuwe zijn de kommen open, met grienden, populierenbosjes en rechte
+            wegen met populieren.
+        - provincies: [utrecht]
+          ontstaan: >-
+            Tussen de Kromme Rijn en de Utrechtse Heuvelrug is zo'n kom met moerasbos
+            rond 1125 ontgonnen vanuit de gegraven Langbroekerwetering; nu liggen daar
+            lange smalle kavels, weilanden, landgoedbossen en kastelen.
+          versterken:
+            - "Rond de Langbroekerwetering passen juist singels en bosjes langs de kavels bij het halfopen beeld."
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Rivierengebied); provincie Utrecht, Kwaliteitsgids Utrechtse Landschappen (Rivierengebied); Hoogheemraadschap De Stichtse Rijnlanden, Duizend jaar waterbeheer in de Stichtse Rijnlanden (Schalkwijk en Langbroek)"
 
     - id: uiterwaard
@@ -860,17 +1010,20 @@ categorieen:
         sneed ze zich er juist weer in. Wat na elke insnijding aan de zijkant bleef
         liggen, is een terras. Zo ontstond een trap van steeds oudere en hoger gelegen
         vlakken langs Maas en Rijn. De bovengrond bestaat vaak uit grof zand en grind,
-        soms met een laag löss of leem erop, en is meestal droog en doorlatend. In het
-        Maasdal van Noord- en Midden-Limburg en het Land van Cuijk liggen de dorpen in een
-        rij op enige afstand van de rivier op de hogere terrassen; de oude akkers liggen
-        daar vaak in grotere complexen bij elkaar, en op de terrassen liggen oude
-        Maasmeanders als lage, natte geulen.
+        soms met een laag löss of leem erop, en is meestal droog en doorlatend.
       versterken:
         - "Kies soorten die droogte en grind aankunnen: zomereik, wintereik, ruwe berk, sleedoorn, eenstijlige meidoorn en hondsroos."
         - "Plant een houtwal of struweelhaag langs de terrasrand; dat maakt de trapvorm in het landschap zichtbaar."
         - "Kies waar een leem- of losslaag ligt juist rijkere soorten: haagbeuk, veldesdoorn en hazelaar."
         - "Houd de steilranden tussen twee terrassen begroeid; ze zijn erosiegevoelig en waardevol als warme, zonnige rand."
         - "Bemest niet op de grindige delen; droge, schrale terrassen zijn juist rijk aan bijzondere insecten."
+      regionaal:
+        - provincies: [limburg, noord-brabant]
+          ontstaan: >-
+            In het Maasdal van Noord- en Midden-Limburg en het Land van Cuijk liggen de
+            dorpen in een rij op enige afstand van de rivier op de hogere terrassen; de
+            oude akkers liggen daar vaak in grotere complexen bij elkaar, en op de
+            terrassen liggen oude Maasmeanders als lage, natte geulen.
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); RCE, Panorama Landschap - Maasvallei"
 
     - id: strandwal_strandvlakte
@@ -886,23 +1039,29 @@ categorieen:
         ruggen en vlaktes. Op de droge strandwallen kwamen de oudste dorpen, wegen en
         later de landgoederen en bollenvelden; in de natte strandvlaktes groeide veen en
         lag weiland. De kalk is uit de bovengrond van deze oude wallen grotendeels
-        weggespoeld, waardoor de grond er zuurder is dan in de jonge duinen. In
-        Noord-Kennemerland liggen drie strandwallen naast elkaar, met dorpen als
-        Castricum, Limmen en Heiloo; daar bouwden stedelingen in de zeventiende en
-        achttiende eeuw landgoederen en buitenplaatsen. De strandwallen zijn er meer
-        besloten, met hagen en singels, terwijl de strandvlakten ertussen open zijn. In
-        Zuid-Holland loopt een oude strandwal van Voorburg via Leidschendam naar
-        Voorschoten en een jongere van Den Haag via Wassenaar naar Leiden; daar ligt een
-        zone met veel landgoederen en buitenplaatsen. Waar strandwallen of duinen zijn
-        afgegraven, zoals bij de zanderijen in de Bollenstreek of rond de akkers bij Ouddorp, staat
-        die vlakke, afgegraven grond op de kaart ook onder deze landvorm. Op de Kop van
-        Goeree liggen daar kleine akkers omzoomd door aarden wallen en zandwallen.
+        weggespoeld, waardoor de grond er zuurder is dan in de jonge duinen. Waar
+        strandwallen of duinen zijn afgegraven, zoals bij de zanderijen in de
+        Bollenstreek of rond de akkers bij Ouddorp, staat die vlakke, afgegraven grond op
+        de kaart ook onder deze landvorm.
       versterken:
         - "Kies op de droge strandwal soorten van zandgrond: zomereik, ruwe berk, hazelaar, lijsterbes en hulst."
         - "Kies in de lagere strandvlakte natte soorten: zwarte els, schietwilg, gelderse roos en sporkehout."
         - "Plant in de lengterichting van de wallen; het evenwijdige patroon is hier het kenmerk van het landschap."
         - "Leg langs de oude wegen een bomenrij of laan aan; dat past bij de bewoningsgeschiedenis van de wal."
         - "Houd de overgang tussen wal en vlakte zichtbaar met een struweelrand in plaats van een strakke grens. Houd het contrast in stand: beplanting op de wal, de strandvlakte open met zicht op de duinen."
+      regionaal:
+        - provincies: [noord-holland]
+          ontstaan: >-
+            In Noord-Kennemerland liggen drie strandwallen naast elkaar, met dorpen als
+            Castricum, Limmen en Heiloo; daar bouwden stedelingen in de zeventiende en
+            achttiende eeuw landgoederen en buitenplaatsen. De strandwallen zijn er meer
+            besloten, met hagen en singels, terwijl de strandvlakten ertussen open zijn.
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            In Zuid-Holland loopt een oude strandwal van Voorburg via Leidschendam naar
+            Voorschoten en een jongere van Den Haag via Wassenaar naar Leiden; daar ligt
+            een zone met veel landgoederen en buitenplaatsen. Op de Kop van Goeree liggen
+            op afgegraven grond kleine akkers, omzoomd door aarden wallen en zandwallen.
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Noord-Holland, Leidraad Landschap en Cultuurhistorie (ensemble Noord-Kennemerland); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Landgoederenzone Wassenaar/Den Haag, Landgoed Keukenhof, Zandwallen- en Schurvelingenlandschap Ouddorp); eigen puntsteekproef GMM bij Ouddorp"
 
     - id: kustduinen
@@ -960,22 +1119,38 @@ categorieen:
         erop, dat werd gemengd tot dalgrond en in cultuur gebracht. Het resultaat is een
         heel regelmatig, open landschap met rechte kanalen, lange smalle kavels en
         lintdorpen langs de vaarten. De bodem is arm, vaak zuur en gevoelig voor droogte.
-        In de Groninger en Drentse Veenkoloniën is juist het contrast kenmerkend tussen
-        het lint, met opgaande bomen langs weg en vaart, en het grote open land erachter.
         Ook laagveen dat al vanaf de elfde eeuw is ontgonnen, zoals in het westen van
         Utrecht en in de Kop van Overijssel, staat op deze kaart als ontgonnen
         veenvlakte. Daar is het veen vaak niet afgegraven maar alleen ontwaterd:
-        boerderijen staan in linten, met lange smalle kavels erachter. Bij Staphorst en Rouveen horen houtsingels langs die kavels, in
-        West-Utrecht houtkaden met hakhout. Ook de Krimpenerwaard en delen van de
-        Alblasserwaard staan op deze kaart als ontgonnen veenvlakte; in de Krimpenerwaard
-        maken erfbeplanting, rijen knotwilgen, eendenkooien en geriefbosjes het open
-        veenweidelandschap beleefbaar.
+        boerderijen staan in linten, met lange smalle kavels erachter.
       versterken:
         - "Volg met beplanting het strakke patroon van kanalen, wijken en wegen; de rechtlijnigheid is hier de identiteit."
-        - "Leg een singel of laanbeplanting aan langs het kanaal of de weg, in plaats van losse groepen in het veld. In het laagveen van Overijssel en West-Utrecht passen houtsingels of een houtkade langs de lange kavels bij het lint."
+        - "Leg een singel of laanbeplanting aan langs het kanaal of de weg, in plaats van losse groepen in het veld."
         - "Kies soorten voor arme, wisselend vochtige grond: zwarte els, ruwe berk, zachte berk, zomereik en lijsterbes."
         - "Houd de openheid van het middenveld in stand; de wijdsheid hoort bij dit landschap."
         - "Verbeter bij aanplant de bodemstructuur van dalgrond, maar bemest niet zwaar; dat spoelt hier snel uit."
+      regionaal:
+        - provincies: [groningen, drenthe]
+          ontstaan: >-
+            In de Groninger en Drentse Veenkoloniën is juist het contrast kenmerkend
+            tussen het lint, met opgaande bomen langs weg en vaart, en het grote open land
+            erachter.
+        - provincies: [overijssel]
+          ontstaan: >-
+            Bij Staphorst en Rouveen horen houtsingels langs de lange smalle kavels.
+          versterken:
+            - "In het laagveen van Overijssel passen houtsingels langs de lange kavels bij het lint."
+        - provincies: [utrecht]
+          ontstaan: >-
+            In West-Utrecht horen houtkaden met hakhout langs de lange smalle kavels.
+          versterken:
+            - "In het laagveen van West-Utrecht past een houtkade langs de lange kavels bij het lint."
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            Ook de Krimpenerwaard en delen van de Alblasserwaard staan op deze kaart als
+            ontgonnen veenvlakte; in de Krimpenerwaard maken erfbeplanting, rijen
+            knotwilgen, eendenkooien en geriefbosjes het open veenweidelandschap
+            beleefbaar.
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); provincie Groningen, Omgevingsvisie 2026-2050 (Veenkoloniën); provincie Drenthe, Omgevingsvisie Drenthe 2022 (Landschap van de Veenkoloniën); provincie Overijssel, Catalogus Gebiedskenmerken (laagveenontginningen); Landschap Erfgoed Utrecht, De Landschapswijzer (2021), houtkade; eigen puntsteekproef GMM bij Rouveen, Mastenbroek, Kockengen, Kamerik, Berkenwoude, Lekkerkerk en Noordeloos; provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Middengebied Krimpenerwaard)"
 
     - id: droogmakerij
@@ -992,18 +1167,29 @@ categorieen:
         ringvaart, hun rechte wegen en hun strakke, rechthoekige verkaveling. De
         grootste droogmakerijen zijn de polders in de vroegere Zuiderzee: de
         Noordoostpolder viel in 1942 droog, Oostelijk Flevoland in 1957 en Zuidelijk
-        Flevoland in 1968. Die zijn volgens een vast plan ingericht, met lanen langs de
-        wegen, bossen en boerenerven die als groene eilanden in de open polder liggen.
-        In de Beemster omlijsten lanen langs het vierkante patroon van wegen de open
-        polderkamers en hoort beplanting op het erf bij het weelderige beeld; in de
-        Schermer ligt rond het vierkante erf meestal een sloot met een enkele of dubbele
-        bomenrij.
+        Flevoland in 1968.
       versterken:
         - "Volg met beplanting het rechthoekige patroon van wegen en tochten; de strakke maat is hier het kenmerk."
-        - "Leg een erfsingel of een laan aan; losse groepen midden in de polder passen niet bij het beeld. In de Noordoostpolder is het erf van oudsher aan drie zijden omzoomd door een erfsingel en aan de wegkant open gelaten. In de Beemster en de Schermer past een bomenrij rondom het erf, langs de erfsloot."
+        - "Leg een erfsingel of een laan aan; losse groepen midden in de polder passen niet bij het beeld."
         - "Kies soorten voor natte, zware klei: schietwilg, zwarte els, eenstijlige meidoorn, vlier en fladderiep."
         - "Houd rekening met een hoge grondwaterstand en soms brak of zout kwelwater; plant zo nodig op een lichte verhoging."
         - "Houd de openheid in het midden van de polder in stand en concentreer beplanting bij erven en langs de randen."
+      regionaal:
+        - provincies: [flevoland]
+          ontstaan: >-
+            De Flevolandse polders zijn volgens een vast plan ingericht, met lanen langs
+            de wegen, bossen en boerenerven die als groene eilanden in de open polder
+            liggen.
+          versterken:
+            - "In de Noordoostpolder is het erf van oudsher aan drie zijden omzoomd door een erfsingel en aan de wegkant open gelaten."
+        - provincies: [noord-holland]
+          ontstaan: >-
+            In de Beemster omlijsten lanen langs het vierkante patroon van wegen de open
+            polderkamers en hoort beplanting op het erf bij het weelderige beeld; in de
+            Schermer ligt rond het vierkante erf meestal een sloot met een enkele of
+            dubbele bomenrij.
+          versterken:
+            - "In de Beemster en de Schermer past een bomenrij rondom het erf, langs de erfsloot."
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN); Rijkswaterstaat, 100 jaar Zuiderzeewet; RCE, Noordoostpolder - Toonbeeld van de wederopbouw; provincie Flevoland, Programma Landschap (thema rijke en robuuste groenstructuren); provincie Noord-Holland, Leidraad Landschap en Cultuurhistorie (ensemble Schermer-Beemster)"
 
     - id: veenvlakte
@@ -1080,15 +1266,19 @@ categorieen:
         de turf werd afgevoerd. Wat overbleef was de zandondergrond, die met het restje
         bovenveen werd vermengd tot dalgrond en in cultuur gebracht. Het resultaat is een
         strak, open landschap met rechte kanalen, lange smalle kavels en lintbebouwing
-        langs de vaart. De bodem is arm, zuur en gevoelig voor droogte. In de
-        Groninger en Drentse Veenkoloniën is het contrast tussen het lint, met opgaande
-        bomen langs weg en vaart, en het grote open land erachter het kenmerk.
+        langs de vaart. De bodem is arm, zuur en gevoelig voor droogte.
       versterken:
         - "Volg met beplanting het rechte patroon van kanalen, wijken en wegen; die strakheid is de identiteit van dit landschap."
         - "Leg singels of een laanbeplanting aan langs de vaart of de weg, in plaats van losse groepen midden in het veld."
         - "Kies soorten voor arme, wisselend natte grond: zwarte els, zachte berk, ruwe berk, zomereik en lijsterbes."
         - "Houd de openheid van het middenveld in stand; de wijdsheid hoort hier bij."
         - "Bemest niet zwaar; op dalgrond spoelen voedingsstoffen snel uit naar het oppervlaktewater."
+      regionaal:
+        - provincies: [groningen, drenthe]
+          ontstaan: >-
+            In de Groninger en Drentse Veenkoloniën is het contrast tussen het lint, met
+            opgaande bomen langs weg en vaart, en het grote open land erachter het
+            kenmerk.
       bron: "BKNSN 2023 (code Hv2); RCE, Panorama Landschap - Veenkoloniën en Westerwolde; provincie Groningen, Omgevingsvisie 2026-2050 (Veenkoloniën); provincie Drenthe, Omgevingsvisie Drenthe 2022 (Landschap van de Veenkoloniën)"
 
     - id: hoogveen
@@ -1142,20 +1332,33 @@ categorieen:
         op de hogere zandgronden is ingezijgd. Daardoor is het dal veel vochtiger en
         voedselrijker dan de omringende zandgrond. Deze dalen waren te nat voor akkers
         en werden gebruikt als hooiland en weide, met elzen en wilgen langs de kanten.
-        Veel beken zijn in de twintigste eeuw rechtgetrokken en verdiept. In Overijssel
-        werd langs de sloten haaks op de beek vaak hakhout geplant als perceelgrens; zo
-        ontstonden open hooi- en weilanden tussen coulissen van struweel, met broekbos op
-        de natste plekken. Rond Winterswijk kronkelen de beken door een kleinschalig
-        landschap van bosjes en houtwallen. In de Brabantse Meierij en Kempen lagen de
-        oudste dorpen en akkers juist op de randen van de beekdalen; in de Peel horen
-        elzensingels bij de beekdalen.
+        Veel beken zijn in de twintigste eeuw rechtgetrokken en verdiept.
       versterken:
         - "Kies soorten van vochtige, iets rijkere grond: zwarte els, schietwilg, boswilg, vogelkers, hazelaar en gelderse roos."
-        - "Leg een elzensingel of struweelrand aan op de overgang van dal naar hogere grond; dat is hier de klassieke lijn. Hakhout langs de sloten haaks op de beek maakt de oude kamers van het beekdal weer zichtbaar."
+        - "Leg een elzensingel of struweelrand aan op de overgang van dal naar hogere grond; dat is hier de klassieke lijn."
         - "Houd de dalbodem open als grasland en plant niet strak tot aan de beek; een kruidenrijke oeverstrook is waardevol."
         - "Zorg dat de beek voldoende licht houdt; een volledig dichtgegroeide beek verliest veel waterleven. Wat schaduw van inheemse bomen op de oever houdt het water in de zomer wel koeler."
         - "Voer maaisel af en bemest niet; verschraald beekdalgrasland wordt snel bloemrijk."
         - "Stem het planten af met het waterschap in verband met de onderhoudsstrook langs de beek."
+      regionaal:
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Overijssel werd langs de sloten haaks op de beek vaak hakhout geplant als
+            perceelgrens; zo ontstonden open hooi- en weilanden tussen coulissen van
+            struweel, met broekbos op de natste plekken.
+          versterken:
+            - "Hakhout langs de sloten haaks op de beek maakt de oude kamers van het beekdal weer zichtbaar."
+        - provincies: [gelderland]
+          ontstaan: >-
+            Rond Winterswijk kronkelen de beken door een kleinschalig landschap van
+            bosjes en houtwallen.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In de Brabantse Meierij en Kempen lagen de oudste dorpen en akkers juist op
+            de randen van de beekdalen.
+        - provincies: [noord-brabant, limburg]
+          ontstaan: >-
+            In de Peel horen elzensingels bij de beekdalen.
       bron: "BKNSN 2023 (code Dz5); natuurkennis.nl (OBN), Beekdallandschap; provincie Overijssel, Catalogus Gebiedskenmerken (beekdal en natte laagte, maten- en flierenlandschap); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Winterswijk); RCE, Panorama Landschap (Meierij, Eindhoven en de Kempen, De Peel)"
 
     - id: beekdal
@@ -1191,16 +1394,19 @@ categorieen:
         kuil met een randwal eromheen, die zich vulde met water en later met veen. De
         meeste Nederlandse pingoruïnes dateren van ongeveer 13.000 tot 11.000 jaar
         geleden en liggen in Friesland, Groningen, Drenthe en Overijssel; ze zijn
-        herkenbaar als opvallend ronde vennen en laagtes. De provincie Groningen rekent
-        ze tot het waardevolle aardkundige reliëf, onder meer in het Westerkwartier en
-        het Gorecht. Daarnaast liggen er andere laagtes die door vorst en smeltwater
-        zijn gevormd.
+        herkenbaar als opvallend ronde vennen en laagtes. Daarnaast liggen er andere
+        laagtes die door vorst en smeltwater zijn gevormd.
       versterken:
         - "Laat de laagte zelf open. Een open ven of natte kuil is de kern van de waarde van deze plek."
         - "Plant hooguit op de randwal: zachte berk, zomereik, sporkehout en geoorde wilg passen daar."
         - "Draineer niet en voer geen water aan; deze laagtes zijn afhankelijk van regenwater en zijn van nature voedselarm."
         - "Houd bladinval beperkt door niet strak rondom te beplanten; veel blad in het water maakt het snel voedselrijk."
         - "Graaf de randwal niet af; die hoort bij de vorm en is duizenden jaren oud."
+      regionaal:
+        - provincies: [groningen]
+          ontstaan: >-
+            De provincie Groningen rekent pingoruïnes tot het waardevolle aardkundige
+            reliëf, onder meer in het Westerkwartier en het Gorecht.
       bron: "BKNSN 2023 (code Kl3); Geologie van Nederland (TNO-GDN), pingoruïne; RCE, aardkundig erfgoed; provincie Groningen, Omgevingsvisie 2026-2050 (kernkwaliteit aardkundig reliëf)"
 
     - id: depressie_veen
@@ -1288,19 +1494,28 @@ categorieen:
         grind; in de warmere perioden sneden ze zich er juist weer in. Wat aan de
         zijkant achterbleef, is een terras. Op dit terras bestaat de bovengrond vooral
         uit zand en grind: goed doorlatend, arm en droog. Water zakt er snel weg en in
-        de zomer droogt de bovengrond diep uit. Langs de Maas in Noord- en Midden-Limburg
-        en het Land van Cuijk kent het dal drie niveaus: de hogere terrassen, een
-        middenniveau met oude meanders en de lage overstromingsvlakte. De dorpen liggen in
-        een rij op enige afstand van de rivier op de hogere terrassen, de oude akkers
-        liggen daar vaak in grotere complexen bij elkaar, en de lage gronden langs de
-        rivier zijn van oudsher wei- en hooiland. In de uiterwaarden bij Boxmeer ligt het
-        Maasheggengebied, met kleine weilanden tussen dichte heggen, veelal van meidoorn.
+        de zomer droogt de bovengrond diep uit.
       versterken:
         - "Kies soorten die droogte en arme grond aankunnen: zomereik, wintereik, ruwe berk, grove den, sleedoorn en hondsroos."
-        - "Leg een houtwal of struweelhaag langs de terrasrand aan; dat maakt de trapvorm van het landschap zichtbaar. Rond een weiland in het Maasheggengebied past een gevlochten meidoornheg."
+        - "Leg een houtwal of struweelhaag langs de terrasrand aan; dat maakt de trapvorm van het landschap zichtbaar."
         - "Plant klein plantmateriaal in het najaar en bedek de grond met strooisel of houtsnippers."
         - "Bemest niet. Droge, schrale terrassen zijn juist rijk aan warmteminnende insecten en planten."
         - "Houd open, zonnige plekken en zandige randen in stand; die horen bij dit droge landschap."
+      regionaal:
+        - provincies: [limburg, noord-brabant]
+          ontstaan: >-
+            Langs de Maas in Noord- en Midden-Limburg en het Land van Cuijk kent het dal
+            drie niveaus: de hogere terrassen, een middenniveau met oude meanders en de
+            lage overstromingsvlakte. De dorpen liggen in een rij op enige afstand van de
+            rivier op de hogere terrassen, de oude akkers liggen daar vaak in grotere
+            complexen bij elkaar, en de lage gronden langs de rivier zijn van oudsher
+            wei- en hooiland.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In de uiterwaarden bij Boxmeer ligt het Maasheggengebied, met kleine
+            weilanden tussen dichte heggen, veelal van meidoorn.
+          versterken:
+            - "Rond een weiland in het Maasheggengebied past een gevlochten meidoornheg."
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); RCE, Panorama Landschap - Maasvallei; eigen puntsteekproef BKNSN langs de Maas tussen Oeffelt en Thorn"
 
     - id: rivierterras_klei
@@ -1354,25 +1569,42 @@ categorieen:
         zuur is. Vanaf ongeveer de elfde eeuw groeven mensen sloten om het veen te
         ontwateren en er te boeren, waardoor het inklonk en de bodem daalde; die daling
         gaat nog altijd door. Op veel plaatsen is ook veen gebaggerd voor turf. Wat
-        overbleef is een nat, open landschap met lange smalle kavels en veel water. In
-        Drenthe ligt laagveen in de benedenlopen van de beekdalen; daar horen lange
-        lintdorpen met bomen langs de weg en smalle kavels haaks op de weg, plaatselijk
-        met beplanting langs de kavelgrenzen. In de Kop van Overijssel ligt bij Staphorst
-        en Rouveen een slagenlandschap van lange smalle kavels met houtsingels, en staan
-        in Polder Mastenbroek de boerderijen op huisterpen met erfbeplanting. In het
-        westen van Utrecht is het veen vanaf de elfde eeuw in strakke blokken ontgonnen;
-        daar liggen houtkaden, lage kaden met hakhout die er ook tiendwegen heten. In het
-        middengebied van de Krimpenerwaard maken erfbeplanting, rijen knotwilgen en het
-        opgaande groen van eendenkooien en geriefbosjes het vlakke veenweidelandschap
-        beleefbaar, terwijl de kilometerslange bebouwingslinten contrasteren met de
-        openheid.
+        overbleef is een nat, open landschap met lange smalle kavels en veel water.
       versterken:
-        - "Plant elzensingels langs de kavelsloten; dat is hier de klassieke lijn in het landschap. Bij Staphorst en Rouveen horen houtsingels langs de lange smalle kavels vlak bij het lint; in West-Utrecht past een houtkade met hakhout van zwarte els, schietwilg en meidoorn, die je eens in de tien tot vijftien jaar gefaseerd afzet."
+        - "Plant elzensingels langs de kavelsloten; dat is hier de klassieke lijn in het landschap."
         - "Kies natte soorten: zwarte els, schietwilg, grauwe wilg, geoorde wilg, gelderse roos en sporkehout."
-        - "Zet knotwilgen langs de sloot; oude knotwilgen leveren nestholtes op voor vogels en vleermuizen. In de Krimpenerwaard passen ook erfbeplanting en een klein geriefbosje bij het open veenweidebeeld."
+        - "Zet knotwilgen langs de sloot; oude knotwilgen leveren nestholtes op voor vogels en vleermuizen."
         - "Plant in lijnen langs de kavelrichting en niet in blokken; de smalle strookverkaveling is hier het kenmerk."
         - "Verlaag het peil niet en houd afstand tot de slootkant; stem het onderhoudspad af met het waterschap."
         - "Maai oevers gefaseerd, zodat er altijd riet- en ruigtezomen blijven staan."
+      regionaal:
+        - provincies: [drenthe]
+          ontstaan: >-
+            In Drenthe ligt laagveen in de benedenlopen van de beekdalen; daar horen
+            lange lintdorpen met bomen langs de weg en smalle kavels haaks op de weg,
+            plaatselijk met beplanting langs de kavelgrenzen.
+        - provincies: [overijssel]
+          ontstaan: >-
+            In de Kop van Overijssel ligt bij Staphorst en Rouveen een slagenlandschap
+            van lange smalle kavels met houtsingels, en staan in Polder Mastenbroek de
+            boerderijen op huisterpen met erfbeplanting.
+          versterken:
+            - "Bij Staphorst en Rouveen horen houtsingels langs de lange smalle kavels vlak bij het lint."
+        - provincies: [utrecht]
+          ontstaan: >-
+            In het westen van Utrecht is het veen vanaf de elfde eeuw in strakke blokken
+            ontgonnen; daar liggen houtkaden, lage kaden met hakhout die er ook
+            tiendwegen heten.
+          versterken:
+            - "In West-Utrecht past een houtkade met hakhout van zwarte els, schietwilg en meidoorn, die je eens in de tien tot vijftien jaar gefaseerd afzet."
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            In het middengebied van de Krimpenerwaard maken erfbeplanting, rijen
+            knotwilgen en het opgaande groen van eendenkooien en geriefbosjes het vlakke
+            veenweidelandschap beleefbaar, terwijl de kilometerslange bebouwingslinten
+            contrasteren met de openheid.
+          versterken:
+            - "In de Krimpenerwaard passen ook erfbeplanting en een klein geriefbosje bij het open veenweidebeeld."
       bron: "BKNSN 2023 (codes Lv1 en Dz9); natuurkennis.nl (OBN), Laagveen- en zeekleilandschap; Geologie van Nederland (TNO-GDN), laagveen; provincie Drenthe, Omgevingsvisie Drenthe 2022 (Wegdorpenlandschap van de laagveenontginning); provincie Overijssel, Catalogus Gebiedskenmerken (laagveenontginningen); Landschap Erfgoed Utrecht, De Landschapswijzer (2021), houtkade; Hoogheemraadschap De Stichtse Rijnlanden, Duizend jaar waterbeheer in de Stichtse Rijnlanden (cope-ontginningen); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Middengebied Krimpenerwaard); eigen puntsteekproef BKNSN bij Berkenwoude, Lekkerkerk en Noordeloos"
 
     - id: zeekleivlakte
@@ -1386,23 +1618,36 @@ categorieen:
         vloedlijn. Vanaf de middeleeuwen is het bedijkt en ingepolderd. De klei is
         kalkrijk en vruchtbaar, maar zwaar: hij houdt water lang vast, klinkt in en
         scheurt open in een droge zomer. Het landschap is open, met rechte kavels,
-        brede sloten en weinig opgaand groen. Langs de Groninger waddenkust liggen de
-        boerderijen in rijen langs oude dijken; daar is het erf van oudsher omzoomd door
-        een gracht met een rij ruim geplante bomen rondom, waardoor je tussen de bomen
-        door de gebouwen blijft zien. In West-Friesland liggen de dorpen als lange linten
-        met stolpboerderijen, erfbeplanting en tuinen tussen het open polderland. Op
-        Walcheren en in de Zak van Zuid-Beveland zijn de lage gronden tussen de
-        kreekruggen open en gevoelig voor vernatting, terwijl de dorpen en boerderijen op
-        de hogere ruggen liggen. Veel binnendijken zijn er beplant, vaak met populieren en
-        hier en daar struweel; op de zonnige zuidhellingen van sommige dijken groeien
-        soortenrijke bloemdijken.
+        brede sloten en weinig opgaand groen.
       versterken:
-        - "Houd de openheid in stand: concentreer beplanting op en rond het erf, niet midden in het veld. Plant nooit op of vlak langs een dijk zonder overleg met het waterschap, ook niet op de beplante binnendijken in Zeeland."
-        - "Leg een dichte, gelaagde erfsingel aan aan de windzijde; dat is hier de gebruikelijke vorm. Langs de Groninger kust past ook een open rij bomen rondom het erf, die het erf omlijst in plaats van verbergt."
+        - "Houd de openheid in stand: concentreer beplanting op en rond het erf, niet midden in het veld. Plant nooit op of vlak langs een dijk zonder overleg met het waterschap."
+        - "Leg een dichte, gelaagde erfsingel aan aan de windzijde; dat is hier de gebruikelijke vorm."
         - "Kies soorten die zware klei en wind verdragen: schietwilg, fladderiep, gladde iep, eenstijlige meidoorn en vlier."
         - "Werk nooit op natte klei; verdichting herstelt zich hier jarenlang niet."
         - "Maak een kruidenrijke rand langs de sloot als verbinding tussen erf en polder."
         - "Plant iets verhoogd waar water blijft staan, zodat de wortelhals niet verdrinkt."
+      regionaal:
+        - provincies: [groningen]
+          ontstaan: >-
+            Langs de Groninger waddenkust liggen de boerderijen in rijen langs oude
+            dijken; daar is het erf van oudsher omzoomd door een gracht met een rij ruim
+            geplante bomen rondom, waardoor je tussen de bomen door de gebouwen blijft
+            zien.
+          versterken:
+            - "Langs de Groninger kust past ook een open rij bomen rondom het erf, die het erf omlijst in plaats van verbergt."
+        - provincies: [noord-holland]
+          ontstaan: >-
+            In West-Friesland liggen de dorpen als lange linten met stolpboerderijen,
+            erfbeplanting en tuinen tussen het open polderland.
+        - provincies: [zeeland]
+          ontstaan: >-
+            Op Walcheren en in de Zak van Zuid-Beveland zijn de lage gronden tussen de
+            kreekruggen open en gevoelig voor vernatting, terwijl de dorpen en
+            boerderijen op de hogere ruggen liggen. Veel binnendijken zijn er beplant,
+            vaak met populieren en hier en daar struweel; op de zonnige zuidhellingen van
+            sommige dijken groeien soortenrijke bloemdijken.
+          versterken:
+            - "Plant ook op de beplante binnendijken in Zeeland niet zonder overleg met het waterschap."
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); provincie Groningen, Nota Agrarische bouwblokken en landschap (pilot regio Noord) en Omgevingsvisie 2026-2050; provincie Noord-Holland, Leidraad Landschap en Cultuurhistorie (ensemble West-Friesland Midden); provincie Zeeland, Uitvoeringsprogramma Nationaal Landschap Zuidwest Zeeland (2006); eigen puntsteekproef BKNSN op Walcheren, Schouwen, Tholen en Goeree-Overflakkee"
 
     - id: strandvlakte
@@ -1415,22 +1660,30 @@ categorieen:
         over waar nauwelijks zand kwam. Daar bezonk fijn materiaal en groeide later
         veen. De strandvlaktes liggen daardoor als lange, natte stroken tussen de
         drogere strandwallen in. Van oudsher lagen hier weiland en moerasbos, terwijl de
-        bewoning op de wallen zat. In Noord-Kennemerland vormen de strandvlakten open
-        ruimtes tussen de meer beplante strandwallen, met zicht op de duinen; de provincie
-        wil die openheid behouden. Bij Lisse is in de strandvlakte nog de oude inrichting
-        met hakhoutpercelen en weilanden te zien. Tussen Voorburg en Wassenaar ligt de
-        Veenzijdse Polder als weiland in de strandvlakte, met uitlopers van het bosrijke
-        terrein van de buitenplaatsen. Op de Kop van Goeree, rond Ouddorp, liggen in de
-        binnenduinrand kleine akkers met aarden wallen en zandwallen eromheen: lage,
-        middeleeuwse wallen met meidoorn als perceelgrens en veekering, en latere,
-        hogere wallen van de grond die bij het afgraven van de akkers vrijkwam.
+        bewoning op de wallen zat.
       versterken:
         - "Kies natte soorten: zwarte els, schietwilg, grauwe wilg, gelderse roos en sporkehout."
         - "Plant in de lengterichting van de vlakte; het evenwijdige patroon van wallen en vlaktes is hier het kenmerk."
         - "Houd de laagte zelf open als grasland en plant vooral op de overgang naar de hogere strandwal."
         - "Draineer niet extra; het natte karakter hoort bij deze strook."
         - "Leg een elzensingel of een rij knotwilgen langs de kavelsloot aan."
-        - "Versterk op de Kop van Goeree de beplanting op de bestaande aarden wallen en zandwallen rond de kleine akkers, bijvoorbeeld met eenstijlige meidoorn; graaf die wallen niet af."
+      regionaal:
+        - provincies: [noord-holland]
+          ontstaan: >-
+            In Noord-Kennemerland vormen de strandvlakten open ruimtes tussen de meer
+            beplante strandwallen, met zicht op de duinen; de provincie wil die openheid
+            behouden.
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            Bij Lisse is in de strandvlakte nog de oude inrichting met hakhoutpercelen en
+            weilanden te zien. Tussen Voorburg en Wassenaar ligt de Veenzijdse Polder als
+            weiland in de strandvlakte, met uitlopers van het bosrijke terrein van de
+            buitenplaatsen. Op de Kop van Goeree, rond Ouddorp, liggen in de
+            binnenduinrand kleine akkers met aarden wallen en zandwallen eromheen: lage,
+            middeleeuwse wallen met meidoorn als perceelgrens en veekering, en latere,
+            hogere wallen van de grond die bij het afgraven van de akkers vrijkwam.
+          versterken:
+            - "Versterk op de Kop van Goeree de beplanting op de bestaande aarden wallen en zandwallen rond de kleine akkers, bijvoorbeeld met eenstijlige meidoorn; graaf die wallen niet af."
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); provincie Noord-Holland, Leidraad Landschap en Cultuurhistorie (ensemble Noord-Kennemerland); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Landgoed Keukenhof, Landgoederenzone Wassenaar/Den Haag, Zandwallen- en Schurvelingenlandschap Ouddorp); gemeente Goeree-Overflakkee, toelichting zandwallen en schurvelingen (2019); eigen puntsteekproef BKNSN bij Ouddorp en Wassenaar"
 
     - id: strandwal
@@ -1446,19 +1699,25 @@ categorieen:
         de aantrekkelijkste plek in het natte kustgebied: de oudste dorpen, wegen en
         later de landgoederen liggen erop. De kalk is uit de bovengrond grotendeels
         weggespoeld, waardoor de grond hier zuurder en armer is dan in de jonge duinen.
-        In Noord-Kennemerland liggen drie strandwallen naast elkaar, met dorpen als
-        Castricum, Limmen en Heiloo. Stedelingen bouwden er in de zeventiende en
-        achttiende eeuw landgoederen en buitenplaatsen; langs de duinrand wisselen open en
-        beboste delen af, met hagen en singels. In Zuid-Holland loopt een oude strandwal
-        van Voorburg via Leidschendam naar Voorschoten en een jongere van Den Haag via
-        Wassenaar naar Leiden. Daar ligt een zone met veel landgoederen en buitenplaatsen,
-        waarvan het bosrijke terrein uitloopt in de open polders ertussen.
       versterken:
         - "Kies soorten van droge, zure zandgrond: zomereik, ruwe berk, hazelaar, lijsterbes en hulst."
         - "Plant in de lengterichting van de wal; dat versterkt het evenwijdige patroon van het kustlandschap."
         - "Leg langs de oude wegen op de wal een bomenrij of laan aan; dat past bij de bewoningsgeschiedenis."
         - "Maak de overgang naar de lagere strandvlakte geleidelijk met een struweelrand. Houd het contrast in stand: de strandwal besloten met hagen en singels, de strandvlakte open."
         - "Bemest niet; de schraalheid van de oude duingrond hoort erbij."
+      regionaal:
+        - provincies: [noord-holland]
+          ontstaan: >-
+            In Noord-Kennemerland liggen drie strandwallen naast elkaar, met dorpen als
+            Castricum, Limmen en Heiloo. Stedelingen bouwden er in de zeventiende en
+            achttiende eeuw landgoederen en buitenplaatsen; langs de duinrand wisselen
+            open en beboste delen af, met hagen en singels.
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            In Zuid-Holland loopt een oude strandwal van Voorburg via Leidschendam naar
+            Voorschoten en een jongere van Den Haag via Wassenaar naar Leiden. Daar ligt
+            een zone met veel landgoederen en buitenplaatsen, waarvan het bosrijke
+            terrein uitloopt in de open polders ertussen.
       bron: "BKNSN 2023 (code Bd1); Geologie van Nederland (TNO-GDN), strandwal en kustduin; provincie Noord-Holland, Leidraad Landschap en Cultuurhistorie (ensemble Noord-Kennemerland); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Landgoederenzone Wassenaar/Den Haag)"
 
     - id: grondmorene_plateau
@@ -1474,17 +1733,21 @@ categorieen:
         grootste voorbeeld van. Keileem laat water heel slecht door, waardoor regenwater
         erop blijft staan in plaats van weg te zakken. Zulke plateaus en vlaktes zijn
         daarom vaak nat in de winter en juist droog in de zomer, omdat de wortels niet
-        bij het diepere grondwater kunnen. Op het Drents Plateau ligt het
-        esdorpenlandschap: dorpen met brinken vol eiken, open essen met bosjes langs de
-        rand, beekdalen die later door houtwallen kleinschalig zijn geworden, en
-        daarbuiten de vroegere heidevelden.
+        bij het diepere grondwater kunnen.
       versterken:
         - "Kies soorten die zowel natte winters als droge zomers verdragen: zomereik, zachte berk, ruwe berk, lijsterbes en sporkehout."
         - "Plant niet in een kuil; op keileem blijft water in het plantgat staan en verdrinken de wortels."
         - "Houd rekening met een dunne doorwortelbare laag; bomen blijven hier lager en zijn gevoeliger voor storm."
         - "Laat plekken waar in de winter water blijft staan open; ze zijn waardevol voor amfibieën."
         - "Werk niet op natte grond; keileem verdicht extreem snel en herstelt nauwelijks."
-        - "Versterk in het esdorpenlandschap de beplanting langs de esrand en de beekdalrand, en houd de es zelf en de brede beekdalen open."
+      regionaal:
+        - provincies: [drenthe]
+          ontstaan: >-
+            Op het Drents Plateau ligt het esdorpenlandschap: dorpen met brinken vol
+            eiken, open essen met bosjes langs de rand, beekdalen die later door
+            houtwallen kleinschalig zijn geworden, en daarbuiten de vroegere heidevelden.
+          versterken:
+            - "Versterk in het esdorpenlandschap de beplanting langs de esrand en de beekdalrand, en houd de es zelf en de brede beekdalen open."
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); provincie Drenthe, Omgevingsvisie Drenthe 2022 (Esdorpenlandschap)"
 
     - id: grondmorenerug
@@ -1498,15 +1761,22 @@ categorieen:
         en verraden daarmee dat het ijs uit het noorden kwam. De rug ligt hoger en droger
         dan de omringende vlakte, maar in de ondergrond zit nog steeds de stugge, slecht
         doorlatende keileem. Op zulke ruggen liggen van oudsher de bewoning, de akkers en
-        de doorgaande wegen. In Drenthe liggen veel esdorpen op de overgang van zulke
-        hogere grond naar het natte beekdal. In het Oldambt liggen de dorpen als groene
-        linten met bomenrijen op de hogere ruggen, met daaromheen de open polders.
+        de doorgaande wegen.
       versterken:
         - "Kies soorten voor een droge bovengrond boven een natte, stugge ondergrond: zomereik, ruwe berk, lijsterbes en hazelaar."
         - "Leg een houtwal langs de rug aan; die volgt de vorm van het landschap en maakt hem zichtbaar."
         - "Plant niet in een kuil en werk het plantgat niet glad; op keileem vormt een gladde wand een waterdichte bak."
         - "Zet een solitaire eik of een boomgroep op het hoogste punt als markering."
         - "Houd er rekening mee dat wortels de keileem niet in gaan; kies geen soorten die diep moeten wortelen."
+      regionaal:
+        - provincies: [drenthe]
+          ontstaan: >-
+            In Drenthe liggen veel esdorpen op de overgang van zulke hogere grond naar
+            het natte beekdal.
+        - provincies: [groningen]
+          ontstaan: >-
+            In het Oldambt liggen de dorpen als groene linten met bomenrijen op de
+            hogere ruggen, met daaromheen de open polders.
       bron: "BKNSN 2023 (code Kl1); RCE, aardkundig erfgoed - keileemruggen van Zuidwolde; Geologie van Nederland (TNO-GDN), grondmorene; provincie Drenthe, Omgevingsvisie Drenthe 2022 (Esdorpenlandschap); provincie Groningen, Omgevingsvisie 2026-2050 (Oldambt)"
 
     - id: dekzandrug
@@ -1519,19 +1789,28 @@ categorieen:
         ruggen. Ze zijn vaak maar één tot enkele meters hoog, maar in het vlakke
         zandlandschap is dat genoeg om droog te liggen. Juist daarom lagen de eerste
         akkers, boerderijen en wegen op deze ruggen. Het zand is arm en doorlatend,
-        dus regenwater zakt snel weg en de bovengrond droogt in de zomer diep uit. In
-        de Friese Wouden en het Zuidelijk Westerkwartier liggen op en langs zulke ruggen
-        lange smalle kavels, omzoomd door houtwallen en elzensingels. Dat geeft een
-        besloten landschap met steeds nieuwe doorkijkjes, een coulisselandschap. In
-        Salland en Twente liggen op zulke ruggen de essen en de oude hoeven, met de erven
-        op de flank. Op de flanken van de Utrechtse Heuvelrug en in de Gelderse Vallei
-        horen houtwallen en kleine akkers, kampen, bij het beeld.
+        dus regenwater zakt snel weg en de bovengrond droogt in de zomer diep uit.
       versterken:
         - "Leg een houtwal of houtsingel aan langs de rug; die volgt de vorm van het landschap en maakt hem zichtbaar."
         - "Kies droogteverdragende soorten: zomereik, wintereik, ruwe berk, lijsterbes, hazelaar en sleedoorn."
         - "Zet een solitaire eik of een kleine eikengroep op het hoogste punt; dat is hier een oud en herkenbaar beeld."
         - "Maak een brede kruidenrijke zoom aan de zonzijde en maai die één keer per jaar met afvoer van het maaisel."
         - "Bemest niet en voer geen grond aan; de schraalheid is hier de landschapswaarde."
+      regionaal:
+        - provincies: [friesland, groningen]
+          ontstaan: >-
+            In de Friese Wouden en het Zuidelijk Westerkwartier liggen op en langs zulke
+            ruggen lange smalle kavels, omzoomd door houtwallen en elzensingels. Dat
+            geeft een besloten landschap met steeds nieuwe doorkijkjes, een
+            coulisselandschap.
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Salland en Twente liggen op zulke ruggen de essen en de oude hoeven, met
+            de erven op de flank.
+        - provincies: [utrecht, gelderland]
+          ontstaan: >-
+            Op de flanken van de Utrechtse Heuvelrug en in de Gelderse Vallei horen
+            houtwallen en kleine akkers, kampen, bij het beeld.
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); RCE, Elzensingels (cultuurhistorisch beheer); provincie Groningen, Omgevingsvisie 2026-2050 (Zuidelijk Westerkwartier); provincie Overijssel, Catalogus Gebiedskenmerken (essenlandschap, oude hoevenlandschap); provincie Utrecht, Kwaliteitsgids Utrechtse Landschappen (Rivierengebied, kampen op de flank); Landschap Erfgoed Utrecht, De Landschapswijzer (2021), houtwal"
 
     - id: dekzandvlakte
@@ -1546,24 +1825,38 @@ categorieen:
         broekbossen; na ontwatering zijn het weilanden en akkers geworden. In de
         laagtes kan in de winter lang water blijven staan. Op zulke natte, laaggelegen
         zandgronden, en op de overgang van veen of klei naar zand, staan de meeste
-        elzensingels: rijen zwarte els langs een sloot of greppel. De meeste liggen in
-        de Noordelijke Friese Wouden. In Overijssel liggen in zulke laagtes en langs de
-        beken natte hooi- en weilanden, door de provincie het maten- en flierenlandschap
-        genoemd; langs de sloten haaks op de beek werd daar hakhout geplant als
-        perceelgrens. Op het Oude Land van Texel scheiden op de hogere grond geen
-        houtwallen maar wallen van gestapelde graszoden de percelen. In de Meierij in
-        Noord-Brabant werden van oudsher veel populieren geplant langs wegen en
-        perceelranden. Dat kwam door het voorpootrecht: het recht om bomen te planten op
-        gemeenschappelijke grond die aan het eigen land grensde. Het hout werd vooral
-        gebruikt voor klompen. In de Peel werden bij de ontginning langs perceelranden en
-        wegen loofbomen geplant, meestal berk.
+        elzensingels: rijen zwarte els langs een sloot of greppel.
       versterken:
         - "Kies soorten die een natte winter aankunnen: zwarte els, zachte berk, boswilg, sporkehout en gelderse roos."
         - "Gebruik de kleine hoogteverschillen: droogteminnende soorten op de flanken, natte soorten in de laagte."
         - "Leg een elzensingel langs de sloot of een struweelrand langs de perceelrand aan; in het vlakke land geeft dat meteen structuur. Beheer een elzensingel als hakhout: zet hem, afhankelijk van de groei, eens in de hooguit vijfentwintig jaar af, zodat hij opnieuw uitloopt."
         - "Draineer niet extra om te kunnen planten, maar kies soorten die bij het natte karakter passen."
         - "Laat laagtes waar water blijft staan met rust; die zijn waardevol voor amfibieën en insecten."
-        - "Zet in de Meierij een bomenrij langs de weg of de perceelrand; daar stonden van oudsher vaak populieren."
+      regionaal:
+        - provincies: [friesland]
+          ontstaan: >-
+            De meeste elzensingels liggen in de Noordelijke Friese Wouden.
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Overijssel liggen in zulke laagtes en langs de beken natte hooi- en
+            weilanden, door de provincie het maten- en flierenlandschap genoemd; langs de
+            sloten haaks op de beek werd daar hakhout geplant als perceelgrens.
+        - provincies: [noord-holland]
+          ontstaan: >-
+            Op het Oude Land van Texel scheiden op de hogere grond geen houtwallen maar
+            wallen van gestapelde graszoden de percelen.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In de Meierij in Noord-Brabant werden van oudsher veel populieren geplant
+            langs wegen en perceelranden. Dat kwam door het voorpootrecht: het recht om
+            bomen te planten op gemeenschappelijke grond die aan het eigen land grensde.
+            Het hout werd vooral gebruikt voor klompen.
+          versterken:
+            - "Zet in de Meierij een bomenrij langs de weg of de perceelrand; daar stonden van oudsher vaak populieren."
+        - provincies: [noord-brabant, limburg]
+          ontstaan: >-
+            In de Peel werden bij de ontginning langs perceelranden en wegen loofbomen
+            geplant, meestal berk.
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); RCE, Elzensingels (cultuurhistorisch beheer); provincie Overijssel, Catalogus Gebiedskenmerken (maten- en flierenlandschap); provincie Noord-Holland, Bijzonder Provinciaal Landschap Texel - Oude Land en aandijkingen; RCE, Panorama Landschap (Meierij, De Peel); eigen puntsteekproef BKNSN bij Sint-Oedenrode, Schijndel, Boxtel, Venray en Nederweert"
 
     - id: stuifzandduin
@@ -1596,19 +1889,27 @@ categorieen:
         plantenresten en ligt nu als een langgerekte, kronkelende laagte in het land.
         Vaak staat er nog water in, of is de laagte alleen in de winter nat. Doordat de
         bodem er venig en fijn is, houdt hij veel water vast. Zulke geulen zijn goed
-        herkenbaar aan hun bochtige vorm, ook als ze allang zijn dichtgegroeid. Langs de
-        Maas in Noord- en Midden-Limburg liggen op veel plaatsen zulke oude meanders,
-        onder meer bij Elsteren, Well, Wanssum, Ohé en Laak en Stevensweert. In de
-        uiterwaarden bij Boxmeer valt ook het Maasheggengebied op de kaart onder
-        restgeul: kleine weilanden, gescheiden door dichte heggen en houtsingels, veelal
-        van meidoorn, die ooit als veekering dienden en brand- en geriefhout leverden.
+        herkenbaar aan hun bochtige vorm, ook als ze allang zijn dichtgegroeid.
       versterken:
         - "Kies natte soorten: zwarte els, schietwilg, grauwe wilg, laurierwilg, gelderse roos en sporkehout."
         - "Volg met de beplanting de bochtige vorm van de geul; dat maakt de oude loop weer zichtbaar."
         - "Houd open water en natte laagtes open; ze zijn belangrijk voor vissen, amfibieën en libellen."
         - "Plant op de flauwe oever en niet in de geul zelf; een deel van de oever kruidenrijk laten is waardevol."
         - "Draineer niet; het vasthouden van water is hier juist de kwaliteit."
-        - "Plant in het Maasheggengebied een meidoornheg rond het weiland en onderhoud die door te vlechten; dat is daar de streekeigen veekering."
+      regionaal:
+        - provincies: [limburg]
+          ontstaan: >-
+            Langs de Maas in Noord- en Midden-Limburg liggen op veel plaatsen zulke oude
+            meanders, onder meer bij Elsteren, Well, Wanssum, Ohé en Laak en
+            Stevensweert.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In de uiterwaarden bij Boxmeer valt ook het Maasheggengebied op de kaart onder
+            restgeul: kleine weilanden, gescheiden door dichte heggen en houtsingels,
+            veelal van meidoorn, die ooit als veekering dienden en brand- en geriefhout
+            leverden.
+          versterken:
+            - "Plant in het Maasheggengebied een meidoornheg rond het weiland en onderhoud die door te vlechten; dat is daar de streekeigen veekering."
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); RCE, Panorama Landschap - Maasvallei; Kenniscentrum Immaterieel Erfgoed Nederland, Maasheggenvlechten; eigen puntsteekproef BKNSN in het Maasheggengebied en bij Ohé en Laak"
 
     - id: veenrest
@@ -1642,25 +1943,39 @@ categorieen:
         langzaam als een rug in het landschap te liggen. Kreekruggen zijn daardoor de
         hoogste, droogste en lichtste gronden van het zeekleigebied, en ze slingeren
         als lichte banen door de polder. Van oudsher liggen de boerderijen, dorpen en
-        wegen erop. In Groningen liggen zo hele reeksen boerderijen op zulke ruggen of
-        op kleine eigen woonheuvels. In West-Friesland lopen twee lange takken van
-        kreekruggen van Hoogwoud naar Medemblik en naar Enkhuizen. De dorpen liggen er
-        als lange, licht gebogen linten met stolpboerderijen op, en erfbeplanting en
-        tuinen bepalen daar het groene beeld. Op Walcheren liggen de kreekruggen als
-        hogere zandruggen in een soort rasterpatroon over het eiland; de dorpen,
-        boerderijen en wegen liggen erop en de beplanting maakt de ruggen kleinschalig,
-        terwijl de lage gronden ertussen open zijn. Rond Nisse in de Zak van
-        Zuid-Beveland ligt nog een heggenlandschap: kleine weilanden met heggen op de
-        kavelgrenzen, oude drinkpoelen voor het vee en een hobbelig maaiveld dat door
-        vroegere veenwinning is ontstaan. In Midden-Delfland staan boerderijen op een
-        kreekrug hoger dan het ingeklonken veen eromheen.
+        wegen erop.
       versterken:
         - "Volg met de beplanting de kronkelende lijn van de rug; dat maakt het oude krekenpatroon zichtbaar."
         - "Kies soorten voor lichtere, goed doorlatende klei of zavel: eenstijlige meidoorn, zoete kers, veldesdoorn, hazelaar en vlier."
         - "Leg een hoogstamboomgaard of een erfsingel aan op de rug; dat is hier de klassieke plek voor beplanting."
         - "Houd het lagere land ernaast open; het contrast tussen rug en kom is het kenmerk van dit landschap."
         - "Graaf de rug niet af; het hoogteverschil is klein maar landschappelijk en cultuurhistorisch waardevol."
-        - "Plant rond Nisse een heg op de kavelgrens, bijvoorbeeld van eenstijlige meidoorn, en laat een oude drinkpoel in het weiland open en zonnig; dat hoort bij het Zeeuwse heggenlandschap."
+      regionaal:
+        - provincies: [groningen]
+          ontstaan: >-
+            In Groningen liggen zo hele reeksen boerderijen op zulke ruggen of op kleine
+            eigen woonheuvels.
+        - provincies: [noord-holland]
+          ontstaan: >-
+            In West-Friesland lopen twee lange takken van kreekruggen van Hoogwoud naar
+            Medemblik en naar Enkhuizen. De dorpen liggen er als lange, licht gebogen
+            linten met stolpboerderijen op, en erfbeplanting en tuinen bepalen daar het
+            groene beeld.
+        - provincies: [zeeland]
+          ontstaan: >-
+            Op Walcheren liggen de kreekruggen als hogere zandruggen in een soort
+            rasterpatroon over het eiland; de dorpen, boerderijen en wegen liggen erop en
+            de beplanting maakt de ruggen kleinschalig, terwijl de lage gronden ertussen
+            open zijn. Rond Nisse in de Zak van Zuid-Beveland ligt nog een
+            heggenlandschap: kleine weilanden met heggen op de kavelgrenzen, oude
+            drinkpoelen voor het vee en een hobbelig maaiveld dat door vroegere
+            veenwinning is ontstaan.
+          versterken:
+            - "Plant rond Nisse een heg op de kavelgrens, bijvoorbeeld van eenstijlige meidoorn, en laat een oude drinkpoel in het weiland open en zonnig; dat hoort bij het Zeeuwse heggenlandschap."
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            In Midden-Delfland staan boerderijen op een kreekrug hoger dan het
+            ingeklonken veen eromheen.
       bron: "BKNSN 2023 (codes Zk3 en Dr2); Geologie van Nederland (TNO-GDN), kwelder en kreekrug; provincie Groningen, Omgevingsvisie 2026-2050 (Centrale Woldgebied en Duurswold); provincie Noord-Holland, Leidraad Landschap en Cultuurhistorie (ensemble West-Friesland Midden); provincie Zeeland, Uitvoeringsprogramma Nationaal Landschap Zuidwest Zeeland (2006); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Kerngebied Midden-Delfland); eigen puntsteekproef BKNSN op Walcheren, Zuid-Beveland en bij Nisse"
 
     - id: kreekbedding
@@ -1675,16 +1990,19 @@ categorieen:
         bodem bestaat vaak uit zandig materiaal. Waar de omringende klei na ontwatering
         sterk is ingeklonken, is zo'n zandige geulvulling juist hoger komen te liggen;
         die noemen we een kreekrug. Waar dat niet is gebeurd, ligt de bedding nog als een
-        kronkelende laagte of watergang in de polder. Op Texel herinneren zulke
-        wadkreken in de polders rond het Oude Land aan het vroegere waddenlandschap;
-        daar horen rietlanden en bosschages bij de kreken, terwijl de polders zelf open
-        blijven.
+        kronkelende laagte of watergang in de polder.
       versterken:
         - "Volg met beplanting de kronkelende loop van de kreek; die lijn is het geheugen van het landschap."
         - "Kies soorten die natte, kalkrijke grond verdragen: schietwilg, zwarte els, eenstijlige meidoorn, vlier en gelderse roos."
         - "Houd open water en natte laagtes in de bedding open; ze zijn waardevol voor vogels en waterleven."
         - "Zet knotwilgen langs de kreek; dat is een passende en onderhoudsvriendelijke vorm."
         - "Houd rekening met zout of brak kwelwater; kies bij twijfel zoutverdragende soorten."
+      regionaal:
+        - provincies: [noord-holland]
+          ontstaan: >-
+            Op Texel herinneren zulke wadkreken in de polders rond het Oude Land aan het
+            vroegere waddenlandschap; daar horen rietlanden en bosschages bij de kreken,
+            terwijl de polders zelf open blijven.
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); provincie Noord-Holland, Bijzonder Provinciaal Landschap Texel - Oude Land en aandijkingen en Leidraad Landschap en Cultuurhistorie (ensemble Texel)"
 
     - id: meerbodem
@@ -1699,21 +2017,32 @@ categorieen:
         vlakke, vaak zware klei die meters lager ligt dan het omringende land.
         De oudere droogmakerijen zijn herkenbaar aan hun ringdijk, hun ringvaart en hun
         strakke, rechthoekige verkaveling. Het grondwater staat er hoog en er kan zout
-        kwelwater omhoog komen. Ook de Flevolandse polders staan op de kaart als
-        meerbodem: de drooggepompte bodem van de vroegere Zuiderzee. De Noordoostpolder
-        viel in 1942 droog, Oostelijk Flevoland in 1957 en Zuidelijk Flevoland in 1968.
-        Ze zijn volgens een vast plan ingericht, met lanen, singels en bossen, en met
-        boerenerven die als groene eilanden in de open polder liggen. In de Beemster
-        omlijsten lanen langs het vierkante patroon van wegen de open polderkamers en
-        hoort beplanting op het erf bij het weelderige beeld; in de Schermer ligt rond
-        het vierkante erf meestal een sloot met een enkele of dubbele bomenrij.
+        kwelwater omhoog komen.
       versterken:
         - "Volg met beplanting het rechthoekige patroon van wegen en tochten; die strakke maat is hier het kenmerk."
-        - "Leg een erfsingel of een laanbeplanting aan; losse groepen midden in de polder passen niet bij het beeld. In de Noordoostpolder is het erf van oudsher aan drie zijden omzoomd door een erfsingel en aan de wegkant open gelaten. In de Beemster en de Schermer past een bomenrij rondom het erf, langs de erfsloot."
-        - "Sluit in Flevoland aan bij de lanen en singels die bij de opzet van de polder horen; ze geven het grote, open land een menselijke maat."
+        - "Leg een erfsingel of een laanbeplanting aan; losse groepen midden in de polder passen niet bij het beeld."
         - "Kies soorten voor natte, zware klei: schietwilg, zwarte els, eenstijlige meidoorn, vlier en fladderiep."
         - "Houd rekening met brak of zout kwelwater; kies bij twijfel zoutverdragende soorten en plant iets verhoogd."
         - "Werk nooit op natte klei; verdichting van meerbodemklei herstelt zich nauwelijks."
+      regionaal:
+        - provincies: [flevoland]
+          ontstaan: >-
+            Ook de Flevolandse polders staan op de kaart als meerbodem: de drooggepompte
+            bodem van de vroegere Zuiderzee. De Noordoostpolder viel in 1942 droog,
+            Oostelijk Flevoland in 1957 en Zuidelijk Flevoland in 1968. Ze zijn volgens
+            een vast plan ingericht, met lanen, singels en bossen, en met boerenerven die
+            als groene eilanden in de open polder liggen.
+          versterken:
+            - "In de Noordoostpolder is het erf van oudsher aan drie zijden omzoomd door een erfsingel en aan de wegkant open gelaten."
+            - "Sluit in Flevoland aan bij de lanen en singels die bij de opzet van de polder horen; ze geven het grote, open land een menselijke maat."
+        - provincies: [noord-holland]
+          ontstaan: >-
+            In de Beemster omlijsten lanen langs het vierkante patroon van wegen de open
+            polderkamers en hoort beplanting op het erf bij het weelderige beeld; in de
+            Schermer ligt rond het vierkante erf meestal een sloot met een enkele of
+            dubbele bomenrij.
+          versterken:
+            - "In de Beemster en de Schermer past een bomenrij rondom het erf, langs de erfsloot."
       bron: "BKNSN 2023 (code Dr1); Geologie van Nederland (TNO-GDN); Rijkswaterstaat, 100 jaar Zuiderzeewet; RCE, Noordoostpolder - Toonbeeld van de wederopbouw; provincie Flevoland, Programma Landschap (thema rijke en robuuste groenstructuren); eigen puntsteekproef BKNSN in Noordoostpolder, Oostelijk en Zuidelijk Flevoland, Beemster, Schermer en Waterland; provincie Noord-Holland, Leidraad Landschap en Cultuurhistorie (ensemble Schermer-Beemster)"
 
     - id: petgaten
@@ -1748,17 +2077,25 @@ categorieen:
         Dat maakte hem tot de aantrekkelijkste plek van het rivierengebied: dorpen,
         boerderijen, akkers en boomgaarden liggen er van oudsher op. Waar de rivier
         later verlegd is, ligt de oude stroomrug nog altijd als een flauwe verhoging in
-        het land. In de Betuwe en langs de Linge zijn de oeverwallen kleinschalig, met
-        boomgaarden waarin vaak nog hoogstambomen staan. In het Kromme Rijngebied horen
-        hoogstamboomgaarden en geschoren hagen als erfgrens bij het beeld. In de
-        Ooijpolder zijn de oeverwallen smal en wisselen bouwland, grasland en boomgaard
-        elkaar af.
+        het land.
       versterken:
-        - "Plant een meidoornhaag of struweelhaag als erfgrens; dat is hier de klassieke perceelscheiding. In het Kromme Rijngebied is ook een geschoren haag van haagbeuk of veldesdoorn een vertrouwde erfgrens."
+        - "Plant een meidoornhaag of struweelhaag als erfgrens; dat is hier de klassieke perceelscheiding."
         - "Leg een hoogstamboomgaard aan met appel, peer, pruim en kers; op de oeverwal is dat van oudsher de plek."
         - "Kies soorten van rijke, goed doorlatende grond: zoete kers, walnoot, veldesdoorn, hazelaar en kardinaalsmuts."
         - "Zet een bomenrij of laan langs de weg of de oprit; die versterkt de lijn van de stroomrug."
         - "Houd het hoogteverschil met de lagere kom zichtbaar en kies daar juist wilg en els."
+      regionaal:
+        - provincies: [gelderland]
+          ontstaan: >-
+            In de Betuwe en langs de Linge zijn de oeverwallen kleinschalig, met
+            boomgaarden waarin vaak nog hoogstambomen staan. In de Ooijpolder zijn de
+            oeverwallen smal en wisselen bouwland, grasland en boomgaard elkaar af.
+        - provincies: [utrecht]
+          ontstaan: >-
+            In het Kromme Rijngebied horen hoogstamboomgaarden en geschoren hagen als
+            erfgrens bij het beeld.
+          versterken:
+            - "In het Kromme Rijngebied is ook een geschoren haag van haagbeuk of veldesdoorn een vertrouwde erfgrens."
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Gelderse Poort, Rivierengebied); Landschap Erfgoed Utrecht, De Landschapswijzer (2021), hoogstamfruit en knip- of scheerheg"
 
     - id: rivierkom
@@ -1772,17 +2109,25 @@ categorieen:
         doorlaat. In de winter staat het water er lang op het land en in de zomer
         scheurt de grond open. Kommen waren te nat voor akkers en bleven eeuwenlang
         grasland, moeras en broekbos, met wilgengrienden en elzen op de natste plekken.
-        In de Betuwe zijn de kommen open, met grienden, populierenbosjes en rechte wegen
-        met populieren. Tussen de Kromme Rijn en de Utrechtse Heuvelrug is zo'n kom met
-        moerasbos rond 1125 ontgonnen vanuit de gegraven Langbroekerwetering; nu liggen
-        daar lange smalle kavels, weilanden, landgoedbossen en kastelen. In de
-        Lopikerwaard geven beplante dijken en kaden het open land een groen karakter.
       versterken:
         - "Kies soorten die zware, natte klei verdragen: zwarte els, schietwilg, gelderse roos, sporkehout en eenstijlige meidoorn."
         - "Zet knotwilgen langs sloten en kavelgrenzen; die horen bij dit natte deel van het rivierenland."
         - "Plant iets verhoogd waar water blijft staan, zodat de wortelhals niet verdrinkt."
         - "Werk nooit op natte klei; verdichte komklei herstelt zich jarenlang niet."
-        - "Houd de openheid van de kom in stand: plant in lijnen langs de kavelgrenzen en niet in blokken. Rond de Langbroekerwetering passen juist singels en bosjes langs de kavels bij het halfopen beeld; in de Lopikerwaard een houtkade met hakhout."
+        - "Houd de openheid van de kom in stand: plant in lijnen langs de kavelgrenzen en niet in blokken."
+      regionaal:
+        - provincies: [gelderland]
+          ontstaan: >-
+            In de Betuwe zijn de kommen open, met grienden, populierenbosjes en rechte
+            wegen met populieren.
+        - provincies: [utrecht]
+          ontstaan: >-
+            Tussen de Kromme Rijn en de Utrechtse Heuvelrug is zo'n kom met moerasbos
+            rond 1125 ontgonnen vanuit de gegraven Langbroekerwetering; nu liggen daar
+            lange smalle kavels, weilanden, landgoedbossen en kastelen. In de
+            Lopikerwaard geven beplante dijken en kaden het open land een groen karakter.
+          versterken:
+            - "Rond de Langbroekerwetering passen juist singels en bosjes langs de kavels bij het halfopen beeld; in de Lopikerwaard een houtkade met hakhout."
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Rivierengebied); provincie Utrecht, Kwaliteitsgids Utrechtse Landschappen (Rivierengebied en Groene Hart); Hoogheemraadschap De Stichtse Rijnlanden, Duizend jaar waterbeheer in de Stichtse Rijnlanden (Schalkwijk en Langbroek); Landschap Erfgoed Utrecht, De Landschapswijzer (2021), houtkade en singel"
 
     - id: uiterwaard
@@ -1840,17 +2185,24 @@ categorieen:
         heten donken; het grootste deel van het duin ligt daaronder nog begraven onder
         veen en klei. Ze waren eeuwenlang de enige droge plek in de wijde omgeving en
         werden daarom al in de steentijd bewoond; vaak staat er nu nog een dorp of
-        boerderij op. Bij Kinderdijk in de Alblasserwaard ligt de Schoonenburgsche Heuvel,
-        met 3,9 meter de hoogste donk van Zuid-Holland. Langs de Maas in Noord-Limburg en
-        het Land van Cuijk liggen de rivierduinen juist aan de oppervlakte, als
-        zandruggen aan weerszijden van de rivier, zoals de Groeningse en Vortumsche
-        Bergen; het grootste gebied is Nationaal Park De Maasduinen op de oostoever.
+        boerderij op.
       versterken:
         - "Kies droogteverdragende soorten van zandgrond: zomereik, ruwe berk, hazelaar, sleedoorn en lijsterbes."
         - "Zet een solitaire eik of een kleine boomgroep op de kop; dat maakt de hoogte in het vlakke land zichtbaar."
         - "Maak de overgang van de droge kop naar het natte omringende land geleidelijk met een struweelrand."
         - "Kies aan de voet van de kop juist natte soorten: zwarte els, schietwilg en gelderse roos."
         - "Graaf niet af en hoog niet op; het hoogteverschil is hier de landschappelijke en archeologische waarde."
+      regionaal:
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            Bij Kinderdijk in de Alblasserwaard ligt de Schoonenburgsche Heuvel, met 3,9
+            meter de hoogste donk van Zuid-Holland.
+        - provincies: [limburg, noord-brabant]
+          ontstaan: >-
+            Langs de Maas in Noord-Limburg en het Land van Cuijk liggen de rivierduinen
+            juist aan de oppervlakte, als zandruggen aan weerszijden van de rivier, zoals
+            de Groeningse en Vortumsche Bergen; het grootste gebied is Nationaal Park De
+            Maasduinen op de oostoever.
       bron: "BKNSN 2023 (Basiskaart Natuurlijk Systeem Nederland, WENR/CAS); Geologie van Nederland (TNO-GDN); provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Panorama Kinderdijk); RCE, Panorama Landschap - Maasvallei; eigen puntsteekproef BKNSN bij Sambeek, Beugen, Boxmeer, Well en Elsteren"
 
     - id: kustduinen
@@ -1888,11 +2240,6 @@ categorieen:
         meter boven zeeniveau. Doordat ze hoog liggen, zakt regenwater diep weg en is de
         bovengrond droog en arm. In de schuin opgestuwde lagen zit soms leem, waardoor
         water plaatselijk juist blijft hangen en er natte plekken op de helling zitten.
-        De Twentse stuwwallen bestaan voor een groot deel uit klei en keileem en zijn
-        daardoor juist nat, met veel bronnen. Aan de oostflank van de Veluwe en bij
-        Nijmegen zijn sprengen gegraven: kunstmatige bronnen tot op het grondwater, die
-        beken voedden voor watermolens, wasserijen en landgoederen. Op de Utrechtse
-        Heuvelrug horen statige lanen bij het beeld.
       versterken:
         - "Kies soorten die droogte en armoede verdragen: zomereik, wintereik, ruwe berk, grove den, lijsterbes en hazelaar."
         - "Plant op hellingen dwars op het verhang; dat houdt regenwater en bodem beter vast."
@@ -1900,6 +2247,19 @@ categorieen:
         - "Kies op natte plekken boven een leemlaag juist zachte berk en sporkehout."
         - "Laat oude, dikke bomen en dood hout staan; dat zijn op de stuwwal de rijkste plekken voor paddenstoelen, insecten en vogels."
         - "Kies bij nieuw bos vooral loofbomen of een menging van loof- en naaldbomen; loofbomen verdampen minder water dan dennen en dat helpt de stuwwal tegen verdroging."
+      regionaal:
+        - provincies: [overijssel]
+          ontstaan: >-
+            De Twentse stuwwallen bestaan voor een groot deel uit klei en keileem en zijn
+            daardoor juist nat, met veel bronnen.
+        - provincies: [gelderland]
+          ontstaan: >-
+            Aan de oostflank van de Veluwe en bij Nijmegen zijn sprengen gegraven:
+            kunstmatige bronnen tot op het grondwater, die beken voedden voor
+            watermolens, wasserijen en landgoederen.
+        - provincies: [utrecht]
+          ontstaan: >-
+            Op de Utrechtse Heuvelrug horen statige lanen bij het beeld.
       bron: "BKNSN 2023 (code Sw1); Geologie van Nederland (TNO-GDN), stuwwal; provincie Overijssel, Catalogus Gebiedskenmerken (stuwwal, ontginningsbos); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Veluwe, Gelderse Poort); Landschap Erfgoed Utrecht, De Landschapswijzer (2021)"
 
     - id: smeltwaterafzetting
@@ -2018,15 +2378,20 @@ categorieen:
         waterstandswisseling maakte het landschap altijd vochtig en zeer voedselrijk.
         Door de Deltawerken is dat getijverschil teruggebracht tot enkele decimeters,
         waardoor deze gebieden sterk zijn veranderd. Delen van de vroegere Biesbosch zijn
-        ingepolderd. Polder de Biesbosch uit 1926 is daarvan een voorbeeld: een open,
-        planmatig ingerichte polder met rijen populieren en essen langs wegen en dijken,
-        waarin restanten van oude getijdengeulen als grillige lijnen bewaard zijn.
+        ingepolderd.
       versterken:
         - "Kies soorten die permanente vochtigheid en periodieke overstroming aankunnen: schietwilg, katwilg, amandelwilg, zwarte els en gelderse roos."
         - "Griend is hier de meest kenmerkende vorm; wilgen worden bij snijgriend elk jaar en bij hakgriend elke drie tot vijf jaar afgezet."
         - "Zet knotwilgen langs kreken en kaden; die horen bij dit landschap."
         - "Houd kreken en geulen open; de getijdenwerking die er nog is, is waardevol."
         - "Overleg met de waterbeheerder voordat je in buitendijks gebied plant."
+      regionaal:
+        - provincies: [zuid-holland]
+          ontstaan: >-
+            Polder de Biesbosch uit 1926 is een voorbeeld van zo'n ingepolderd deel: een
+            open, planmatig ingerichte polder met rijen populieren en essen langs wegen
+            en dijken, waarin restanten van oude getijdengeulen als grillige lijnen
+            bewaard zijn.
       bron: "BKNSN 2023 (code Zk6); RCE, Panorama Landschap - Biesbosch; natuurkennis.nl (OBN), N17.05 Wilgengriend; provincie Zuid-Holland, Overzicht en beschrijving kroonjuwelen cultureel erfgoed (Polder de Biesbosch)"
 
     - id: zoutwatergetijdenafzetting
@@ -2125,26 +2490,47 @@ categorieen:
         dat van dertig centimeter tot ruim een meter dik kan zijn. Essen liggen bijna
         altijd op de hogere, droge delen van het zandlandschap, vlak bij het dorp, en
         zijn vaak licht bol van vorm. De randen zijn nog te herkennen aan een steilrandje
-        met oude eiken of een houtwal eromheen. In Drenthe en Westerwolde horen de essen
-        bij het esdorpenlandschap; daar zijn ze omzoomd door bosjes, houtwallen of soms
-        een ringwal. De provincie Drenthe wil de open es behouden en de beplanting
-        langs de esrand versterken. Ook in Overijssel beschermt de provincie de openheid
-        en het reliëf van de essen, met de rand van de es als groene mantel. Rond
-        Winterswijk en aan de oostflank van de Veluwe, bij Wissel, Emst en Tongeren,
-        liggen nog grote open essen. Op het Oude Land van Texel valt de hoge grond rond de
-        Hoge Berg op deze kaart ook onder es; daar zijn wallen van gestapelde graszoden de
-        perceelgrens. Ook in Noord-Brabant kregen de oude akkers door het opbrengen van
-        mest en plaggen een kenmerkende bolle vorm. In de Meierij en de Kempen liggen nog
-        op veel plaatsen open, bolle akkercomplexen op de randen van de beekdalen en op de
-        dekzandruggen. In de Peel lagen daarnaast losse ontginningen, kampen, omgeven door
-        houtwallen of heggen.
+        met oude eiken of een houtwal eromheen.
       versterken:
         - "Houd het open middenveld van de es open; de waarde zit juist in het bolle, onbebouwde akkervlak."
-        - "Versterk de rand: een houtwal, een eikenrij of beplanting op het steilrandje maakt de vorm weer zichtbaar, als groene mantel om de open es. Rond een kleine kamp in de Peel past een houtwal of heg rondom."
+        - "Versterk de rand: een houtwal, een eikenrij of beplanting op het steilrandje maakt de vorm weer zichtbaar, als groene mantel om de open es."
         - "Kies soorten van de zandgrond: zomereik, ruwe berk, hazelaar, lijsterbes en sleedoorn."
         - "Leg langs de esrand een bloemrijke akkerrand of kruidenzoom van enkele meters breed aan."
         - "Plant geen bos midden op de es; dat wist het historische patroon uit."
         - "Ploeg niet dieper dan gebruikelijk en graaf niet af; onder het opgebrachte dek zitten vaak archeologische resten."
+      regionaal:
+        - provincies: [drenthe, groningen]
+          ontstaan: >-
+            In Drenthe en Westerwolde horen de essen bij het esdorpenlandschap; daar zijn
+            ze omzoomd door bosjes, houtwallen of soms een ringwal.
+        - provincies: [drenthe]
+          ontstaan: >-
+            De provincie Drenthe wil de open es behouden en de beplanting langs de esrand
+            versterken.
+        - provincies: [overijssel]
+          ontstaan: >-
+            In Overijssel beschermt de provincie de openheid en het reliëf van de essen,
+            met de rand van de es als groene mantel.
+        - provincies: [gelderland]
+          ontstaan: >-
+            Rond Winterswijk en aan de oostflank van de Veluwe, bij Wissel, Emst en
+            Tongeren, liggen nog grote open essen.
+        - provincies: [noord-holland]
+          ontstaan: >-
+            Op het Oude Land van Texel valt de hoge grond rond de Hoge Berg op deze kaart
+            ook onder es; daar zijn wallen van gestapelde graszoden de perceelgrens.
+        - provincies: [noord-brabant]
+          ontstaan: >-
+            In Noord-Brabant kregen de oude akkers door het opbrengen van mest en plaggen
+            een kenmerkende bolle vorm. In de Meierij en de Kempen liggen nog op veel
+            plaatsen open, bolle akkercomplexen op de randen van de beekdalen en op de
+            dekzandruggen.
+        - provincies: [noord-brabant, limburg]
+          ontstaan: >-
+            In de Peel lagen losse ontginningen, kampen, omgeven door houtwallen of
+            heggen.
+          versterken:
+            - "Rond een kleine kamp in de Peel past een houtwal of heg rondom."
       bron: "BKNSN 2023 (codes Dz4 en Sw5); RCE, Oude akkercomplexen (cultuurhistorisch beheer); provincie Drenthe, Omgevingsvisie Drenthe 2022 (Esdorpenlandschap); provincie Groningen, Omgevingsvisie 2026-2050 (Westerwolde); provincie Overijssel, Catalogus Gebiedskenmerken (essenlandschap); provincie Gelderland, Kernkwaliteiten Gelderse Nationale Landschappen 2014 (Veluwe, Winterswijk); provincie Noord-Holland, Bijzonder Provinciaal Landschap Texel - Oude Land en aandijkingen; eigen puntsteekproef BKNSN op de Hoge Berg (Texel); RCE, Panorama Landschap (Meierij, Eindhoven en de Kempen, De Peel); eigen puntsteekproef BKNSN bij Liempde, Heesch, Uden, Deurne en Weert"
 
     - id: antropogeen_element

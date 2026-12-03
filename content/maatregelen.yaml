@@ -16,6 +16,13 @@ meta:
   past_bij: >-
     Verwijst naar id's uit content/context_descriptions.yaml, per categorie
     (fgr, vocht, bodem, nsn). Een lege of ontbrekende lijst betekent 'geen beperking'.
+    Optioneel 'provincies': een lijst provincie-id's (content/provincies.yaml)
+    waartoe een streekgebonden vorm hard beperkt is; buiten die provincies (of bij
+    onbekende provincie) doet de vorm nooit mee.
+  regionaal: >-
+    Optionele lijst per vorm met {provincies, omschrijving}: een extra
+    omschrijvingszin die alleen wordt getoond als de locatie in een van die
+    provincies ligt. De landelijke omschrijving noemt zelf geen streken.
 
 vormen:
   - id: houtwal
@@ -26,9 +33,15 @@ vormen:
       oogstten er brandhout, geriefhout en strooisel uit. De wal maakt de standplaats
       droger dan het omringende land, waardoor er een eigen begroeiing op groeit. Op de
       hogere zandgronden is dit de oudste en meest kenmerkende erfgrens; rond de oude
-      essen vormen houtwallen en erfbeplanting samen de groene mantel van de akker. In de
-      Noordelijke Friese Wouden en in de Gelderse Vallei zijn houtwallen nog altijd
-      kenmerkende perceelgrenzen.
+      essen vormen houtwallen en erfbeplanting samen de groene mantel van de akker.
+    regionaal:
+      - provincies: [friesland]
+        omschrijving: >-
+          In de Noordelijke Friese Wouden zijn houtwallen, samen met elzensingels,
+          nog altijd de kenmerkende perceelgrenzen.
+      - provincies: [gelderland, utrecht]
+        omschrijving: >-
+          In de Gelderse Vallei zijn houtwallen nog altijd kenmerkende perceelgrenzen.
     biodiversiteit: >-
       Een houtwal is een lijn van bos door open land en werkt daardoor als
       verbindingsroute voor vleermuizen, vogels en kleine zoogdieren. De gelaagde
@@ -59,11 +72,17 @@ vormen:
       windsingel: hij vangt wind, stof en geluid en geeft het erf beschutting. Een
       singel is doorgaans drie tot zes meter breed en heeft een gesloten struiklaag aan
       de buitenzijde. Hij past in vrijwel elk Nederlands landschap, mits je de soorten
-      op de bodem afstemt. In Flevoland is de erfsingel dé kenmerkende vorm: hij omzoomt
-      het erf aan drie zijden en blijft aan de wegkant open, zodat de erven als groene
-      eilanden in de open polder liggen. Langs de Groningse waddenkust hoort juist een
-      open rij bomen rond het erf, vaak met een gracht, die het erf omlijst in plaats
-      van verbergt.
+      op de bodem afstemt.
+    regionaal:
+      - provincies: [flevoland]
+        omschrijving: >-
+          In Flevoland is de erfsingel dé kenmerkende vorm: hij omzoomt het erf aan
+          drie zijden en blijft aan de wegkant open, zodat de erven als groene
+          eilanden in de open polder liggen.
+      - provincies: [groningen]
+        omschrijving: >-
+          Langs de Groningse waddenkust hoort juist een open rij bomen rond het erf,
+          vaak met een gracht, die het erf omlijst in plaats van verbergt.
     biodiversiteit: >-
       De dichte struiklaag biedt broedgelegenheid voor struweelvogels en dekking voor
       egels, marterachtigen en amfibieën. Bloeiende en besdragende soorten leveren het
@@ -92,8 +111,12 @@ vormen:
       struiken. Anders dan een geschoren heg mag hij bloeien en vrucht dragen, waardoor
       hij veel meer oplevert voor dieren. Een volgroeide struweelhaag is al gauw twee
       tot drie meter breed en minstens even hoog. Van oudsher werd hij gebruikt als
-      veekering op plekken waar geen wal of sloot lag. In de Ooijpolder bij Nijmegen
-      ligt nog een heel heggenlandschap van zulke hagen.
+      veekering op plekken waar geen wal of sloot lag.
+    regionaal:
+      - provincies: [gelderland]
+        omschrijving: >-
+          In de Ooijpolder bij Nijmegen ligt nog een heel heggenlandschap van zulke
+          hagen.
     biodiversiteit: >-
       Dit is een van de rijkste beplantingsvormen op het erf. De bloei in het voorjaar
       voedt bijen en vlinders, de bessen in de nazomer en winter voeden merels,
@@ -148,11 +171,14 @@ vormen:
       Een bomenrij is een enkele rij bomen langs een weg, oprit of kavelgrens; staan er
       rijen aan beide zijden, dan spreken we van een laan. Bomenrijen benadrukken de
       lijnen in het landschap: een weg, een dijk, een kanaal of een oude stroomrug.
-      In de Betuwse kommen zijn veel rechte wegen met populieren beplant, en aan de
-      Veluwerand lopen lange landgoedlanen tot op de Veluwe. Kies één soort voor een
-      rustig beeld, of meng soorten als je meer variatie en minder ziektegevoeligheid
-      wilt. Houd voldoende plantafstand aan, meestal acht tot
-      twaalf meter.
+      Kies één soort voor een rustig beeld, of meng soorten als je meer variatie en
+      minder ziektegevoeligheid wilt. Houd voldoende plantafstand aan, meestal acht
+      tot twaalf meter.
+    regionaal:
+      - provincies: [gelderland]
+        omschrijving: >-
+          In de Betuwse kommen zijn veel rechte wegen met populieren beplant, en aan
+          de Veluwerand lopen lange landgoedlanen tot op de Veluwe.
     biodiversiteit: >-
       Oude laanbomen zijn belangrijk als vliegroute voor vleermuizen en leveren op
       termijn holten voor vogels en vleermuizen. Bloeiende soorten als linde zijn in
@@ -242,9 +268,13 @@ vormen:
       Een geriefbosje is een klein bosje van enkele are tot een halve hectare, vlak bij
       het erf. Vroeger leverde het gerief: bonenstaken, gereedschapshout, brandhout en
       hakhout. Het is meestal vierkant of rechthoekig en heeft een dichte struikrand
-      rondom. In natte streken lag er vaak een greppel of sloot omheen. In de provincie
-      Utrecht zijn geriefhoutbosjes kenmerkend voor de Kromme Rijnstreek rond de
-      Langbroekerwetering, de Gelderse Vallei en het westen van de provincie.
+      rondom. In natte streken lag er vaak een greppel of sloot omheen.
+    regionaal:
+      - provincies: [utrecht]
+        omschrijving: >-
+          In de provincie Utrecht zijn geriefhoutbosjes kenmerkend voor de Kromme
+          Rijnstreek rond de Langbroekerwetering, de Gelderse Vallei en het westen
+          van de provincie.
     biodiversiteit: >-
       Een klein bosje werkt als stapsteen tussen grotere natuurgebieden en is in open
       landschap vaak de enige plek met bosplanten, dood hout en schaduw. De mantel en
@@ -306,9 +336,13 @@ vormen:
       jaar (hakgriend). De jonge, rechte twijgen werden gebruikt voor manden, hoepels,
       zinkstukken en dijkwerk. Grienden liggen van oudsher in de natte delen van het
       rivierengebied en in de zoetwatergetijdengebieden, waar ze bestand zijn tegen
-      regelmatige overstroming; in de open Betuwse kommen horen grienden en
-      populierenbosjes van oudsher bij het beeld. Omdat de begroeiing laag blijft,
-      houdt een griend hoogwater veel minder tegen dan opgaand bos.
+      regelmatige overstroming. Omdat de begroeiing laag blijft, houdt een griend
+      hoogwater veel minder tegen dan opgaand bos.
+    regionaal:
+      - provincies: [gelderland]
+        omschrijving: >-
+          In de open Betuwse kommen horen grienden en populierenbosjes van oudsher
+          bij het beeld.
     biodiversiteit: >-
       Wilgen bloeien vroeg in het voorjaar en zijn dan een van de eerste en
       belangrijkste voedselbronnen voor bijen en hommels. De dichte, vochtige structuur
@@ -336,10 +370,16 @@ vormen:
       maar één of twee rijen breed. In natte veen- en beekdalgebieden was dit de
       standaard perceelscheiding: de els groeit goed met natte voeten en het hout was
       bruikbaar als brandhout en geriefhout. De singels volgen de lange, smalle
-      verkaveling en vormen daardoor een sterk lijnenpatroon in het landschap. In de
-      Noordelijke Friese Wouden vormen elzensingels samen met houtwallen een dicht
-      netwerk van perceelgrenzen. Ook in het westen van Utrecht en in de Gelderse
-      Vallei zijn singels van alleen zwarte els kenmerkend.
+      verkaveling en vormen daardoor een sterk lijnenpatroon in het landschap.
+    regionaal:
+      - provincies: [friesland]
+        omschrijving: >-
+          In de Noordelijke Friese Wouden vormen elzensingels samen met houtwallen
+          een dicht netwerk van perceelgrenzen.
+      - provincies: [utrecht, gelderland]
+        omschrijving: >-
+          In het westen van Utrecht en in de Gelderse Vallei zijn singels van alleen
+          zwarte els kenmerkend.
     biodiversiteit: >-
       Elzen leveren zaad waar sijzen en putters in de winter op afkomen, en de wortels
       binden stikstof waardoor de bodem eromheen rijker is. De singels vormen
@@ -416,6 +456,10 @@ vormen:
       jaar. Laat de wortels en de grondwal intact, want juist die houden de helling
       vast.
     past_bij:
+      # Streekgebonden: graften bestaan alleen in het Zuid-Limburgse heuvelland.
+      # Zonder deze grens verscheen de vorm ook op rivierterrassen elders
+      # (rivierterras_klei ligt bijvoorbeeld ook in de Liemers).
+      provincies: [limburg]
       fgr: [heuvelland]
       vocht: [droog, vochtig]
       bodem: [leem]
@@ -456,6 +500,10 @@ vormen:
       laten doorgroeien als overstaander. Werk buiten het broedseizoen en houd de kade
       zelf intact.
     past_bij:
+      # Streekgebonden: houtkades en tiendwegen horen bij het westelijke
+      # veenweidegebied (West-Utrecht, Groene Hart, Zuid-Holland) — niet bij
+      # elke natte kom in Nederland. Hard en fail-closed, net als de vlechtheg.
+      provincies: [utrecht, zuid-holland]
       fgr: [laagveengebied, rivierengebied]
       vocht: [zeer_nat, nat, vochtig]
       bodem: [veen, klei]
@@ -490,6 +538,12 @@ vormen:
       hoog en van onderen open, dan vlecht je hem opnieuw. Werk in de winter en buiten
       het broedseizoen. Er zijn cursussen en vrijwilligersgroepen die het vak leren.
     past_bij:
+      # Streekgebonden: vlechtheggen horen bij het Maasdal (Land van Cuijk en de
+      # Limburgse Maasoever). Zonder deze grens kwam de vorm in elke rivierkom in
+      # Nederland bovenaan te staan — tot in Duiven aan toe. De provinciecheck is
+      # hard: buiten Noord-Brabant en Limburg (of bij onbekende provincie) doet
+      # de vorm niet mee.
+      provincies: [noord-brabant, limburg]
       fgr: [rivierengebied]
       # Meidoorn verdraagt droogte goed; de Maasterrassen zelf zijn Gt VII (zeer droog).
       # Alleen permanent natte plekken sluiten we uit.

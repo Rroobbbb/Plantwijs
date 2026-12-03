@@ -25,9 +25,16 @@ CONTRACT_VELDEN = {
     "fgr", "bodem", "bodem_bron", "gt_code", "vocht", "vocht_bron",
     "ahn", "ahn_bron", "gmm", "gmm_bron", "nsn", "advies", "elapsed_ms",
     "landschap", "wortelbare_diepte", "aanbevolen_beplanting", "bronnen_status",
+    "provincie",
 }
 LANDSCHAP_CATEGORIEEN = {"fgr", "nsn", "gmm", "bodem", "vocht"}
-BRONNEN = {"fgr", "bodem", "gwt", "ahn", "gmm", "nsn"}
+BRONNEN = {"fgr", "bodem", "gwt", "ahn", "gmm", "nsn", "provincie"}
+
+PROVINCIE_BLOK = {
+    "id": "gelderland", "naam": "Gelderland", "gemeente": "Apeldoorn",
+    "organisatie": {"naam": "Stichting Landschapsbeheer Gelderland",
+                    "url": "https://slgelderland.nl"},
+}
 
 
 @pytest.fixture(scope="module")
@@ -174,7 +181,8 @@ def test_score_sorteert_aflopend():
 # ───────────────────── /advies/geo met gemockte bronnen
 def _mock_bronnen(monkeypatch, *, fgr="Hogere zandgronden", nsn="Dekzandrug",
                   bodem=("zand", {}), gwt=("droog", {}, "VIo"),
-                  ahn=("12.34", {}), gmm=("Dekzandrug", {})):
+                  ahn=("12.34", {}), gmm=("Dekzandrug", {}),
+                  provincie=PROVINCIE_BLOK):
     def _of_raise(waarde):
         def _fn(*_a, **_k):
             if isinstance(waarde, Exception):
@@ -188,6 +196,7 @@ def _mock_bronnen(monkeypatch, *, fgr="Hogere zandgronden", nsn="Dekzandrug",
     monkeypatch.setattr(advies_router, "vocht_from_gwt", _of_raise(gwt))
     monkeypatch.setattr(advies_router, "ahn_from_wms", _of_raise(ahn))
     monkeypatch.setattr(advies_router, "gmm_from_wms", _of_raise(gmm))
+    monkeypatch.setattr(advies_router, "provincie_blok", _of_raise(provincie))
 
 
 def test_advies_geo_bevat_alle_contractvelden(client: TestClient, monkeypatch):

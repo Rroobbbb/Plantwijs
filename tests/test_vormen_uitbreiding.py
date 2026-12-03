@@ -69,12 +69,31 @@ def test_alle_vormen_hebben_alle_velden(vormen):
         assert v["voorbeeldsoorten"], v["id"]
 
 
+PROVINCIE_IDS = {"drenthe", "flevoland", "friesland", "gelderland", "groningen",
+                 "limburg", "noord-brabant", "noord-holland", "overijssel",
+                 "utrecht", "zeeland", "zuid-holland"}
+
+
 def test_alle_past_bij_ids_bestaan(vormen, geldige_ids):
     for v in vormen:
         for cat, waarden in (v.get("past_bij") or {}).items():
-            assert cat in {"fgr", "nsn", "vocht", "bodem"}, (v["id"], cat)
+            assert cat in {"fgr", "nsn", "vocht", "bodem", "provincies"}, (v["id"], cat)
             for w in waarden or []:
-                assert w in geldige_ids[cat], (v["id"], cat, w)
+                if cat == "provincies":
+                    assert w in PROVINCIE_IDS, (v["id"], cat, w)
+                else:
+                    assert w in geldige_ids[cat], (v["id"], cat, w)
+
+
+def test_regionaal_blokken_zijn_geldig(vormen):
+    """`regionaal` is optioneel; elk blok noemt echte provincies + een zin."""
+    for v in vormen:
+        for r in v.get("regionaal") or []:
+            assert set(r) <= {"provincies", "omschrijving"}, v["id"]
+            assert r.get("provincies"), v["id"]
+            for p in r["provincies"]:
+                assert p in PROVINCIE_IDS, (v["id"], p)
+            assert str(r.get("omschrijving") or "").strip(), v["id"]
 
 
 def test_alle_voorbeeldsoorten_bestaan_in_dataset(vormen, dataset_namen):
@@ -103,15 +122,24 @@ def test_geen_subsidie_inhoud(vormen):
 # ───────────────────── scoring met de nieuwe vormen
 def test_natte_laagveenlocatie_krijgt_poel_of_oever():
     namen = _namen(fgr="Laagveengebied", nsn="Laagveenvlakte", bodem="veen",
-                   vocht="zeer nat", gt_code="Ia")
+                   vocht="zeer nat", gt_code="Ia", provincie="utrecht")
     assert "Poel of veedrinkpoel" in namen or "Natuurvriendelijke oever" in namen
     assert "Houtkade of tiendweg" in namen
+
+
+def test_houtkade_alleen_in_westelijk_veenweidegebied():
+    """Streekgebonden: in Fries laagveen geen houtkade/tiendweg (en ook niet
+    zonder bekende provincie — fail-closed)."""
+    kw = dict(fgr="Laagveengebied", nsn="Laagveenvlakte", bodem="veen",
+              vocht="zeer nat", gt_code="Ia")
+    assert "Houtkade of tiendweg" not in _namen(**kw, provincie="friesland")
+    assert "Houtkade of tiendweg" not in _namen(**kw)
 
 
 def test_droge_stuwwal_krijgt_geen_poel_of_rietzoom():
     for vocht in ("droog", "zeer droog"):
         namen = _namen(fgr="Hogere zandgronden", nsn="Stuwwal", bodem="zand",
-                       vocht=vocht, gt_code="VIo")
+                       vocht=vocht, gt_code="VId")
         for nat in ("Poel of veedrinkpoel", "Rietzoom of rietlandje",
                     "Natuurvriendelijke oever", "Houtkade of tiendweg"):
             assert nat not in namen, (vocht, nat)
@@ -119,14 +147,35 @@ def test_droge_stuwwal_krijgt_geen_poel_of_rietzoom():
 
 
 @pytest.mark.parametrize("nsn", ["Uiterwaard", "Rivierkom"])
-def test_rivierengebied_kan_vlechtheg_krijgen(nsn):
-    namen = _namen(fgr="Rivierengebied", nsn=nsn, bodem="klei", vocht="vochtig")
+@pytest.mark.parametrize("provincie", ["noord-brabant", "limburg"])
+def test_maasdal_kan_vlechtheg_krijgen(nsn, provincie):
+    namen = _namen(fgr="Rivierengebied", nsn=nsn, bodem="klei", vocht="vochtig",
+                   provincie=provincie)
     assert "Vlechtheg (Maasheggen)" in namen
+
+
+def test_vlechtheg_niet_buiten_maasdal():
+    """Dezelfde kaartwaarden in Gelderland (Duiven!) of zonder bekende
+    provincie leveren géén vlechtheg op."""
+    kw = dict(fgr="Rivierengebied", nsn="Rivierkom", bodem="klei", vocht="vochtig")
+    assert "Vlechtheg (Maasheggen)" not in _namen(**kw, provincie="gelderland")
+    assert "Vlechtheg (Maasheggen)" not in _namen(**kw)
+
+
+def test_gelderse_rivierkom_krijgt_natte_komvormen():
+    """De Duiven-casus (3 dec 2026): een kom op klei met Gt VIo hoort
+    knotbomen, elzensingel, oever en poel te krijgen — geen vlechtheg."""
+    namen = _namen(fgr="Rivierengebied", nsn="Rivierkom", bodem="klei",
+                   vocht="vochtig", gt_code="VIo", provincie="gelderland")
+    for verwacht in ("Knotbomen", "Elzensingel", "Natuurvriendelijke oever",
+                     "Poel of veedrinkpoel"):
+        assert verwacht in namen, verwacht
+    assert "Vlechtheg (Maasheggen)" not in namen
 
 
 def test_vlechtheg_niet_buiten_rivierengebied_op_veen():
     namen = _namen(fgr="Laagveengebied", nsn="Laagveenvlakte", bodem="veen",
-                   vocht="zeer nat")
+                   vocht="zeer nat", provincie="noord-brabant")
     assert "Vlechtheg (Maasheggen)" not in namen
 
 

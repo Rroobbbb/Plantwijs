@@ -43,6 +43,23 @@ de rest. Daarom geldt bovenop de score:
    zónder vochtvoorkeur: hun claim is hier immers niet te controleren. In de
    huidige catalogus noemt elke vorm een vochtvoorkeur, dus die tie-break
    verandert daar (nog) niets; hij is er voor vormen die dat later niet doen.
+
+Streekgebonden vormen (`past_bij.provincies`)
+---------------------------------------------
+Sommige vormen zijn zo streekgebonden dat kaartlagen alleen niet genoeg zijn:
+een vlechtheg hoort bij het Maasdal, niet bij elke rivierkom in Nederland.
+Zo'n vorm noemt in `past_bij.provincies` de provincies waar hij thuishoort.
+De regel is hard en fail-closed: staat de provincie van de locatie niet in de
+lijst — of is de provincie onbekend (reverse-lookup mislukt) — dan doet de
+vorm niet mee, ook niet als generieke aanvuller. Liever een gemiste vlechtheg
+bij een PDOK-storing dan een vlechtheg in Duiven.
+
+Regionale omschrijvingen (`regionaal`)
+--------------------------------------
+Een vorm kan per provincie een extra zin bij de omschrijving hebben
+(`regionaal: [{provincies: [...], omschrijving: "..."}]`). Die wordt alleen
+aangeplakt als de locatie in zo'n provincie ligt; de landelijke omschrijving
+noemt geen streken meer alsof ze overal gelden.
 """
 
 from __future__ import annotations
@@ -176,6 +193,42 @@ def _vocht_rangorde(vorm: dict, ids: Dict[str, Optional[str]]) -> int:
     return 1 if _vocht_eis(vorm) else 0
 
 
+def _provincie_eis(vorm: dict) -> List[str]:
+    """De provincie-id's waartoe deze vorm beperkt is; leeg = heel Nederland."""
+    return [ctx.norm_provincie(p)
+            for p in _lijst((vorm.get("past_bij") or {}).get("provincies"))]
+
+
+def _provincie_conflict(vorm: dict, provincie: Any) -> bool:
+    """Hard en fail-closed: vorm beperkt tot provincies waar dit punt niet ligt.
+
+    Ook waar als de provincie van de locatie onbekend is: een streekgebonden
+    vorm wordt nooit zonder bewijs aanbevolen.
+    """
+    eis = [p for p in _provincie_eis(vorm) if p]
+    if not eis:
+        return False
+    pid = ctx.norm_provincie(provincie)
+    return not pid or pid not in eis
+
+
+def _regionaal_omschrijving(vorm: dict, provincie: Any) -> str:
+    """De extra omschrijvingszin(nen) voor de provincie van de locatie."""
+    pid = ctx.norm_provincie(provincie)
+    if not pid:
+        return ""
+    delen: List[str] = []
+    for r in vorm.get("regionaal") or []:
+        if not isinstance(r, dict):
+            continue
+        provincies = [ctx.norm_provincie(p) for p in _lijst(r.get("provincies"))]
+        if pid in provincies:
+            t = " ".join(str(r.get("omschrijving") or "").split())
+            if t:
+                delen.append(t)
+    return " ".join(delen)
+
+
 # Treffers wegen naar zeggingskracht: NSN is de meest specifieke kaartlaag
 # (48 klassen) en vocht de meest onderscheidende standplaatsfactor; fgr en
 # bodem zijn grofmazig. Zonder weging verdringen brede allemansvriend-vormen
@@ -218,10 +271,19 @@ def _waarom_hier(vorm: dict, treffers: List[str], ids: Dict[str, Optional[str]])
     return " ".join(p for p in (kop, bio) if p)
 
 
-def _vorm_naar_advies(vorm: dict, treffers: List[str], ids: Dict[str, Optional[str]]) -> dict:
+def _vorm_naar_advies(
+    vorm: dict,
+    treffers: List[str],
+    ids: Dict[str, Optional[str]],
+    provincie: Any = None,
+) -> dict:
+    omschrijving = " ".join(str(vorm.get("omschrijving") or "").split())
+    regionaal = _regionaal_omschrijving(vorm, provincie)
+    if regionaal:
+        omschrijving = f"{omschrijving} {regionaal}".strip()
     return {
         "vorm": str(vorm.get("naam") or vorm.get("id") or "").strip(),
-        "omschrijving": " ".join(str(vorm.get("omschrijving") or "").split()),
+        "omschrijving": omschrijving,
         "waarom_hier": _waarom_hier(vorm, treffers, ids),
         "voorbeeldsoorten": _lijst(vorm.get("voorbeeldsoorten")),
     }
@@ -233,6 +295,7 @@ def aanbevolen_beplanting(
     nsn: Any = None,
     vocht: Any = None,
     bodem: Any = None,
+    provincie: Any = None,
 ) -> List[dict]:
     """Passende beplantingsvormen voor deze locatie (max 5, minimaal 3)."""
     ids = {
@@ -241,20 +304,26 @@ def aanbevolen_beplanting(
         "vocht": ctx.entry_id("vocht", vocht),
         "bodem": ctx.entry_id("bodem", bodem),
     }
-    return aanbevolen_beplanting_voor_ids(ids)
+    return aanbevolen_beplanting_voor_ids(ids, provincie=provincie)
 
 
-def aanbevolen_beplanting_voor_ids(ids: Dict[str, Optional[str]]) -> List[dict]:
+def aanbevolen_beplanting_voor_ids(
+    ids: Dict[str, Optional[str]],
+    provincie: Any = None,
+) -> List[dict]:
     vormen = _vormen()
     if not vormen:
         return []
 
-    conflict = {i: _vocht_conflict(v, ids) for i, v in enumerate(vormen)}
+    # Vocht-conflicten mogen in uiterste nood als aanvuller terugkomen;
+    # provincie-conflicten nooit (streekgebonden vorm buiten zijn streek).
+    vocht_conflict = {i: _vocht_conflict(v, ids) for i, v in enumerate(vormen)}
+    buiten_streek = {i: _provincie_conflict(v, provincie) for i, v in enumerate(vormen)}
 
     gescoord: List[Tuple[int, int, int, dict, List[str]]] = []
     for i, v in enumerate(vormen):
-        if conflict[i]:
-            continue  # vraagt om ander vocht dan deze plek heeft
+        if vocht_conflict[i] or buiten_streek[i]:
+            continue  # vraagt om ander vocht of een andere streek dan deze plek
         score, treffers = _score(v, ids)
         if score > 0:
             gescoord.append((score, _vocht_rangorde(v, ids), i, v, treffers))
@@ -270,19 +339,21 @@ def aanbevolen_beplanting_voor_ids(ids: Dict[str, Optional[str]]) -> List[dict]:
             key=lambda t: (-_genericiteit(t[1])[0], -_genericiteit(t[1])[1], t[0]),
         )
         # Eerst de generieke vormen die niet met het vocht botsen; alleen als er
-        # dan nog te weinig zijn, mogen de conflicterende alsnog aanvullen.
+        # dan nog te weinig zijn, mogen de vocht-conflicterende alsnog aanvullen.
         for negeer_conflict in (False, True):
             for i, v in generiek:
                 if len(gekozen) >= MIN_VORMEN:
                     break
                 if v.get("id") in gekozen_ids:
                     continue
-                if conflict[i] and not negeer_conflict:
+                if buiten_streek[i]:
+                    continue
+                if vocht_conflict[i] and not negeer_conflict:
                     continue
                 gekozen.append((v, []))
                 gekozen_ids.add(v.get("id"))
 
-    return [_vorm_naar_advies(v, tr, ids) for v, tr in gekozen]
+    return [_vorm_naar_advies(v, tr, ids, provincie=provincie) for v, tr in gekozen]
 
 
 def landschap(
@@ -291,10 +362,12 @@ def landschap(
     gmm: Any = None,
     bodem: Any = None,
     vocht: Any = None,
+    provincie: Any = None,
 ) -> Dict[str, Optional[dict]]:
-    """Per categorie het landschapsverhaal (of null)."""
+    """Per categorie het landschapsverhaal (of null), gelokaliseerd per provincie."""
     waarden = {"fgr": fgr, "nsn": nsn, "gmm": gmm, "bodem": bodem, "vocht": vocht}
-    return {cat: ctx.beschrijf(cat, waarden.get(cat)) for cat in ctx.CATEGORIEEN}
+    return {cat: ctx.beschrijf(cat, waarden.get(cat), provincie=provincie)
+            for cat in ctx.CATEGORIEEN}
 
 
 def verrijk_advies(
@@ -304,8 +377,13 @@ def verrijk_advies(
     bodem: Any = None,
     vocht: Any = None,
     gt_code: Any = None,
+    provincie: Any = None,
 ) -> Dict[str, Any]:
     """De additieve kennislaag-velden van /advies/geo.
+
+    `provincie` (naam of id) lokaliseert de landschapsverhalen en de
+    beplantingsvormen; None betekent landelijke teksten en geen
+    streekgebonden vormen.
 
     Returns:
         `{"landschap": {...}, "wortelbare_diepte": {...}|None,
@@ -318,9 +396,10 @@ def verrijk_advies(
         "bodem": ctx.entry_id("bodem", bodem),
     }
     return {
-        "landschap": landschap(fgr=fgr, nsn=nsn, gmm=gmm, bodem=bodem, vocht=vocht),
+        "landschap": landschap(fgr=fgr, nsn=nsn, gmm=gmm, bodem=bodem, vocht=vocht,
+                               provincie=provincie),
         "wortelbare_diepte": wortel.bepaal(bodem=bodem, gt_code=gt_code, nsn=nsn),
-        "aanbevolen_beplanting": aanbevolen_beplanting_voor_ids(ids),
+        "aanbevolen_beplanting": aanbevolen_beplanting_voor_ids(ids, provincie=provincie),
     }
 
 

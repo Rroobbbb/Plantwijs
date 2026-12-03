@@ -141,6 +141,11 @@ def _sectie_plek(data: Dict[str, Any]) -> List[str]:
         "opgegeven of geocodeerd",
     ])
 
+    prov = data.get("provincie") or {}
+    if prov.get("gemeente") or prov.get("naam"):
+        plaats = ", ".join(p for p in (prov.get("gemeente"), prov.get("naam")) if p)
+        rijen.append(["Gemeente en provincie", _cel(plaats), "PDOK Locatieserver"])
+
     velden = (
         ("Fysisch-geografische regio", data.get("fgr"), "FGR (PDOK)"),
         ("Natuurlijk systeem", data.get("nsn"), "BKNSN 2023"),
@@ -265,7 +270,24 @@ def _sectie_doen(data: Dict[str, Any]) -> List[str]:
         soorten = _lijst(vorm.get("voorbeeldsoorten"))
         if soorten:
             regels += [f"**Voorbeeldsoorten:** {'; '.join(soorten)}", ""]
+    regels += _doorverwijzing_provincie(data)
     return regels
+
+
+def _doorverwijzing_provincie(data: Dict[str, Any]) -> List[str]:
+    """Eén neutrale doorverwijsregel naar de provinciale landschapsorganisatie."""
+    org = (data.get("provincie") or {}).get("organisatie") or {}
+    naam, url = _tekst(org.get("naam")), _tekst(org.get("url"))
+    if not naam:
+        return []
+    link = f"[{naam}]({url})" if url else naam
+    provincie = _tekst((data.get("provincie") or {}).get("naam"))
+    waar = f" in {provincie}" if provincie else ""
+    return [
+        f"Hulp dichtbij: {link} helpt bewoners en grondeigenaren{waar} met "
+        "advies over aanleg en beheer van streekeigen beplanting.",
+        "",
+    ]
 
 
 def _sectie_stad_dorp(data: Dict[str, Any]) -> List[str]:

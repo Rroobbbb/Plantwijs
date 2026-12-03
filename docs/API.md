@@ -57,12 +57,37 @@ Response (bestaande velden ongewijzigd):
     "doorverwijzing": str,            // één neutrale regel; nooit subsidie-inhoud
     "bron": str,
     "soortsuggesties": [ { "naam", "wetenschappelijke_naam", "hoogte", "standplaats_licht", "bloeitijd"? } ]
+  } | null,
+
+  // ── NIEUW 3 dec 2026 (additief): provincie-localisatie ──
+  "provincie": {                      // PDOK Locatieserver reverse (gemeente-doc);
+    "id": "gelderland",               //  null als de lookup niets gaf
+    "naam": "Gelderland",             // ABN-naam uit content/provincies.yaml ("Fryslân" → "Friesland")
+    "gemeente": "Duiven",
+    "organisatie": {                  // provinciale landschapsorganisatie — neutrale
+      "naam": "Stichting Landschapsbeheer Gelderland",   // doorverwijzing, nooit subsidie-info
+      "url": "https://slgelderland.nl"
+    } | null
   } | null
 }
 ```
 
+De provincie stuurt bovendien drie dingen in de bestaande velden (zie
+`content/README.md`, kopje *regionaal*):
+- `landschap.*.ontstaan`/`versterken` krijgen de regionale zinnen van die
+  provincie erbij (zonder provincie: alleen de landelijke tekst);
+- `aanbevolen_beplanting[*].omschrijving` idem per vorm;
+- streekgebonden vormen (`past_bij.provincies` in `content/maatregelen.yaml`,
+  zoals vlechtheg, houtkade en graft) doen alleen mee in hun eigen provincies —
+  hard en fail-closed (provincie onbekend ⇒ vorm doet niet mee).
+
+Gt→vochtklasse volgt sinds 3 dec 2026 het o/d-achtervoegsel (WUR/BRO-klassen):
+VIo ⇒ `vochtig`, VId/VIIo ⇒ `droog`, VIId/VIII ⇒ `zeer droog`. Bebouwde punten
+hebben in de Gt-kaart vaak geen waarde; `vocht` is daar null.
+
 ## GET /api/context  (NIEUW)
-Query: `category` (fgr|nsn|gmm|bodem|vocht), `value` (ruwe kaartwaarde).
+Query: `category` (fgr|nsn|gmm|bodem|vocht), `value` (ruwe kaartwaarde),
+optioneel `provincie` (id of naam, bijv. `gelderland`) voor de regionale zinnen.
 Response: `{ "titel", "ontstaan", "versterken": [], "bron" }` of `404 {"error":"not_found"}`.
 
 ## GET /advies/pdf  (NIEUW)

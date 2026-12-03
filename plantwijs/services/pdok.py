@@ -429,6 +429,13 @@ def _gt_pretty(gt: Optional[str]) -> Optional[str]:
 
 
 def _vochtklasse_from_gt_code(gt: Optional[str]) -> Optional[str]:
+    # Klassengrenzen volgens de Gt-indeling (WUR/BRO, Toelichting Gt-kaart):
+    # het o/d-achtervoegsel (GLG 120-180 cm resp. >180 cm) maakt binnen VI en
+    # VII het verschil tussen een vochtige en een (zeer) droge standplaats.
+    # VIo heeft dezelfde winterstand als IV (GHG 40-80 cm) en is dus vochtig;
+    # alleen de diepe d-varianten zijn echt droog. Zonder dit onderscheid
+    # kwamen drooggelegde komgronden (vaak VIo) als "droog" uit de bus en
+    # vielen knotbomen, poelen en elzensingels daar ten onrechte af.
     if not gt:
         return None
     s = str(gt).strip()
@@ -437,20 +444,24 @@ def _vochtklasse_from_gt_code(gt: Optional[str]) -> Optional[str]:
             v = int(float(s.replace(",", ".")))
         except Exception:
             return None
-        if 1 <= v <= 5:    return "zeer nat"
-        if 6 <= v <= 7:    return "nat"
-        if 8 <= v <= 13:   return "vochtig"
-        if 14 <= v <= 15:  return "droog"
-        if 16 <= v <= 19:  return "zeer droog"
+        if 1 <= v <= 5:    return "zeer nat"   # Ia-IIc  (GHG < 25 cm)
+        if 6 <= v <= 7:    return "nat"        # IIIa-IIIb
+        if 8 <= v <= 14:   return "vochtig"    # IVu-VIo (GHG 25-80, GLG ≤ 180)
+        if v == 15:        return "droog"      # VId
+        if v == 16:        return "droog"      # VIIo (GHG 80-140, GLG ≤ 180)
+        if 17 <= v <= 19:  return "zeer droog" # VIId-VIIId
         return None
     s_up = s.upper()
-    m = re.match(r"^(I{1,3}|IV|V|VI|VII|VIII)", s_up)
+    # Langste alternatief eerst, anders matcht "V" al op "VIId" en komt elke
+    # VI/VII/VIII-code als "V" (vochtig) uit de bus.
+    m = re.match(r"^(VIII|VII|VI|IV|V|I{1,3})", s_up)
     base = m.group(1) if m else s_up
     if base in ("I", "II"): return "zeer nat"
     if base == "III":       return "nat"
     if base in ("IV", "V"): return "vochtig"
-    if base == "VI":        return "droog"
-    if base in ("VII", "VIII"): return "zeer droog"
+    if base == "VI":        return "droog" if s_up.endswith("D") else "vochtig"
+    if base == "VII":       return "zeer droog" if s_up.endswith("D") else "droog"
+    if base == "VIII":      return "zeer droog"
     return None
 
 

@@ -52,6 +52,10 @@ def _mock_bronnen(monkeypatch, *, fgr="Hogere zandgronden", nsn="Dekzandrug",
     monkeypatch.setattr(report, "vocht_from_gwt", _of_raise(gwt))
     monkeypatch.setattr(report, "ahn_from_wms", _of_raise(ahn))
     monkeypatch.setattr(report, "gmm_from_wms", _of_raise(gmm))
+    monkeypatch.setattr(report, "provincie_blok", _of_raise(
+        {"id": "gelderland", "naam": "Gelderland", "gemeente": "Apeldoorn",
+         "organisatie": {"naam": "Stichting Landschapsbeheer Gelderland",
+                         "url": "https://slgelderland.nl"}}))
 
 
 def _tegel_png() -> bytes:

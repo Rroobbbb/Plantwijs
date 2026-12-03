@@ -59,6 +59,10 @@ def _mock_bronnen(monkeypatch, *, fgr="Hogere zandgronden", nsn="Dekzandrug",
     monkeypatch.setattr(advies_router, "vocht_from_gwt", _vast(gwt))
     monkeypatch.setattr(advies_router, "ahn_from_wms", _vast(ahn))
     monkeypatch.setattr(advies_router, "gmm_from_wms", _vast(gmm))
+    monkeypatch.setattr(advies_router, "provincie_blok", _vast(
+        {"id": "gelderland", "naam": "Gelderland", "gemeente": "Apeldoorn",
+         "organisatie": {"naam": "Stichting Landschapsbeheer Gelderland",
+                         "url": "https://slgelderland.nl"}}))
 
 
 def _mock_geocode(monkeypatch, resultaat=GEVONDEN):

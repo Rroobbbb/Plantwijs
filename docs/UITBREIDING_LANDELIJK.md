@@ -4,7 +4,19 @@
 > provincies geverifieerd en verrijkt in drie rondes — zie docs/VERIFICATIE_provincies_*.md),
 > U3 (soortkenmerken uit de Landschapswijzer: element-toepassing, bloeitijd, beheer, eetbaarheid),
 > U4 (stad-en-dorp-adviesblok incl. rapporten), U6 (tabel-kolommen + 5 gidsartikelen).
-> U5 vervallen conform afspraak (subsidie alleen doorverwijzen). Testsuite: 326 groen.
+> U5 vervallen conform afspraak (subsidie alleen doorverwijzen).
+>
+> **Avondronde 3 december 2026 — U7, provincie-localisatie** (naar aanleiding van de
+> Duiven-klacht: Utrechtse streekzinnen en een vlechtheg in een Gelderse kom):
+> elke locatie krijgt nu gemeente + provincie via de PDOK Locatieserver (reverse);
+> 39 van de 91 landschapsverhalen hebben hun streekzinnen in `regionaal`-blokken die
+> alleen in de eigen provincie verschijnen; streekgebonden vormen (vlechtheg, houtkade,
+> graft) zijn hard begrensd met `past_bij.provincies` (fail-closed); Gt VIo/VIIo
+> klasseren nu als vochtig/droog volgens de WUR-klassengrenzen (drooggelegde kommen
+> kregen daardoor hun natte vormen terug); per provincie één geverifieerde, neutrale
+> doorverwijzing naar de landschapsorganisatie (content/provincies.yaml — alle 12
+> live gecheckt, o.a. IKL Limburg vervangen door Het Limburgs Landschap); filters
+> in de soortenlijst staan in kolommen. Testsuite: 368 groen.
 > Nog open: livegang (docs/LIVEGANG.md, actie eigenaar).
 
 *3 december 2026. Aanleiding: De Landschapswijzer (Landschap Erfgoed Utrecht, maart 2021, i.o.v.

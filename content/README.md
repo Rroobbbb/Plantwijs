@@ -67,6 +67,44 @@ Beide strategieën (met en zonder `match_exact`) leveren voor alle 49 voorkomend
 NSN-waarden hetzelfde resultaat. Verplaats entries dus niet zonder de dekking
 opnieuw te controleren.
 
+### Regionale zinnen: `regionaal`
+
+De teksten in `ontstaan` en `versterken` zijn **landelijk**: ze worden overal getoond waar
+de kaartwaarde voorkomt. Zinnen over een genoemde streek ("In de Betuwe ...", "Op het
+Oude Land van Texel ...") horen daarom niet in de landelijke tekst, maar in een optioneel
+blok `regionaal`:
+
+```yaml
+      regionaal:
+        - provincies: [utrecht]
+          ontstaan: >-
+            Tussen de Kromme Rijn en de Utrechtse Heuvelrug is zo'n kom ...
+          versterken:
+            - "Rond de Langbroekerwetering passen juist singels en bosjes ..."
+        - provincies: [noord-brabant, limburg]
+          ontstaan: >-
+            De Peel is een jong ontginningslandschap ...
+```
+
+- `provincies` is verplicht; gebruik alleen deze id's: `drenthe`, `flevoland`,
+  `friesland`, `gelderland`, `groningen`, `limburg`, `noord-brabant`, `noord-holland`,
+  `overijssel`, `utrecht`, `zeeland`, `zuid-holland`. Een streek over een
+  provinciegrens krijgt meerdere id's (De Peel, Gelderse Vallei, Veenkoloniën).
+- `ontstaan` en `versterken` zijn elk optioneel, maar minstens één moet er zijn.
+- `beschrijf(categorie, waarde, provincie=...)` plakt de `ontstaan`-zinnen van alle
+  passende blokken, in bestandsvolgorde, met een spatie achter de landelijke tekst en
+  zet hun `versterken`-items achter de landelijke lijst. Zonder provincie blijft alleen
+  de landelijke tekst over.
+- Schrijf elke regionale zin zo dat hij los achter de landelijke tekst leest (begin met
+  "In de Betuwe ...", niet met "; in de Betuwe ..."), en zorg dat de landelijke tekst
+  zonder regionale blokken lopend proza blijft.
+- Vuistregel: legt een zin uit **wat** het verschijnsel is of hoe het ontstond, eventueel
+  met een canoniek voorbeeld ("zoals de Veluwe en de Utrechtse Heuvelrug"), dan blijft
+  hij landelijk. Beschrijft hij hoe het er **in een streek** uitziet of wat je daar doet,
+  dan gaat hij naar `regionaal`. Entries over verschijnselen die maar in één streek
+  voorkomen (löss, kalk, graften en heuvelland in Zuid-Limburg) blijven landelijk.
+- `bron` dekt de hele entry, inclusief de regionale blokken.
+
 ## Een entry toevoegen of wijzigen
 
 1. Zoek de juiste categorie in `context_descriptions.yaml` onder `categorieen:`.
@@ -77,6 +115,7 @@ opnieuw te controleren.
    - `ontstaan` — 3 tot 6 zinnen over hoe dit landschap is ontstaan.
    - `versterken` — 4 tot 6 concrete maatregelen die een bewoner zelf kan nemen.
    - `bron` — waar de kaartwaarde vandaan komt.
+   - `regionaal` — optioneel; streekzinnen per provincie (zie hierboven).
 3. Zet de entry **op de juiste plek in de volgorde**: boven elke entry waarvan de
    `match`-termen een deeltekst van jouw kaartwaarde zijn.
 4. Gebruik `>-` voor lange teksten (gevouwen blok, geen afsluitende newline) en
