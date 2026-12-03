@@ -37,13 +37,14 @@ ook onze kernkeuzes (autochtoon/inheems eerst, gefaseerd beheer, element→lands
 | **Boomgroep** | weiden/landgoederen | Gat tussen solitair en bosje (rapport: ≥3 bomen; >150 m² = bosje) |
 | **Vlechtheg / Maasheg** | rivierengebied NB/Limburg (Maasheggen, UNESCO) | Struweelhaag-variant met eigen verhaal en beheer (vlechten) |
 
-### B. Regionale element-varianten als nieuwe as
-Het rapport laat zien wat wij nog niet doen: één element heeft per streek een eigen naam, vorm en
-verhaal. Voorstel: veld `streeknamen`/variant-entries met harde regiokoppeling (NSN/FGR), zodat een
-klik in de Noardlike Fryske Wâlden "**dykswâl/elzensingel**" oplevert, op Texel "**tuunwal**" (zoden,
-geen beplanting — wel vermelden), op Goeree "**schurveling/zandwal**", in de Krimpenerwaard
-"**pestbosje/geriefbosje**", in Zuid-Limburg "**graft/holle weg**" (hebben we al). Dit is dé stap
-van "landelijk gemiddeld" naar "overal streekeigen".
+### B. Regionale element-varianten als nieuwe as — in ABN (afspraak 3 dec)
+Het rapport laat zien wat wij nog niet doen: één element heeft per streek een eigen vorm en
+verhaal. Voorstel: de bestaande vormen regionaal inkleuren met korte streekzinnen in gewoon
+Nederlands — "in de Friese Wouden zijn elzensingels en houtwallen dé perceelgrenzen", "op Texel
+bestaan de wallen uit gestapelde zoden", "op Goeree-Overflakkee liggen zandwallen rond de oude
+akkers", "in de Krimpenerwaard horen geriefbosjes bij vrijwel elk erf". **Geen streektaal- of
+dialectlemma's** (geen Friese spellingen e.d.); eigennamen van gebieden en documenten blijven
+uiteraard gewoon staan. Dit is dé stap van "landelijk gemiddeld" naar "overal streekeigen".
 
 ### C. Soortverrijking in de dataset (nieuwe kolommen, nieuw verrijk-script)
 Uit het rapport per soort beschikbaar (en elders verifieerbaar voor de rest van de inheemse set):
@@ -88,25 +89,24 @@ provinciale landschapstypologieën als verrijking van de verhalen, (3) de subsid
 | Provincie | Ontbrekend/te verrijken | Leidende documenten |
 |---|---|---|
 | Groningen | wierden-erfbeplanting (iep!), maren-oevers, grasdijken | Kwaliteitsgids Groningen; Landschapsbeheer Groningen |
-| Friesland | **dykswâlen + elzensingels NFW**, dobben (=poel-variant) | *Grutsk op 'e Romte* (prov. structuurvisie); NFW-beheerhandboek; LB Friesland |
-| Drenthe | strubben (verhaal), esrand-singels, dobben/pingoruïne-poelen | Kernkwaliteiten Drenthe; LB Drenthe |
+| Friesland | **elzensingels en houtwallen van de Friese Wouden**, veenpoelen | *Grutsk op 'e Romte* (prov. structuurvisie); beheerhandboeken Friese Wouden; LB Friesland |
+| Drenthe | strubben (verhaal), esrand-singels, poelen in pingoruïnes | Kernkwaliteiten Drenthe; LB Drenthe |
 | Overijssel | ✓ goed gedekt; streeknamen aanscherpen | **Catalogus Gebiedskenmerken** (verordening!); Landschap Overijssel |
 | Flevoland | **erfsingel** (hét Flevolandse element), polderlanen | Landschapsvisie Flevoland; Het Flevolandschap |
 | Gelderland | ✓ basis; streekgidsen benutten | SLG (al gebruikt); Gelderse streekgidsen |
 | Utrecht | **houtkade/tiendweg/zuwe** (§2A) | **De Landschapswijzer (dit rapport)**; Kwaliteitsgids Utrechtse Landschappen |
-| Noord-Holland | **tuunwallen (Texel)**, strandwal-hagen | Leidraad Landschap & Cultuurhistorie; Landschap NH |
-| Zuid-Holland | **schurvelingen/zandwallen (Goeree)**, houtkaden, griendrestanten | Gebiedsprofielen ruimtelijke kwaliteit ZH |
+| Noord-Holland | **zodenwallen op Texel**, strandwal-hagen | Leidraad Landschap & Cultuurhistorie; Landschap NH |
+| Zuid-Holland | **zandwallen op Goeree-Overflakkee**, houtkaden, griendrestanten | Gebiedsprofielen ruimtelijke kwaliteit ZH |
 | Zeeland | **welen/drinkputten**, heggen op kreekruggen, elzenmeten | LB Zeeland / Poldernatuur; Handboek Zeeuwse landschapselementen |
 | Noord-Brabant | **Maasheggen/vlechtheggen**, bolle-akkerranden | Brabants Landschap (ErvenPlus); Maasheggen UNESCO-docs |
 | Limburg | ✓ graft/holle weg gedekt; vlechtheg delen met NB | IKL; Landschapskader N- en M-Limburg |
 | Landelijk | — | *Leestekens van het landschap*; Aanvalsplan Landschapselementen (10%-doel); RCE-kennisbank; BIJ12/ANLb (al in gebruik) |
 
-### Subsidiewegwijzer per provincie (nieuw, hoge praktische waarde)
-Het rapport verwijst Utrechtse bewoners naar Platform KLE + collectieven. Elke provincie heeft zo'n
-ingang (regelingen + agrarische collectieven + landschapsbeheer-organisatie). Voorstel: per
-provincie één geverifieerd blokje "subsidie & hulp in jouw provincie" in het advies + op de site
-(SEO-onderzoek 2026: "subsidie bomen planten" was de enige groeiende subsidieterm). Jaarlijks door
-een agent te actualiseren.
+### Subsidie: alléén doorverwijzen (afspraak 3 dec)
+Geen subsidie-inhoud in de tool — regelingen veranderen per jaar en per provincie en claims daarover
+zijn te riskant. Hooguit één neutrale verwijsregel: "Subsidie of hulp is soms mogelijk; kijk bij de
+landschapsorganisatie van jouw provincie", met een link naar de startpagina van die organisatie
+(geen regelingenpagina's, geen bedragen, geen voorwaarden).
 
 ## 4. Uitvoeringsplan (werkpakketten, elk met bronverificatie zoals in aug 2026)
 
@@ -117,7 +117,7 @@ een agent te actualiseren.
 | U2 | Provincieronde: per provincie de leidende documenten verifiëren en NSN/FGR-verhalen verrijken met streeknamen en ontbrekende koppelingen (3 agents × 4 provincies) | content/context_descriptions.yaml, docs/VERIFICATIE_* |
 | U3 | Soortverrijking: kolommen elementen/bloeitijd/verdraagt/eetbaar + verrijk-script + facetten in frontend en rapporten | data/, scripts/, static/ |
 | U4 | Stad-en-dorp-adviesblok (§2D) | content/, services/advies.py, frontend |
-| U5 | Subsidiewegwijzer per provincie (§3) + jaarlijkse actualisatie-taak | content/subsidies.yaml (nieuw), frontend, site/ |
+| U5 | ~~Subsidiewegwijzer~~ **vervallen** — alleen een neutrale doorverwijsregel (zie §3), mee te nemen in U4 | — |
 | U6 | Begrippenlijst + autochtoon-alinea + 3–4 nieuwe gidsartikelen (houtkade, poel aanleggen, eetbaar landschap, bomen in de stad) voor de bestaande publicatiepipeline | content/, site/ |
 
 Volgorde: U1 → U2 ∥ U3 → U4 ∥ U5 → U6. Alles via Opus-agents met de vaste brondiscipline
