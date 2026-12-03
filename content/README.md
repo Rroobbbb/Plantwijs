@@ -107,6 +107,19 @@ Controleren:
 
 Let op: de CSV is **komma**-gescheiden, niet puntkomma.
 
+### Volgorde en niet-houtige vormen in `maatregelen.yaml`
+
+- Het advies toont maximaal vijf vormen; bij gelijke score wint de vorm die **hoger in
+  het bestand** staat. Verplaats vormen dus niet zonder `tests/test_advies.py` en
+  `tests/test_vormen_uitbreiding.py` te draaien.
+- Poel, natuurvriendelijke oever en rietzoom zijn geen houtige vormen. De dataset bevat
+  alleen bomen, struiken en enkele grassen, dus hun voorbeeldsoorten zijn de
+  randbeplanting of het landbiotoop; de omschrijving zegt dat er ook bij.
+- Geen subsidie-inhoud (regelingen, bedragen, voorwaarden) in de catalogus; hooguit
+  doorverwijzen naar de provinciale landschapsorganisatie.
+- Streekzinnen in gewoon Nederlands; geen dialect- of streektaalwoorden. Eigennamen
+  van gebieden (zoals Maasheggen) blijven staan.
+
 ## Stijlafspraken
 
 - Nederlands, B1-niveau: korte zinnen, gewone woorden, actieve vorm. Vaktermen zoals

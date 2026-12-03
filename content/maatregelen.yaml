@@ -1,7 +1,7 @@
 # PlantWijs — kennislaag: catalogus van beplantingsvormen voor bewoners en erven
 # Zie content/README.md voor de conventies.
 meta:
-  versie: "2026-08-10"
+  versie: "2026-12-03"
   doel: >-
     Catalogus van beplantingsvormen die een bewoner op of rond het erf kan aanleggen,
     met per vorm bij welke landschappen en vochtomstandigheden hij past.
@@ -25,7 +25,9 @@ vormen:
       een greppel ernaast. Boeren legden ze aan als veekering en als perceelgrens, en
       oogstten er brandhout, geriefhout en strooisel uit. De wal maakt de standplaats
       droger dan het omringende land, waardoor er een eigen begroeiing op groeit. Op de
-      hogere zandgronden is dit de oudste en meest kenmerkende erfgrens.
+      hogere zandgronden is dit de oudste en meest kenmerkende erfgrens. In de
+      Noordelijke Friese Wouden en in de Gelderse Vallei zijn houtwallen nog altijd
+      kenmerkende perceelgrenzen.
     biodiversiteit: >-
       Een houtwal is een lijn van bos door open land en werkt daardoor als
       verbindingsroute voor vleermuizen, vogels en kleine zoogdieren. De gelaagde
@@ -232,7 +234,9 @@ vormen:
       Een geriefbosje is een klein bosje van enkele are tot een halve hectare, vlak bij
       het erf. Vroeger leverde het gerief: bonenstaken, gereedschapshout, brandhout en
       hakhout. Het is meestal vierkant of rechthoekig en heeft een dichte struikrand
-      rondom. In natte streken lag er vaak een greppel of sloot omheen.
+      rondom. In natte streken lag er vaak een greppel of sloot omheen. In de provincie
+      Utrecht zijn geriefhoutbosjes kenmerkend voor de Kromme Rijnstreek rond de
+      Langbroekerwetering, de Gelderse Vallei en het westen van de provincie.
     biodiversiteit: >-
       Een klein bosje werkt als stapsteen tussen grotere natuurgebieden en is in open
       landschap vaak de enige plek met bosplanten, dood hout en schaduw. De mantel en
@@ -323,7 +327,10 @@ vormen:
       maar één of twee rijen breed. In natte veen- en beekdalgebieden was dit de
       standaard perceelscheiding: de els groeit goed met natte voeten en het hout was
       bruikbaar als brandhout en geriefhout. De singels volgen de lange, smalle
-      verkaveling en vormen daardoor een sterk lijnenpatroon in het landschap.
+      verkaveling en vormen daardoor een sterk lijnenpatroon in het landschap. In de
+      Noordelijke Friese Wouden vormen elzensingels samen met houtwallen een dicht
+      netwerk van perceelgrenzen. Ook in het westen van Utrecht en in de Gelderse
+      Vallei zijn singels van alleen zwarte els kenmerkend.
     biodiversiteit: >-
       Elzen leveren zaad waar sijzen en putters in de winter op afkomen, en de wortels
       binden stikstof waardoor de bodem eromheen rijker is. De singels vormen
@@ -411,3 +418,239 @@ vormen:
       - "Gele kornoelje (Cornus mas)"
       - "Wollige sneeuwbal (Viburnum lantana)"
       - "Eenstijlige meidoorn (Crataegus monogyna)"
+
+  # ── Uitbreiding december 2026 (zie docs/UITBREIDING_LANDELIJK.md §2A).
+  # Bron primair: De Landschapswijzer (Landschap Erfgoed Utrecht, 2021).
+  # Volgorde is bewust: bij gelijke score telt de plek in dit bestand en er
+  # komen maximaal vijf vormen mee. Houtkade en vlechtheg (streekgebonden)
+  # staan vóór de natte vormen die overal passen; de natuurvriendelijke oever
+  # staat vóór poel en rietzoom als laagdrempeligste natte vorm.
+
+  - id: houtkade
+    naam: "Houtkade of tiendweg"
+    omschrijving: >-
+      Een houtkade is een lage aarden kade die als waterkering dient en beplant is met
+      bomen en struiken. De wortels houden de grond vast en maken de kade sterk. Bij de
+      ontginning van de lage veengebieden beschermden houtkades het land tegen
+      wateroverlast, en de beplanting leverde geriefhout op. In het westen van Utrecht
+      heten ze ook tiendwegen of zuwen; een tiendweg heeft aan beide zijden een sloot.
+      Je vindt houtkades vooral in het veenweidegebied van West-Utrecht, het Groene Hart
+      en Zuid-Holland, zoals in de Lopikerwaard.
+    biodiversiteit: >-
+      Een houtkade is een droge, beboste lijn midden in een nat en open
+      veenweidelandschap. Daardoor is hij een schuil- en broedplek voor struweelvogels en
+      een verbindingsroute voor vleermuizen en kleine zoogdieren. De sloten aan
+      weerszijden maken de overgang van water naar land extra rijk.
+    onderhoud: >-
+      Gemiddeld: zet de beplanting als hakhout af, eens in de tien tot vijftien jaar,
+      en liefst gefaseerd zodat er steeds een deel blijft staan. Je kunt enkele bomen
+      laten doorgroeien als overstaander. Werk buiten het broedseizoen en houd de kade
+      zelf intact.
+    past_bij:
+      fgr: [laagveengebied, rivierengebied]
+      vocht: [zeer_nat, nat, vochtig]
+      bodem: [veen, klei]
+      nsn: [laagveenvlakte, veenrest, rivierkom, depressie_veen]
+    voorbeeldsoorten:
+      - "Zwarte els (Alnus glutinosa)"
+      - "Gewone es (Fraxinus excelsior)"
+      - "Lijsterbes (Sorbus aucuparia)"
+      - "Eenstijlige meidoorn (Crataegus monogyna)"
+      - "Schietwilg (Salix alba)"
+
+  - id: vlechtheg
+    naam: "Vlechtheg (Maasheggen)"
+    omschrijving: >-
+      Een vlechtheg is een haag van vooral meidoorn of sleedoorn waarvan de stammen
+      schuin worden ingezaagd, neergebogen en door elkaar gevlochten. Zo ontstaat een
+      dichte, levende veekering waar het vee niet overheen of onderdoor kan. Het
+      bekendste voorbeeld zijn de Maasheggen langs de Maas in het Land van Cuijk, op de
+      grens van Noord-Brabant en Limburg. Dat gebied is sinds 2018 een
+      UNESCO-biosfeergebied en het Maasheggenvlechten staat op de lijst van immaterieel
+      erfgoed. Een vlechtheg past vooral in het rivierengebied, maar kan ook elders als
+      veekering dienen.
+    biodiversiteit: >-
+      Een gevlochten heg is van onder tot boven dicht en daardoor een veilige nest- en
+      schuilplek voor kleine zangvogels en zoogdieren. De bloei van meidoorn en
+      sleedoorn in het voorjaar voedt bijen en andere insecten, en de bessen zijn in
+      de winter voedsel voor lijsters. Lange heggen vormen bovendien een netwerk van
+      verbindingsroutes door het open land.
+    onderhoud: >-
+      Vakwerk: je kunt beginnen met vlechten als de struiken ongeveer drie meter hoog
+      zijn. Na het vlechten loopt de heg opnieuw uit. Wordt hij na een aantal jaren te
+      hoog en van onderen open, dan vlecht je hem opnieuw. Werk in de winter en buiten
+      het broedseizoen. Er zijn cursussen en vrijwilligersgroepen die het vak leren.
+    past_bij:
+      fgr: [rivierengebied]
+      vocht: [vochtig, nat, droog]
+      bodem: [klei, zand]
+      nsn: [uiterwaard, rivierkom, rivierterras_klei, rivierterras, stroomrug_oeverwal, overslaggronden]
+    voorbeeldsoorten:
+      - "Eenstijlige meidoorn (Crataegus monogyna)"
+      - "Tweestijlige meidoorn (Crataegus laevigata)"
+      - "Sleedoorn (Prunus spinosa)"
+      - "Hondsroos (Rosa canina)"
+
+  - id: natuurvriendelijke_oever
+    naam: "Natuurvriendelijke oever"
+    omschrijving: >-
+      Een natuurvriendelijke oever is een flauw aflopende overgang van een sloot naar
+      het land, meestal grasland. In plaats van een steile kant graaf je de oever schuin
+      af, zodat er een brede, ondiepe strook ontstaat. Daar krijgen oever- en
+      waterplanten de ruimte. Na het afgraven duurt het ongeveer drie tot vijf jaar
+      voordat de oever begroeid is met de soorten die bij de streek horen. Deze vorm
+      past langs sloten in heel Nederland, en vooral in de veenweide- en kleigebieden.
+      Overleg vooraf met het waterschap, want die gaat over de sloten.
+    biodiversiteit: >-
+      Een flauwe oever geeft betere leefomstandigheden voor oever- en waterplanten,
+      amfibieën, insecten en vissen. De planten in de oever helpen het water te
+      zuiveren, waardoor de waterkwaliteit in de sloot verbetert. Langs een bestaande
+      singel of bomenrij maakt zo'n oever het hele element waardevoller.
+    onderhoud: >-
+      Weinig: maai de oever eens in de één tot twee jaar en voer het maaisel af. Maai
+      en schoon de sloot liefst gefaseerd, zodat er steeds een deel blijft staan voor
+      planten en dieren. De voorbeeldsoorten hieronder zijn struiken en grassen voor
+      een enkele plek langs de rand; de oeverplanten zelf komen vanzelf.
+    past_bij:
+      fgr: [laagveengebied, zeekleigebied, rivierengebied, hogere_zandgronden, afgesloten_zeearmen, getijdengebied]
+      vocht: [zeer_nat, nat, vochtig]
+      bodem: [veen, klei, zand]
+      nsn: [laagveenvlakte, zeekleivlakte, meerbodem, rivierkom, petgaten, water, beekdal_zand_leem, beekdal_veen, restgeul, kreekbedding]
+    voorbeeldsoorten:
+      - "Ruwe smele (Deschampsia cespitosa)"
+      - "Grauwe wilg (Salix cinerea)"
+      - "Geoorde wilg (Salix aurita)"
+      - "Zwarte els (Alnus glutinosa)"
+      - "Gelderse roos (Viburnum opulus)"
+
+  - id: poel
+    naam: "Poel of veedrinkpoel"
+    omschrijving: >-
+      Een poel is een kleine, natuurlijke of gegraven laagte met water. Vroeger was het
+      een drinkplaats voor het vee in het weiland; tegenwoordig leggen mensen poelen
+      vooral aan voor amfibieën en libellen. Leg de poel op een zonnige plek en los van
+      sloten en ander water, dan blijft het water schoner en komen er geen vissen in.
+      Een poel is geen houtige vorm. De struiken hieronder horen in de omgeving van de
+      poel, als landbiotoop: plant ze vooral aan de noordzijde, zodat ze de poel zelf
+      niet beschaduwen. Zet bomen op ruime afstand, want schaduw en bladval laten een
+      poel sneller dichtslibben.
+    biodiversiteit: >-
+      Een poel is een van de snelste manieren om amfibieën en libellen terug te krijgen
+      op en rond het erf. Kikkers, padden en salamanders hebben naast het water ook een
+      landbiotoop nodig om te schuilen en te overwinteren, zoals een bosje, griend of
+      houtwal in de buurt. Ook vogels en zoogdieren komen er drinken.
+    onderhoud: >-
+      Weinig: schoon de poel eens in de twee tot vijf jaar, en steeds maar een deel
+      tegelijk. Hoe vaak het nodig is, hangt af van hoe snel de poel dichtgroeit met
+      water- en oeverplanten. Houd opslag van wilg en els op de zuidoever kort, zodat de
+      poel zon blijft houden. Zet geen vissen of dieren uit; amfibieën komen vanzelf.
+    past_bij:
+      fgr: [hogere_zandgronden, rivierengebied, zeekleigebied, laagveengebied, heuvelland, afgesloten_zeearmen]
+      vocht: [zeer_nat, nat, vochtig]
+      bodem: [zand, klei, leem]
+      nsn: [dekzandvlakte, beekdal_zand_leem, beekdal, depressie_zand, depressie, pingoruine, rivierkom, zeekleivlakte, laagveenvlakte, grondmorene_plateau, overslaggronden, lossplateau]
+    voorbeeldsoorten:
+      - "Schietwilg (Salix alba)"
+      - "Zwarte els (Alnus glutinosa)"
+      - "Grauwe wilg (Salix cinerea)"
+      - "Gelderse roos (Viburnum opulus)"
+      - "Eenstijlige meidoorn (Crataegus monogyna)"
+      - "Sleedoorn (Prunus spinosa)"
+
+  - id: rietzoom
+    naam: "Rietzoom of rietlandje"
+    omschrijving: >-
+      Een rietlandje is een laaggelegen, nat perceel of een perceelsrand waar riet de
+      belangrijkste plant is. Vroeger werd het riet gebruikt voor dakbedekking,
+      isolatie en rieten schermen. Een smallere strook riet langs een sloot of plas heet
+      een rietzoom. Deze vorm hoort in de natte delen van veen- en kleigebieden en
+      langs rivieren en veenriviertjes. Riet en moerasplanten komen meestal vanzelf als
+      het nat genoeg is. De voorbeeldsoorten hieronder zijn voor een enkele struik aan
+      de rand; in het riet zelf hoort geen houtige opslag.
+    biodiversiteit: >-
+      Overjarig riet is een belangrijk leefgebied voor moeras- en rietvogels zoals de
+      rietzanger en de kleine karekiet. Een bloemrijk rietland dat jaarlijks gemaaid
+      wordt, heeft juist planten als dotterbloem, echte koekoeksbloem en grote
+      ratelaar. Samen met sloten en oevers maakt een rietzoom de natte reeks in het
+      landschap compleet.
+    onderhoud: >-
+      Hangt af van wat je wilt. Voor een bloemrijk rietland maai je jaarlijks tussen
+      half augustus en half september en voer je het maaisel af. Wil je overjarig riet
+      voor vogels, dan maai je eens in de twee tot drie jaar, het liefst bij vorst
+      zodat de bodem zo min mogelijk beschadigt. Haal opslag van struiken en bomen in het
+      riet weg.
+    past_bij:
+      fgr: [laagveengebied, rivierengebied, zeekleigebied, getijdengebied, afgesloten_zeearmen]
+      vocht: [zeer_nat, nat]
+      bodem: [veen, klei]
+      nsn: [laagveenvlakte, petgaten, veenrest, rivierkom, restgeul, zoetwatergetijdenafzetting, water, beekdal_veen]
+    voorbeeldsoorten:
+      - "Grauwe wilg (Salix cinerea)"
+      - "Geoorde wilg (Salix aurita)"
+      - "Sporkehout (Frangula alnus)"
+      - "Gelderse roos (Viburnum opulus)"
+      - "Zwarte els (Alnus glutinosa)"
+
+  - id: boomgroep
+    naam: "Boomgroep"
+    omschrijving: >-
+      Een boomgroep bestaat uit minstens drie bomen die samen een groep vormen. Is de
+      groep groter dan 150 vierkante meter, dan spreek je van een bosje. Boomgroepen
+      werden vaak in weilanden geplant om het vee beschutting te geven tegen zon, wind
+      en regen, en om het landschap mooier te maken, vooral op landgoederen. Gebruik
+      bij voorkeur verschillende boomsoorten, dan is de groep minder kwetsbaar voor
+      plagen zoals de eikenprocessierups. Deze vorm past in vrijwel heel Nederland.
+    biodiversiteit: >-
+      Een boomgroep is in open grasland een stapsteen voor vogels, vleermuizen en
+      insecten. Doordat de bomen dicht bij elkaar staan, ontstaat er een eigen,
+      beschut klimaat met schaduw en strooisel. Naarmate de bomen ouder worden, komen
+      er holten en dood hout bij en neemt de waarde sterk toe.
+    onderhoud: >-
+      Weinig: snoei de jonge bomen de eerste vijf jaar om een goede vorm op te bouwen.
+      Daarna is gemiddeld eens in de tien jaar een snoeibeurt genoeg. Haal tussentijds
+      dood hout weg waar dat nodig is voor de veiligheid. Bescherm jonge bomen tegen
+      vraat door vee.
+    past_bij:
+      fgr: [hogere_zandgronden, rivierengebied, zeekleigebied, laagveengebied, heuvelland, afgesloten_zeearmen]
+      vocht: [vochtig, droog, nat]
+      bodem: [zand, klei, leem, veen]
+      nsn: [dekzandvlakte, dekzandrug, stroomrug_oeverwal, zeekleivlakte, rivierterras, grondmorene_plateau, lossplateau]
+    voorbeeldsoorten:
+      - "Zomereik (Quercus robur)"
+      - "Beuk (Fagus sylvatica)"
+      - "Winterlinde (Tilia cordata)"
+      - "Haagbeuk (Carpinus betulus)"
+      - "Zwarte els (Alnus glutinosa)"
+      - "Ruwe berk (Betula pendula)"
+      - "Schietwilg (Salix alba)"
+
+  - id: leiboom
+    naam: "Leiboom"
+    omschrijving: >-
+      Een leiboom is een boom die in een platte, geleide vorm is gesnoeid. De takken
+      worden langs een rek of draden horizontaal uitgebogen, zodat er een groene wand
+      ontstaat. Het bekendste voorbeeld is de leilinde, die voor een boerderij of
+      woonhuis staat en in de zomer schaduw geeft aan de gevel. In de winter, als de
+      boom kaal is, valt er juist zon naar binnen. Deze vorm hoort bij erven en bij
+      huizen in dorp en stad, en past ook waar weinig ruimte is.
+    biodiversiteit: >-
+      Linden bloeien in juni en zijn dan een belangrijke drachtplant voor bijen en
+      andere insecten. Een leiboom is kleiner dan een vrij uitgroeiende boom, maar
+      brengt bloei en groen dicht bij huis, ook op plekken waar een grote boom niet
+      past.
+    onderhoud: >-
+      Intensief: snoei een leiboom elk jaar om de vorm te houden en leid jonge takken
+      langs het rek. Zet een leiboom met voldoende afstand tot de gevel. Linden laten
+      zich goed in vorm snoeien, maar grote zaagwonden rotten snel in; snoei dus vaak
+      en dun in plaats van zelden en zwaar.
+    past_bij:
+      fgr: [rivierengebied, zeekleigebied, laagveengebied, hogere_zandgronden, heuvelland]
+      vocht: [vochtig, droog]
+      bodem: [klei, zand, leem]
+      nsn: [antropogeen_element, terp, stroomrug_oeverwal, kreekrug, es]
+    voorbeeldsoorten:
+      - "Zomerlinde (Tilia platyphyllos)"
+      - "Hollandse linde (Tilia x europaea)"
+      - "Winterlinde (Tilia cordata)"
+      - "Haagbeuk (Carpinus betulus)"
+      - "Peer (Pyrus communis)"
