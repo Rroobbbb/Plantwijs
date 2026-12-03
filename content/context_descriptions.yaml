@@ -1,4 +1,4 @@
-# PlantWijs — kennislaag: landschapsverhalen per kaartwaarde
+﻿# PlantWijs — kennislaag: landschapsverhalen per kaartwaarde
 # Zie content/README.md voor de matchconventie en het toevoegen van entries.
 meta:
   versie: "2026-08-10"
@@ -929,8 +929,8 @@ categorieen:
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Geologie van Nederland (TNO-GDN), kustduin; natuurkennis.nl (OBN), Duin- en kustlandschap"
 
     - id: getijdenvlakte_kwelder
-      match_exact: []
-      match: ["getijde-afzettingsvlakte", "getijdenvlakte", "kwelder", "schor", "wadplaat", "slik", "getijdeafzetting", "getijde"]
+      match_exact: ["getij-oeverwal"]
+      match: ["getijde-afzettingsvlakte", "getijdenvlakte", "kwelder", "schor", "wadplaat", "slik", "getijdeafzetting", "getijde", "getij-afzettingen", "getij-"]
       titel: "Getijdenvlakte of kwelder"
       ontstaan: >-
         Dit gebied is opgebouwd door eb en vloed. Bij elke vloed stroomde zeewater het
@@ -1027,7 +1027,7 @@ categorieen:
       bron: "BRO Geomorfologische kaart (GMM, PDOK); Toelichting bij de legenda Geomorfologische kaart van Nederland 1:50.000 (WUR, 2017); Geologie van Nederland (TNO-GDN)"
 
     - id: gmm_antropogeen
-      match_exact: []
+      match_exact: ["plateau-achtige storthoop"]
       match: ["antropogeen", "opgehoogd", "vergraven", "bebouwing", "opgespoten", "afgegraven", "terp", "wierde", "stort", "dijk"]
       titel: "Door mensen gemaakt terrein"
       ontstaan: >-

@@ -30,7 +30,7 @@ ook onze kernkeuzes (autochtoon/inheems eerst, gefaseerd beheer, element→lands
 | Nieuw element | Streek/koppeling | Waarom |
 |---|---|---|
 | **Houtkade / tiendweg / zuwe** | veenweide (W-Utrecht, Groene Hart, ZH) | In het rapport mét beheer en soorten; klassiek veenweide-element dat wij missen |
-| **Poel / veedrinkput** | heel NL, nat (Gt I–IV); Zeeuwse *weel/drinkput*, Texelse *kolk* als streeknamen | Eerste niet-houtige vorm; koppelt perfect aan onze grondwater-data ("jouw plek is nat genoeg voor een poel") |
+| **Poel / veedrinkput** | heel NL, nat (Gt I–IV); in Zeeland als drinkput bekend (NB: een "weel" is een doorbraakkolk, géén drinkput — correctie 3 dec) | Eerste niet-houtige vorm; koppelt perfect aan onze grondwater-data ("jouw plek is nat genoeg voor een poel") |
 | **Natuurvriendelijke oever** | overal langs sloten, m.n. veenweide/klei | Laagdrempelig, grote biodiversiteitswinst |
 | **Rietzoom/rietlandje** | nat veen/klei | Completeert de natte reeks |
 | **Leiboom** | erven + stad/dorp (leilinde als zonwering) | Klein, herkenbaar, past bij stad-en-dorpadvies |

@@ -346,14 +346,24 @@ MAX_HOOGTE_KLEINE_TUIN_M = 12.0
 MIN_HOOGTE_KLEINE_TUIN_M = 3.0
 
 # De kolom `invasief` is in de huidige dataset leeg; deze houtige soorten
-# gelden in Nederland als invasief in natuurgebieden en adviseren we daarom
-# nooit, ook al zijn ze ingeburgerd.
+# gelden in Nederland als invasief (NVWA/Naturalis-veldgids 2022; hemelboom
+# staat bovendien op de EU-Unielijst) en adviseren we daarom nooit, ook al
+# zijn ze ingeburgerd. Defensief ruim gehouden voor het geval de statuskolom
+# in een toekomstige dataset verandert.
 _INVASIEF_BEKEND = {
     "prunus serotina",          # Amerikaanse vogelkers
     "rhododendron ponticum",    # Pontische rododendron
     "amelanchier lamarckii",    # Amerikaans krentenboompje
     "robinia pseudoacacia",     # Robinia
     "quercus rubra",            # Amerikaanse eik
+    "ailanthus altissima",      # hemelboom (EU-Unielijst)
+    "rosa rugosa",              # rimpelroos
+    "prunus laurocerasus",      # laurierkers
+    "buddleja davidii",         # vlinderstruik
+    "rhus typhina",             # azijnboom
+    "cornus sericea",           # Canadese kornoelje
+    "mahonia aquifolium",       # mahonie
+    "berberis aquifolium",      # mahonie (synoniem)
 }
 
 _STAD_CACHE: Dict[str, Any] = {"data": None, "mtime": None, "path": None}

@@ -470,14 +470,14 @@ vormen:
   - id: vlechtheg
     naam: "Vlechtheg (Maasheggen)"
     omschrijving: >-
-      Een vlechtheg is een haag van vooral meidoorn of sleedoorn waarvan de stammen
-      schuin worden ingezaagd, neergebogen en door elkaar gevlochten. Zo ontstaat een
-      dichte, levende veekering waar het vee niet overheen of onderdoor kan. Het
-      bekendste voorbeeld zijn de Maasheggen langs de Maas in het Land van Cuijk, op de
-      grens van Noord-Brabant en Limburg. Dat gebied is sinds 2018 een
-      UNESCO-biosfeergebied en het Maasheggenvlechten staat op de lijst van immaterieel
-      erfgoed. Een vlechtheg past vooral in het rivierengebied, maar kan ook elders als
-      veekering dienen.
+      Een vlechtheg is een haag van vooral meidoorn waarvan de stammen schuin worden
+      ingezaagd, neergebogen en door elkaar gevlochten. Zo ontstaat een dichte,
+      levende veekering waar het vee niet overheen of onderdoor kan. Het bekendste
+      voorbeeld zijn de Maasheggen langs de Maas in het Noord-Brabantse Land van
+      Cuijk. Dat gebied is sinds 2018 een UNESCO-biosfeergebied en het
+      Maasheggenvlechten staat sinds 2017 op de Nederlandse Inventaris Immaterieel
+      Erfgoed. Een vlechtheg past vooral in het rivierengebied, maar kan ook elders
+      als veekering dienen.
     biodiversiteit: >-
       Een gevlochten heg is van onder tot boven dicht en daardoor een veilige nest- en
       schuilplek voor kleine zangvogels en zoogdieren. De bloei van meidoorn en
@@ -485,7 +485,7 @@ vormen:
       de winter voedsel voor lijsters. Lange heggen vormen bovendien een netwerk van
       verbindingsroutes door het open land.
     onderhoud: >-
-      Vakwerk: je kunt beginnen met vlechten als de struiken ongeveer drie meter hoog
+      Vakwerk: je kunt beginnen met vlechten zodra de struiken hoog en dik genoeg
       zijn. Na het vlechten loopt de heg opnieuw uit. Wordt hij na een aantal jaren te
       hoog en van onderen open, dan vlecht je hem opnieuw. Werk in de winter en buiten
       het broedseizoen. Er zijn cursussen en vrijwilligersgroepen die het vak leren.
@@ -493,7 +493,9 @@ vormen:
       fgr: [rivierengebied]
       vocht: [vochtig, nat, droog]
       bodem: [klei, zand]
-      nsn: [uiterwaard, rivierkom, rivierterras_klei, rivierterras, stroomrug_oeverwal, overslaggronden]
+      # restgeul en rivierduin erbij: daar landen de echte Maasheggen op de kaart
+      # (rivierterras_zand bewust niet — dat zou de vorm ook in de Achterhoek bovenaan zetten)
+      nsn: [uiterwaard, rivierkom, rivierterras_klei, rivierterras, stroomrug_oeverwal, overslaggronden, restgeul, rivierduin]
     voorbeeldsoorten:
       - "Eenstijlige meidoorn (Crataegus monogyna)"
       - "Tweestijlige meidoorn (Crataegus laevigata)"
@@ -542,9 +544,10 @@ vormen:
       vooral aan voor amfibieën en libellen. Leg de poel op een zonnige plek en los van
       sloten en ander water, dan blijft het water schoner en komen er geen vissen in.
       Een poel is geen houtige vorm. De struiken hieronder horen in de omgeving van de
-      poel, als landbiotoop: plant ze vooral aan de noordzijde, zodat ze de poel zelf
-      niet beschaduwen. Zet bomen op ruime afstand, want schaduw en bladval laten een
-      poel sneller dichtslibben.
+      poel, als landbiotoop: zet ze op enige afstand achter de noordoever, zodat alle
+      oevers open blijven — juist de noordoever vangt de meeste zon en is voor
+      amfibieën het belangrijkst. Zet bomen op tien tot twintig meter afstand, want
+      schaduw en bladval laten een poel sneller dichtslibben.
     biodiversiteit: >-
       Een poel is een van de snelste manieren om amfibieën en libellen terug te krijgen
       op en rond het erf. Kikkers, padden en salamanders hebben naast het water ook een
@@ -552,9 +555,11 @@ vormen:
       houtwal in de buurt. Ook vogels en zoogdieren komen er drinken.
     onderhoud: >-
       Weinig: schoon de poel eens in de twee tot vijf jaar, en steeds maar een deel
-      tegelijk. Hoe vaak het nodig is, hangt af van hoe snel de poel dichtgroeit met
-      water- en oeverplanten. Houd opslag van wilg en els op de zuidoever kort, zodat de
-      poel zon blijft houden. Zet geen vissen of dieren uit; amfibieën komen vanzelf.
+      tegelijk, het liefst tussen half augustus en half oktober. Hoe vaak het nodig
+      is, hangt af van hoe snel de poel dichtgroeit met water- en oeverplanten. Houd
+      opslag van wilg en els op de zuidoever kort, zodat de poel zon blijft houden.
+      Zet geen vissen of dieren uit; amfibieën komen vanzelf. Vraag voor het graven
+      vooraf bij de gemeente of het waterschap na of er een vergunning nodig is.
     past_bij:
       # Bewust géén hogere_zandgronden/heuvelland/zand als brede ingang: op droge
       # ruggen en plateaus zonder nat plekje droogt een poel uit. De natte en
