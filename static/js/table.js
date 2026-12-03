@@ -31,6 +31,9 @@ const COLUMNS = [
   { key: 'winterhardheidszone', label: 'Winterhardheid', filterable: true, whole: true, standard: false, cls: 'cell-num' },
   { key: 'grondsoorten', label: 'Grondsoorten', filterable: true, standard: false },
   { key: 'invasief', label: 'Invasief', filterable: true, standard: false },
+  { key: 'bloeitijd', label: 'Bloeitijd', filterable: false, standard: true },
+  { key: 'eetbaar', label: 'Eetbaar', filterable: false, standard: false },
+  { key: 'verdraagt', label: 'Beheer', filterable: true, standard: false },
 ];
 
 const ALL_KEYS = COLUMNS.map((c) => c.key);
@@ -268,6 +271,16 @@ function cellHtml(col, row) {
   }
   if (col.key === 'status_nl') {
     return value ? `<span class="status-pill" data-status="${esc(value)}">${esc(capitalize(value))}</span>` : '—';
+  }
+  if (col.key === 'eetbaar') {
+    // Toelichting (o.a. gifwaarschuwingen) als tooltip; "ja*" = lees de toelichting.
+    // Ook bij "nee" staat de reden (giftig) in de toelichting.
+    const v = value.toLowerCase();
+    if (v !== 'ja' && v !== 'nee') return esc(v || '—');
+    const note = text(row.eetbaar_toelichting);
+    return note
+      ? `<span class="cell-note" title="${esc(note)}">${v}*<span class="sr-only"> (${esc(note)})</span></span>`
+      : v;
   }
   return esc(value || '—');
 }

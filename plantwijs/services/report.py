@@ -13,6 +13,7 @@ Inhoud (A4, staand, Nederlands):
 4. "Jouw landschap" — de verhalen uit de kennislaag;
 5. "Wortelruimte" — indicatieve wortelbare diepte;
 6. "Wat kun jij doen" — passende beplantingsvormen;
+   6b. "Groen in stad en dorp" — alleen op bebouwde plekken (services.advies.stad_dorp);
 7. "Passende soorten" — soortentabel (max 40 rijen);
 8. disclaimer, bronnenlijst en paginanummering.
 
@@ -64,8 +65,8 @@ from reportlab.platypus import (
 )
 
 from ..config import CONTENT_DIR, VERSION
-from .advies import verrijk_advies
-from .dataset import _filter_plants_df, ensure_beplantingstype, status_filter_labels
+from .advies import stad_dorp, verrijk_advies
+from .dataset import _filter_plants_df, ensure_beplantingstype, get_df, status_filter_labels
 from .nsn import nsn_from_point
 from .pdok import (
     ahn_from_wms,
@@ -308,6 +309,10 @@ def _stijlen() -> Dict[str, ParagraphStyle]:
         "PW_Bullet", parent=s["tekst"], leftIndent=11, bulletIndent=1,
         bulletFontName="ZapfDingbats", bulletFontSize=4.5,
         bulletColor=C_AMBER, spaceAfter=2.5)
+    s["genummerd"] = ParagraphStyle(
+        "PW_Genummerd", parent=s["tekst"], leftIndent=14, bulletIndent=0,
+        bulletFontName="Helvetica-Bold", bulletFontSize=8.5,
+        bulletColor=C_GROEN, spaceAfter=2.5)
     s["klein"] = ParagraphStyle(
         "PW_Klein", parent=basis["Normal"], fontName="Helvetica",
         fontSize=8.5, leading=11.5, textColor=C_TEKST)
@@ -596,6 +601,90 @@ def _vormenblok(vormen: List[Dict[str, Any]], s: Dict[str, ParagraphStyle]) -> L
     return uit
 
 
+def _stad_dorp_data(profiel: Dict[str, Optional[str]]) -> Optional[Dict[str, Any]]:
+    """Het stad-en-dorp-blok via services.advies; None buiten bebouwd gebied of bij een fout."""
+    try:
+        return stad_dorp(fgr=profiel.get("fgr"), nsn=profiel.get("nsn"), df=get_df())
+    except Exception as e:  # extra blok mag het rapport nooit slopen
+        print("[REPORT] stad_dorp faalde:", e)
+        return None
+
+
+def _genummerd(regels: List[str], s: Dict[str, ParagraphStyle]) -> List[Paragraph]:
+    regels = [_tekst(r) for r in regels if _tekst(r)]
+    return [Paragraph(_esc(r), s["genummerd"], bulletText=f"{i}.")
+            for i, r in enumerate(regels, 1)]
+
+
+def _stad_dorp_blok(blok: Dict[str, Any], s: Dict[str, ParagraphStyle]) -> List[Any]:
+    """Inhoud van de sectie "Groen in stad en dorp" (kop + intro zitten in _sectie)."""
+    uit: List[Any] = []
+
+    waarden = [w for w in (blok.get("waarden") or []) if isinstance(w, dict)]
+    regels = []
+    for w in waarden:
+        titel, tekst = _tekst(w.get("titel")), _tekst(w.get("tekst"))
+        if titel and tekst:
+            regels.append(f"<b>{_esc(titel)}.</b> {_esc(tekst)}")
+        elif titel or tekst:
+            regels.append(_esc(titel or tekst))
+    if regels:
+        uit.append(Paragraph("Wat groen hier oplevert", s["subkop"]))
+        uit.extend(Paragraph(r, s["bullet"], bulletText=BULLET) for r in regels)
+
+    for veld, kop in (("keuzecriteria", "Zo kies je een boom"),
+                      ("planttips", "Zo plant je hem goed")):
+        items = [x for x in (blok.get(veld) or []) if _tekst(x)]
+        if items:
+            genummerd = _genummerd(items, s)
+            uit.append(KeepTogether([Paragraph(kop, s["subkop"]), genummerd[0]]))
+            uit.extend(genummerd[1:])
+
+    suggesties = [x for x in (blok.get("soortsuggesties") or []) if isinstance(x, dict)]
+    if suggesties:
+        kolommen = [("Naam", "naam", 38), ("Wetenschappelijke naam", "wetenschappelijke_naam", 42),
+                    ("Hoogte", "hoogte", 24), ("Licht", "standplaats_licht", 32),
+                    ("Bloeitijd", "bloeitijd", 30)]
+        breedtes = [b * mm for _, _, b in kolommen]
+        breedtes[-1] = PAGINA_BREEDTE - sum(breedtes[:-1])
+        rijen: List[List[Any]] = [[Paragraph(f"<b>{_esc(k)}</b>", s["cel_kop"])
+                                   for k, _, _ in kolommen]]
+        for sug in suggesties:
+            rijen.append([
+                Paragraph(_esc(sug.get(kolom)) or "—",
+                          s["cel_muted"] if kolom == "wetenschappelijke_naam" else s["cel"])
+                for _, kolom, _b in kolommen])
+        tabel = Table(rijen, colWidths=breedtes, repeatRows=1, hAlign="LEFT")
+        stijl = [
+            ("BACKGROUND", (0, 0), (-1, 0), C_GROEN),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LINEBELOW", (0, 0), (-1, -1), 0.3, C_LIJN),
+            ("LEFTPADDING", (0, 0), (-1, -1), 4),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ("TOPPADDING", (0, 0), (-1, -1), 3),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ]
+        for i in range(2, len(rijen), 2):
+            stijl.append(("BACKGROUND", (0, i), (-1, i), C_ZACHT))
+        tabel.setStyle(TableStyle(stijl))
+        uit.append(CondPageBreak(30 * mm))
+        uit.append(Paragraph("Soorten voor een kleinere tuin", s["subkop"]))
+        uit.append(Paragraph(
+            "Inheemse of ingeburgerde, niet-invasieve soorten tot ongeveer 12 meter hoog.",
+            s["klein_muted"]))
+        uit.append(Spacer(1, 2))
+        uit.append(tabel)
+        uit.append(Spacer(1, 4))
+
+    doorverwijzing = _tekst(blok.get("doorverwijzing"))
+    if doorverwijzing:
+        uit.append(Paragraph(_esc(doorverwijzing), s["tekst"]))
+    bron = _tekst(blok.get("bron"))
+    if bron:
+        uit.append(Paragraph(f"Bron: {_esc(bron)}", s["klein_muted"]))
+    return uit
+
+
 def _soortentabel(df: pd.DataFrame, s: Dict[str, ParagraphStyle]) -> List[Any]:
     if df.empty:
         return [Paragraph(
@@ -801,6 +890,16 @@ def maak_rapport(
         "Beplantingsvormen die bij dit landschap horen. Kies er één of twee die passen "
         "bij de ruimte die je hebt.", s))
     story.extend(_vormenblok(kennis.get("aanbevolen_beplanting") or [], s))
+
+    # 6b ── groen in stad en dorp (alleen op bebouwde plekken)
+    stad = _stad_dorp_data(profiel)
+    if stad:
+        story.extend(_sectie(
+            _tekst(stad.get("titel")) or "Groen in stad en dorp",
+            _tekst(stad.get("intro")) or
+            "Deze plek ligt in bebouwd gebied. Hieronder advies voor groen in tuin, "
+            "straat of buurt.", s))
+        story.extend(_stad_dorp_blok(stad, s))
 
     # 7 ── passende soorten
     totaal = int(len(df))

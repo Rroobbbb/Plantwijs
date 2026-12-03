@@ -12,7 +12,8 @@
  */
 
 const THEME_KEY = 'pw_theme';
-const COLUMNS_KEY = 'pw_columns_v1';
+// v2 (dec 2026): kolommen Bloeitijd/Eetbaar/Beheer erbij — nieuwe default voor iedereen.
+const COLUMNS_KEY = 'pw_columns_v2';
 
 /** Standaard-filters, gelijk aan de oude UI. */
 function defaultFilters() {

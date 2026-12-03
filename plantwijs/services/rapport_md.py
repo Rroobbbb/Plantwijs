@@ -268,6 +268,63 @@ def _sectie_doen(data: Dict[str, Any]) -> List[str]:
     return regels
 
 
+def _sectie_stad_dorp(data: Dict[str, Any]) -> List[str]:
+    """Sectie "Groen in stad en dorp"; leeg (geen kop) op een niet-bebouwde plek."""
+    blok = data.get("stad_dorp")
+    if not isinstance(blok, dict) or not blok:
+        return []
+
+    titel = _tekst(blok.get("titel"), "Groen in stad en dorp")
+    regels = [f"## {titel}", ""]
+    intro = _alinea(blok.get("intro"))
+    if intro:
+        regels += [intro, ""]
+
+    waarden = []
+    for w in blok.get("waarden") or []:
+        if not isinstance(w, dict):
+            continue
+        wt, tekst = _tekst(w.get("titel")), _alinea(w.get("tekst"))
+        if wt and tekst:
+            waarden.append(f"- **{wt}.** {tekst}")
+        elif wt or tekst:
+            waarden.append(f"- {wt or tekst}")
+    if waarden:
+        regels += ["Wat groen hier oplevert:", ""] + waarden + [""]
+
+    for veld, kop in (("keuzecriteria", "### Zo kies je een boom"),
+                      ("planttips", "### Zo plant je hem goed")):
+        items = _lijst(blok.get(veld))
+        if items:
+            regels += [kop, ""]
+            regels += [f"{i}. {item}" for i, item in enumerate(items, 1)]
+            regels += [""]
+
+    suggesties = [s for s in (blok.get("soortsuggesties") or []) if isinstance(s, dict)]
+    if suggesties:
+        regels += [
+            "### Soorten voor een kleinere tuin",
+            "",
+            "Inheemse of ingeburgerde, niet-invasieve soorten tot ongeveer 12 meter hoog.",
+            "",
+        ]
+        regels += _tabel(
+            ["Naam", "Wetenschappelijke naam", "Hoogte", "Licht", "Bloeitijd"],
+            [[_cel(s.get("naam")), _cel(s.get("wetenschappelijke_naam")),
+              _cel(s.get("hoogte")), _cel(s.get("standplaats_licht")),
+              _cel(s.get("bloeitijd"))] for s in suggesties],
+        )
+        regels += [""]
+
+    doorverwijzing = _alinea(blok.get("doorverwijzing"))
+    if doorverwijzing:
+        regels += [doorverwijzing, ""]
+    bron = _tekst(blok.get("bron"))
+    if bron:
+        regels += [f"Bron: {bron}", ""]
+    return regels
+
+
 def _statuszin(statusfilters: Iterable[str]) -> str:
     """Regel die vertelt op welke status (inheems/ingeburgerd/exoot) is gefilterd."""
     labels = [_alinea(s) for s in (statusfilters or []) if _alinea(s)]
@@ -401,6 +458,7 @@ def rapport_markdown(
     regels += _sectie_landschap(data)
     regels += _sectie_wortelruimte(data)
     regels += _sectie_doen(data)
+    regels += _sectie_stad_dorp(data)
     regels += _sectie_soorten(data, csv_url, max_soorten, statusfilters)
     regels += _sectie_bronnen(data, basis_url, csv_url, json_url)
 
