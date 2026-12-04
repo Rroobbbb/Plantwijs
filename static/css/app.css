@@ -608,37 +608,44 @@ a { color: var(--primary); }
   font-size: .845rem; color: var(--muted); line-height: 1.5;
 }
 .doen-foot a { color: var(--primary); font-weight: 600; }
+/* Subgrid: kaarten die naast elkaar staan delen vijf rijtracks
+   (foto / titel / tekst / waarom-hier / soortchips), zodat die onderdelen —
+   vooral de oranje "Waarom hier"-kaders — in elke rij op dezelfde hoogte
+   beginnen en even hoog zijn als het grootste kader van die rij. */
 .doen-card {
   background: var(--panel); border: 1px solid var(--border);
   border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm);
-  display: flex; flex-direction: column;
+  display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0;
 }
-/* Foto van het element boven het kaartje; zonder beeld valt de ruimte weg.
-   flex: none + overflow: hidden houden de hoogte exact op de aspect-ratio:
-   zonder dat rekt de intrinsieke fotohoogte het flex-item op en liggen de
-   foto's van naast elkaar staande kaarten niet meer op één lijn. */
+.doen-body { display: contents; }
 .doen-foto {
+  grid-row: 1;
   display: block; width: 100%; aspect-ratio: 16 / 9;
-  flex: none; overflow: hidden;
+  overflow: hidden; /* houdt de hoogte exact op de aspect-ratio */
   background: var(--panel-soft); border-bottom: 1px solid var(--border);
 }
 .doen-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.doen-body { display: flex; flex-direction: column; gap: 8px; padding: 13px 15px 15px; }
-.doen-title { font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.doen-title { grid-row: 2; margin: 13px 15px 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
 .doen-title svg { width: 18px; height: 18px; color: var(--primary); flex: none; }
-.doen-text { font-size: .875rem; margin: 0; }
+.doen-text { grid-row: 3; margin: 8px 15px 0; font-size: .875rem; }
 .doen-why {
-  font-size: .845rem; margin: 0; padding: 9px 11px;
+  grid-row: 4; margin: 8px 15px 0;
+  font-size: .845rem; padding: 9px 11px;
   background: var(--accent-soft); border-radius: var(--r-sm);
   border-left: 3px solid var(--accent);
 }
 .doen-why strong { display: block; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-text); }
-.species-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.species-chips {
+  grid-row: 5; margin: 8px 15px 15px;
+  display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start;
+}
 .species-chip {
   font-size: .79rem; padding: 3px 9px; border-radius: 999px;
   background: var(--panel-soft); border: 1px solid var(--border); color: var(--muted);
 }
 .species-chip-meer { border-style: dashed; }
+button.species-chip-meer { font-family: inherit; cursor: pointer; }
+button.species-chip-meer:hover { background: var(--panel); border-color: var(--border-strong); color: var(--fg); }
 
 /* ─────────────────────────── 11b. Groen in stad en dorp ─────────────────────────── */
 #stadDorpBody > .story-sub:first-child,
@@ -780,7 +787,7 @@ a { color: var(--primary); }
   display: flex; align-items: center; justify-content: space-between;
   gap: 10px; flex-wrap: wrap; margin: 14px 0 8px;
 }
-.species-count { margin: 0; font-size: .862rem; font-weight: 600; }
+.species-count { margin: 0; margin-right: auto; font-size: .862rem; font-weight: 600; }
 .species-count span { color: var(--muted); font-weight: 400; }
 
 .table-scroll {
@@ -1263,9 +1270,8 @@ body.plan-open { overflow: hidden; }
   color: var(--muted); text-align: center;
 }
 
-/* Downloadknop in de tabel-toolbar + het menu in de popover. */
-.btn-download { display: inline-flex; align-items: center; gap: 7px; }
-.btn-download svg { flex: none; }
+/* Downloadknop (alleen het icoon) direct links van "Kolommen" + het menu in de popover. */
+.btn-download svg { flex: none; display: block; }
 .download-menu { display: flex; flex-direction: column; gap: 2px; min-width: 240px; }
 .download-item {
   display: flex; flex-direction: column; gap: 1px;

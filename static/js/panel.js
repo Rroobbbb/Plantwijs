@@ -102,6 +102,16 @@ export function initPanel({ onRetry }) {
     detail.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
   });
+
+  // "+N meer" op een vormkaartje: klap de verborgen soortchips uit.
+  qs('#doenBody')?.addEventListener('click', (ev) => {
+    const btn = /** @type {HTMLElement} */ (ev.target).closest('.species-chip-meer');
+    if (!btn) return;
+    for (const chip of btn.parentElement?.querySelectorAll('.species-chip[hidden]') ?? []) {
+      chip.hidden = false;
+    }
+    btn.remove();
+  });
 }
 
 /** Zet het paneel terug in de startstaat. */
@@ -556,12 +566,14 @@ function doenCardHtml(item) {
          loading="lazy" onerror="if(this.src.endsWith('.jpg')){this.src='/static/assets/vormen/${esc(id)}.svg';}else{this.parentElement.remove();}"></span>`
     : '';
 
+  // Alle soorten staan in de HTML; boven MAX_CHIPS beginnen ze verborgen en
+  // klapt de "+N meer"-knop ze uit (zie initPanel).
   const MAX_CHIPS = 5;
-  const chips = soorten.slice(0, MAX_CHIPS)
-    .map((s) => `<span class="species-chip">${esc(s)}</span>`)
+  const chips = soorten
+    .map((s, i) => `<span class="species-chip"${i >= MAX_CHIPS ? ' hidden' : ''}>${esc(s)}</span>`)
     .join('');
   const meer = soorten.length > MAX_CHIPS
-    ? `<span class="species-chip species-chip-meer">+${soorten.length - MAX_CHIPS} meer</span>`
+    ? `<button type="button" class="species-chip species-chip-meer">+${soorten.length - MAX_CHIPS} meer</button>`
     : '';
 
   return `
