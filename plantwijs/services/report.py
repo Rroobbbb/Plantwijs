@@ -816,9 +816,13 @@ def _planblok(plan: Dict[str, Any],
             f'{_esc(_tekst(v.get("vorm")))} — {_esc(getal)} '
             f'{_esc(_tekst(v.get("eenheid_label")))}', s["subkop"])
         if v.get("aantal_planten"):
+            som = sum(int(x.get("aantal") or 0) for x in (v.get("soorten") or []))
+            som = som or int(v["aantal_planten"])
+            advies_naast = (f" (advies: {int(v['aantal_planten'])})"
+                            if som != int(v["aantal_planten"]) else "")
             aantal = Paragraph(
                 f'<font color="#1d5c3f"><b>Benodigde planten: '
-                f'{int(v["aantal_planten"])}.</b></font>', s["tekst"])
+                f'{som}.</b></font>{_esc(advies_naast)}', s["tekst"])
         else:
             aantal = Paragraph(
                 "Aanleg- en beheeradvies; voor deze vorm rekenen we geen "

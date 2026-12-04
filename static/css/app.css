@@ -613,9 +613,13 @@ a { color: var(--primary); }
   border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm);
   display: flex; flex-direction: column;
 }
-/* Foto van het element boven het kaartje; zonder beeld valt de ruimte weg. */
+/* Foto van het element boven het kaartje; zonder beeld valt de ruimte weg.
+   flex: none + overflow: hidden houden de hoogte exact op de aspect-ratio:
+   zonder dat rekt de intrinsieke fotohoogte het flex-item op en liggen de
+   foto's van naast elkaar staande kaarten niet meer op één lijn. */
 .doen-foto {
   display: block; width: 100%; aspect-ratio: 16 / 7.5;
+  flex: none; overflow: hidden;
   background: var(--panel-soft); border-bottom: 1px solid var(--border);
 }
 .doen-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1153,12 +1157,18 @@ body.plan-open { overflow: hidden; }
 }
 .plan-pick-foto {
   display: block; width: 100%; aspect-ratio: 16 / 8;
+  flex: none; overflow: hidden; /* zie .doen-foto: houdt alle foto's op één lijn */
   background: var(--panel-soft); border-bottom: 1px solid var(--border);
 }
 .plan-pick-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .plan-pick-foto.is-leeg { display: none; }
 .plan-pick-body { display: flex; flex-direction: column; gap: 7px; padding: 11px 13px 13px; flex: 1; }
 .plan-pick-kop {
+  /* position: relative is wezenlijk: het sr-only vinkje is absoluut
+     gepositioneerd en zou anders bij de dialoogrand belanden — de browser
+     scrolt bij een (mis)klik naar de focus en de hele lijst springt dan
+     omhoog uit beeld. */
+  position: relative;
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   font-weight: 650; font-size: .92rem; cursor: pointer;
 }

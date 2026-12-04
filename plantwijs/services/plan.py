@@ -205,23 +205,47 @@ def _aantal_planten(r: dict, hoeveelheid: float) -> Optional[int]:
 
 
 def _actieve_soorten(vorm: dict, r: dict,
-                     keuze_slugs: Optional[Sequence[str]]) -> List[str]:
+                     keuze: Optional[Sequence[Tuple[str, Optional[int]]]]) -> List[str]:
     """Welke voorbeeldsoorten doen mee in de verdeling.
 
     - Met een expliciete keuze (slugs van de Latijnse naam): die soorten, in
-      catalogusvolgorde; onbekende slugs worden stil genegeerd.
+      catalogusvolgorde; onbekende slugs worden stil genegeerd. Ook bij
+      `soortkeuze: een` mag de gebruiker zo bewust afwijken of mengen.
     - Zonder keuze: bij `soortkeuze: een` alleen de eerste (gangbaarste)
-      soort, anders alle voorbeeldsoorten.
+      soort als voorstel, anders alle voorbeeldsoorten.
     """
     alle = [_tekst(s) for s in (vorm.get("voorbeeldsoorten") or []) if _tekst(s)]
     if not alle:
         return []
-    if keuze_slugs:
-        gekozen = {s for s in keuze_slugs if s}
+    if keuze:
+        gekozen = {s for s, _a in keuze if s}
         actief = [s for s in alle if soort_slug(s) in gekozen]
         if actief:
-            return actief[:1] if r.get("soortkeuze") == "een" else actief
+            return actief
     return alle[:1] if r.get("soortkeuze") == "een" else alle
+
+
+def _handmatige_aantallen(
+    actief: List[str],
+    keuze: Optional[Sequence[Tuple[str, Optional[int]]]],
+) -> Optional[List[dict]]:
+    """De verdeling zoals de gebruiker hem zelf instelde, of None.
+
+    Alleen wanneer élke gekozen soort een aantal meekreeg (slug=aantal)
+    nemen we de aantallen letterlijk over; anders rekent de normale
+    verdeling. Soorten op 0 vallen weg.
+    """
+    if not keuze or not actief:
+        return None
+    per_slug = {s: a for s, a in keuze}
+    aantallen: List[dict] = []
+    for naam in actief:
+        a = per_slug.get(soort_slug(naam))
+        if a is None:
+            return None
+        if a > 0:
+            aantallen.append({"soort": naam, "aantal": int(a)})
+    return aantallen or None
 
 
 def _soortverdeling(soorten: List[str], r: dict, totaal: Optional[int],
@@ -261,14 +285,14 @@ def _soortverdeling(soorten: List[str], r: dict, totaal: Optional[int],
 
 
 def bereken(items: Sequence[Tuple[str, float]],
-            keuzes: Optional[Mapping[str, Sequence[str]]] = None) -> dict:
+            keuzes: Optional[Mapping[str, Sequence[Tuple[str, Optional[int]]]]] = None) -> dict:
     """Het beplantingsplan voor een lijst (vorm-id, hoeveelheid)-paren.
 
-    `keuzes` is optioneel: per vorm-id de soortslugs (Latijnse naam) die de
-    gebruiker in het plan houdt — bij `soortkeuze: een` telt alleen de
-    eerste. Onbekende of niet-berekenbare vorm-id's komen in `overgeslagen`;
-    de rest van het plan gaat gewoon door (zelfde afspraak als elders: nooit
-    alles laten klappen op één fout element).
+    `keuzes` is optioneel (uit `parse_keuzes`): per vorm-id de soorten die de
+    gebruiker in het plan houdt, eventueel met eigen aantallen. Onbekende of
+    niet-berekenbare vorm-id's komen in `overgeslagen`; de rest van het plan
+    gaat gewoon door (zelfde afspraak als elders: nooit alles laten klappen
+    op één fout element).
     """
     regels = _regels()
     keuzes = keuzes or {}
@@ -288,16 +312,24 @@ def bereken(items: Sequence[Tuple[str, float]],
             continue
         hoeveelheid = min(max(hoeveelheid, r["min"]), r["max"])
         aantal = _aantal_planten(r, hoeveelheid)
-        if aantal is not None:
-            totaal_planten += aantal
 
         alle_soorten = [_tekst(s) for s in (vorm.get("voorbeeldsoorten") or [])
                         if _tekst(s)]
-        actief = _actieve_soorten(vorm, r, keuzes.get(vid))
-        verdeling = _soortverdeling(actief, r, aantal,
-                                    volledige_set=len(actief) == len(alle_soorten))
+        keuze = keuzes.get(vid)
+        actief = _actieve_soorten(vorm, r, keuze)
+        # Eigen aantallen van de gebruiker winnen; anders verdelen we zelf.
+        verdeling = None if aantal is None else _handmatige_aantallen(actief, keuze)
+        if verdeling is None:
+            verdeling = _soortverdeling(actief, r, aantal,
+                                        volledige_set=len(actief) == len(alle_soorten))
         for s in verdeling:
             besteld[s["soort"]] = besteld.get(s["soort"], 0) + s["aantal"]
+        # Het totaal volgt de werkelijke verdeling (incl. eigen aantallen);
+        # `aantal_planten` per vorm blijft het rekenadvies.
+        if verdeling:
+            totaal_planten += sum(s["aantal"] for s in verdeling)
+        elif aantal is not None:
+            totaal_planten += aantal
 
         plan_vormen.append({
             "id": vid,
@@ -338,19 +370,34 @@ def bereken(items: Sequence[Tuple[str, float]],
     }
 
 
-def parse_keuzes(ruw: Optional[Sequence[str]]) -> Dict[str, List[str]]:
-    """`kies`-parameters ("<vorm-id>:<soortslug>,<soortslug>…") naar een dict.
+def parse_keuzes(ruw: Optional[Sequence[str]]) -> Dict[str, List[Tuple[str, Optional[int]]]]:
+    """`kies`-parameters naar een dict vorm-id → [(soortslug, aantal|None)].
 
-    Ongeldige of lege stukken worden stil genegeerd; herhaalde parameters
-    voor dezelfde vorm worden samengevoegd.
+    Twee notaties: `<vorm>:<slug>,<slug>` (alleen de soorten; de verdeling
+    wordt dan berekend) en `<vorm>:<slug>=<aantal>,<slug>=<aantal>` (de
+    aantallen van de gebruiker zelf, zoals met de plus/min-knopjes in de
+    planner). Ongeldige of lege stukken worden stil genegeerd; herhaalde
+    parameters voor dezelfde vorm worden samengevoegd.
     """
-    uit: Dict[str, List[str]] = {}
+    uit: Dict[str, List[Tuple[str, Optional[int]]]] = {}
     for stuk in ruw or []:
         vid, _, rest = str(stuk or "").partition(":")
         vid = _tekst(vid).lower()
-        slugs = [s.strip().lower() for s in rest.split(",") if s.strip()]
-        if vid and slugs:
-            uit.setdefault(vid, []).extend(s for s in slugs if s not in uit.get(vid, []))
+        if not vid:
+            continue
+        for deel in rest.split(","):
+            slug, _, ruw_aantal = deel.strip().lower().partition("=")
+            if not slug:
+                continue
+            aantal: Optional[int] = None
+            if ruw_aantal.strip():
+                try:
+                    aantal = max(0, int(float(ruw_aantal)))
+                except (TypeError, ValueError):
+                    aantal = None
+            lijst = uit.setdefault(vid, [])
+            if slug not in [s for s, _a in lijst]:
+                lijst.append((slug, aantal))
     return uit
 
 
@@ -377,7 +424,10 @@ def plan_markdown(plan: dict) -> str:
         if v.get("soortkeuze_toelichting"):
             regels += [v["soortkeuze_toelichting"], ""]
         if v["aantal_planten"]:
-            regels += [f"**Benodigde planten:** {v['aantal_planten']}", ""]
+            som = sum(s["aantal"] for s in v["soorten"]) or v["aantal_planten"]
+            advies = (f" (advies: {v['aantal_planten']})"
+                      if som != v["aantal_planten"] else "")
+            regels += [f"**Benodigde planten:** {som}{advies}", ""]
             for s in v["soorten"]:
                 regels.append(f"- {s['soort']}: {s['aantal']}")
             regels.append("")

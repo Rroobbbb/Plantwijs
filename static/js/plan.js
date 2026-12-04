@@ -21,9 +21,13 @@ let opties = null; // cache van /api/plan/vormen
 let keuze = new Map(); // vorm-id → {aan:boolean, waarde:string} zolang de modal leeft
 let laatsteParams = null; // URLSearchParams van het laatste berekende plan
 let laatstePlan = null; // JSON-antwoord van /api/plan
-// vorm-id → Set(actieve soortnamen). Vormen met soortkeuze "een" (knotbomen,
-// laan, leiboom …) gedragen zich als keuzerondje: precies één soort actief.
-let soortKeuze = new Map();
+// vorm-id → Map(soortnaam → aantal). 0 = soort staat uit. Vormen met
+// soortkeuze "een" (knotbomen, laan, leiboom …) stárten met één soort,
+// maar afwijken en mengen mag altijd.
+let soortAantal = new Map();
+// vorm-id's waar de gebruiker zelf met plus/min heeft bijgesteld: daar
+// herverdelen we niet meer automatisch bij aan- en uitzetten.
+let handmatig = new Set();
 
 /**
  * Onthoud het advies van de huidige plek en toon/verberg de plan-knop.
@@ -34,7 +38,8 @@ export function setPlanContext(data) {
   keuze = new Map();
   laatsteParams = null;
   laatstePlan = null;
-  soortKeuze = new Map();
+  soortAantal = new Map();
+  handmatig = new Set();
   const bar = qs('#planBar');
   if (bar) {
     const heeftVormen = !!(context && Array.isArray(context.aanbevolen_beplanting)
@@ -63,18 +68,24 @@ function soortSlug(naam) {
   return latijn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-/** `kies=<vorm>:<slug>,…`-waarden voor vormen waar de keuze afwijkt van de standaard. */
+/** `kies=<vorm>:<slug>=<aantal>,…` voor vormen waar de verdeling afwijkt
+ *  van wat de server standaard rekende — met de aantallen erbij, zodat het
+ *  rapport exact overneemt wat op het scherm staat. */
 function kiesParams() {
   const uit = [];
   for (const v of laatstePlan?.vormen || []) {
-    const alle = Array.isArray(v.alle_soorten) ? v.alle_soorten.map(text).filter(Boolean) : [];
-    if (!alle.length || !v.aantal_planten) continue;
-    const actief = soortKeuze.get(v.id);
-    if (!actief) continue;
-    const standaard = v.soortkeuze === 'een' ? [alle[0]] : alle;
-    const zelfde = actief.size === standaard.length && standaard.every((n) => actief.has(n));
-    if (zelfde || !actief.size) continue;
-    uit.push(`${v.id}:${alle.filter((n) => actief.has(n)).map(soortSlug).join(',')}`);
+    if (!v.aantal_planten) continue;
+    const aantallen = soortAantal.get(v.id);
+    if (!aantallen) continue;
+    const server = new Map((Array.isArray(v.soorten) ? v.soorten : [])
+      .map((s) => [text(s.soort), Number(s.aantal) || 0]));
+    const zelfde = [...aantallen.entries()]
+      .every(([naam, n]) => (server.get(naam) || 0) === n);
+    if (zelfde) continue;
+    const delen = [...aantallen.entries()]
+      .filter(([, n]) => n > 0)
+      .map(([naam, n]) => `${soortSlug(naam)}=${n}`);
+    if (delen.length) uit.push(`${v.id}:${delen.join(',')}`);
   }
   return uit;
 }
@@ -345,12 +356,16 @@ async function berekenPlan() {
   }
   laatsteParams = params;
   laatstePlan = plan;
-  // Actieve soorten per vorm: wat de server in de verdeling zette (bij
-  // soortkeuze "een" is dat alleen de gangbaarste soort).
-  soortKeuze = new Map((plan.vormen || []).map((v) => [
-    v.id,
-    new Set((Array.isArray(v.soorten) ? v.soorten : []).map((s) => text(s.soort)).filter(Boolean)),
-  ]));
+  // Aantal per soort per vorm: wat de server in de verdeling zette (bij
+  // soortkeuze "een" start alles bij de gangbaarste soort); 0 = uit.
+  soortAantal = new Map((plan.vormen || []).map((v) => {
+    const verdeling = new Map((Array.isArray(v.soorten) ? v.soorten : [])
+      .map((s) => [text(s.soort), Number(s.aantal) || 0]));
+    const alle = (Array.isArray(v.alle_soorten) && v.alle_soorten.length
+      ? v.alle_soorten.map(text) : [...verdeling.keys()]).filter(Boolean);
+    return [v.id, new Map(alle.map((naam) => [naam, verdeling.get(naam) || 0]))];
+  }));
+  handmatig = new Set();
   renderResultaat();
 }
 
@@ -377,23 +392,13 @@ function verdeel(totaal, namen) {
  * precies zoals de server dat bij een `kies`-parameter ook doet.
  */
 function actueleSoorten(v) {
-  const serverVerdeling = new Map((Array.isArray(v.soorten) ? v.soorten : [])
-    .map((s) => [text(s.soort), Number(s.aantal) || 0]));
-  const alle = (Array.isArray(v.alle_soorten) && v.alle_soorten.length
-    ? v.alle_soorten.map(text) : [...serverVerdeling.keys()]).filter(Boolean);
-  const actiefSet = soortKeuze.get(v.id) || new Set(serverVerdeling.keys());
-  const actief = alle.filter((naam) => actiefSet.has(naam));
-
-  const zelfdeAlsServer = actief.length === serverVerdeling.size
-    && actief.every((naam) => serverVerdeling.has(naam));
-  const aantallen = zelfdeAlsServer
-    ? serverVerdeling
-    : verdeel(v.aantal_planten || 0, actief);
-
-  return alle.map((naam) => ({
+  const aantallen = soortAantal.get(v.id) || new Map(
+    (Array.isArray(v.soorten) ? v.soorten : [])
+      .map((s) => [text(s.soort), Number(s.aantal) || 0]));
+  return [...aantallen.entries()].map(([naam, aantal]) => ({
     naam,
-    actief: actiefSet.has(naam),
-    aantal: actiefSet.has(naam) ? (aantallen.get(naam) || 0) : 0,
+    actief: aantal > 0,
+    aantal,
   }));
 }
 
@@ -402,13 +407,12 @@ function soortTegelHtml(vorm, s) {
   const slug = soortSlug(s.naam);
   const nederlands = s.naam.replace(/\s*\([^)]*\)\s*$/, '');
   const initialen = nederlands.split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase();
-  const radio = vorm.soortkeuze === 'een';
-  const uitLabel = radio ? 'klik om te kiezen' : 'uit het plan';
+  const uitLabel = 'klik om mee te planten';
   return `
-    <label class="plan-soort${s.actief ? '' : ' uit'}${radio ? ' plan-soort-radio' : ''}"
+    <label class="plan-soort${s.actief ? '' : ' uit'}"
            data-vorm="${esc(vorm.id)}" data-soort="${esc(s.naam)}">
-      <input type="${radio ? 'radio' : 'checkbox'}" class="plan-soort-check" data-plan-soort
-             ${radio ? `name="soort-${esc(vorm.id)}"` : ''} ${s.actief ? 'checked' : ''}>
+      <input type="checkbox" class="plan-soort-check" data-plan-soort
+             ${s.actief ? 'checked' : ''}>
       <span class="plan-soort-foto" data-ini="${esc(initialen)}"><img
         src="/static/assets/soorten/${esc(slug)}.jpg" alt="" loading="lazy"
         onerror="this.remove()"></span>
@@ -445,8 +449,8 @@ function renderResultaat() {
       aantalChip = actiefTotaal
         ? `<span class="plan-aantal-chip">${actiefTotaal} planten</span>`
         : '<span class="plan-aantal-chip is-leeg">geen soorten aan</span>';
-      const hint = radio
-        ? 'Dit element plant je met één soort; klik een andere soort om te wisselen.'
+      const hint = v.soortkeuze === 'een'
+        ? 'Traditiegetrouw stellen we hier één soort voor; andere soorten aanzetten of wisselen mag gewoon.'
         : 'Klik een soort aan of uit; de aantallen verdelen zich opnieuw over de rest.';
       soortenHtml = `
         ${text(v.soortkeuze_toelichting) ? `<p class="plan-soortkeuze">${esc(text(v.soortkeuze_toelichting))}</p>` : ''}
@@ -548,17 +552,27 @@ function bijSoortToggle(doel) {
   const soort = tegel?.getAttribute('data-soort') || '';
   if (!vormId || !soort) return;
   const vorm = (laatstePlan?.vormen || []).find((v) => v.id === vormId);
-  const set = new Set(soortKeuze.get(vormId) || []);
-  if (vorm?.soortkeuze === 'een') {
-    // Keuzerondje: er is altijd precies één soort actief.
-    set.clear();
-    set.add(soort);
-  } else if (/** @type {HTMLInputElement} */ (doel).checked) {
-    set.add(soort);
+  const aantallen = soortAantal.get(vormId);
+  if (!vorm || !aantallen) return;
+
+  const aan = /** @type {HTMLInputElement} */ (doel).checked;
+  if (handmatig.has(vormId)) {
+    // Handmatige modus: raak de andere aantallen niet aan.
+    if (aan) {
+      const actieven = [...aantallen.values()].filter((n) => n > 0).length;
+      aantallen.set(soort, Math.max(1,
+        Math.round((Number(vorm.aantal_planten) || 1) / (actieven + 1))));
+    } else {
+      aantallen.set(soort, 0);
+    }
   } else {
-    set.delete(soort);
+    // Automatische modus: verdeel het advies gelijk over de actieve soorten.
+    if (aan) aantallen.set(soort, 1);
+    else aantallen.set(soort, 0);
+    const actief = [...aantallen.entries()].filter(([, n]) => n > 0).map(([n]) => n);
+    const nieuw = verdeel(Number(vorm.aantal_planten) || 0, actief);
+    for (const naam of aantallen.keys()) aantallen.set(naam, nieuw.get(naam) || 0);
   }
-  soortKeuze.set(vormId, set);
   renderResultaat();
 }
 
