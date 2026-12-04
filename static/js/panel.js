@@ -110,7 +110,7 @@ export function showStart() {
   show(qs('#emptyState'), true);
   show(qs('#errorState'), false);
   show(qs('#loadStatus'), false);
-  for (const id of ['#secPlek', '#secLandschap', '#secWortel', '#secStadDorp', '#secDoen', '#secSoorten', '#secMeenemen']) {
+  for (const id of ['#secPlek', '#secLandschap', '#secWortel', '#secStadDorp', '#secDoen', '#secSoorten']) {
     show(qs(id), false);
   }
 }
@@ -146,7 +146,6 @@ export function showSkeletons(point) {
       node.setAttribute('aria-busy', 'true');
     }
   }
-  show(qs('#secMeenemen'), false);
   show(qs('#secStadDorp'), false); // verschijnt pas als het antwoord een bebouwde plek meldt
   startStatusTicker();
 }
@@ -228,9 +227,6 @@ export function renderAdvies(data, point) {
       setHtml('#doenBody', doenHtml);
       done('#secDoen');
     },
-    () => {
-      show(qs('#secMeenemen'), true);
-    },
   ];
 
   runStaggered(steps);
@@ -246,7 +242,7 @@ export function showError(message) {
   const node = qs('#errorText');
   if (node) node.textContent = message;
   show(qs('#errorState'), true);
-  for (const id of ['#secPlek', '#secLandschap', '#secWortel', '#secStadDorp', '#secDoen', '#secSoorten', '#secMeenemen']) {
+  for (const id of ['#secPlek', '#secLandschap', '#secWortel', '#secStadDorp', '#secDoen', '#secSoorten']) {
     show(qs(id), false);
   }
 }

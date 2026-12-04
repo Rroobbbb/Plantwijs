@@ -618,7 +618,7 @@ a { color: var(--primary); }
    zonder dat rekt de intrinsieke fotohoogte het flex-item op en liggen de
    foto's van naast elkaar staande kaarten niet meer op één lijn. */
 .doen-foto {
-  display: block; width: 100%; aspect-ratio: 16 / 7.5;
+  display: block; width: 100%; aspect-ratio: 16 / 9;
   flex: none; overflow: hidden;
   background: var(--panel-soft); border-bottom: 1px solid var(--border);
 }
@@ -1156,7 +1156,7 @@ body.plan-open { overflow: hidden; }
   box-shadow: 0 0 0 1px var(--primary), var(--shadow-sm);
 }
 .plan-pick-foto {
-  display: block; width: 100%; aspect-ratio: 16 / 8;
+  display: block; width: 100%; aspect-ratio: 3 / 2;
   flex: none; overflow: hidden; /* zie .doen-foto: houdt alle foto's op één lijn */
   background: var(--panel-soft); border-bottom: 1px solid var(--border);
 }
@@ -1239,7 +1239,7 @@ body.plan-open { overflow: hidden; }
 }
 .plan-result-head { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
 .plan-result-foto {
-  width: 74px; height: 54px; flex: none; border-radius: 9px; overflow: hidden;
+  width: 98px; height: 70px; flex: none; border-radius: 9px; overflow: hidden;
   background: var(--panel-soft); border: 1px solid var(--border); display: block;
 }
 .plan-result-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1258,11 +1258,33 @@ body.plan-open { overflow: hidden; }
   color: var(--accent-text); background: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
+.plan-aantal-chip small {
+  display: block; font-size: .66rem; font-weight: 600;
+  color: var(--muted); text-align: center;
+}
+
+/* Downloadknop in de tabel-toolbar + het menu in de popover. */
+.btn-download { display: inline-flex; align-items: center; gap: 7px; }
+.btn-download svg { flex: none; }
+.download-menu { display: flex; flex-direction: column; gap: 2px; min-width: 240px; }
+.download-item {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 8px 10px; border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--fg); font: inherit; font-weight: 650;
+  font-size: .89rem; text-align: left; text-decoration: none; cursor: pointer;
+}
+.download-item span { font-weight: 500; font-size: .76rem; color: var(--muted); }
+.download-item:hover:not(:disabled) { background: var(--panel-soft); color: var(--primary); }
+.download-item:disabled { opacity: .5; cursor: not-allowed; }
+.download-hint {
+  margin: 8px 2px 0; padding-top: 8px; border-top: 1px solid var(--border);
+  font-size: .74rem; color: var(--muted); line-height: 1.45; max-width: 250px;
+}
 
 /* Soorttegels in het resultaat: klik om een soort uit het plan te laten. */
 .plan-soorten {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  gap: 8px; margin: 11px 0 2px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 9px; margin: 11px 0 2px;
 }
 .plan-soort {
   position: relative; display: flex; flex-direction: column; gap: 4px;
@@ -1284,17 +1306,40 @@ body.plan-open { overflow: hidden; }
 .plan-soort-foto img {
   grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; display: block;
 }
-.plan-soort-naam { font-size: .73rem; font-weight: 600; line-height: 1.25; }
+.plan-soort-naam { font-size: .75rem; font-weight: 600; line-height: 1.25; }
 .plan-soort-latijn { font-size: .67rem; font-style: italic; color: var(--muted); line-height: 1.2; min-height: .8em; }
-.plan-soort-aantal { font-size: .79rem; font-weight: 750; color: var(--primary); }
+.plan-soort-aantal {
+  display: flex; align-items: center; gap: 6px;
+  font-size: .82rem; font-weight: 750; color: var(--primary);
+}
+.plan-soort-aantal.is-uit { font-weight: 600; color: var(--muted); font-size: .72rem; }
+/* Plus- en minknopjes: handmatig fijnslijpen per soort. */
+.plan-stap-knop {
+  width: 21px; height: 21px; flex: none;
+  display: grid; place-items: center;
+  border: 1px solid var(--border-strong); border-radius: 6px;
+  background: var(--panel-soft); color: var(--fg);
+  font-size: .95rem; font-weight: 700; line-height: 1; cursor: pointer;
+}
+.plan-stap-knop:hover { border-color: var(--primary); color: var(--primary); }
 .plan-soort-check {
   position: absolute; top: 6px; right: 6px; width: 15px; height: 15px;
   accent-color: var(--primary);
 }
-/* Vormen die je met één soort aanplant (knotbomen, laan, leiboom …):
-   de tegels gedragen zich als keuzerondjes. */
-.plan-soort-radio.uit { opacity: .55; }
-.plan-soort-radio.uit:hover { opacity: .85; }
+/* Hoofdsoort van een aanvullend gemengde vorm (elzensingel): altijd aan. */
+.plan-soort.is-hoofd { border-color: var(--primary); cursor: default; }
+.plan-soort-hoofd {
+  position: absolute; top: 6px; right: 6px; z-index: 1;
+  font-size: .62rem; font-weight: 750; letter-spacing: .04em;
+  text-transform: uppercase; color: #fff; background: var(--primary);
+  border-radius: 999px; padding: 2px 7px;
+}
+/* Herstelknopje achter de hint: terug naar de voorgestelde verdeling. */
+.plan-reset-knop {
+  border: 0; background: none; padding: 0; margin-left: 4px;
+  font: inherit; font-size: .83rem; font-weight: 650;
+  color: var(--primary); text-decoration: underline; cursor: pointer;
+}
 .plan-soortkeuze {
   margin: 10px 0 0; padding: 8px 11px;
   font-size: .82rem; line-height: 1.5; color: var(--fg);

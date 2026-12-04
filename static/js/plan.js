@@ -107,6 +107,21 @@ export function initPlan() {
   });
   body?.addEventListener('click', (ev) => {
     const doel = /** @type {Element} */ (ev.target);
+
+    // Plus/min op een soorttegel (stap 2).
+    const stapKnop = doel.closest?.('[data-plan-stap]');
+    if (stapKnop) {
+      ev.preventDefault();
+      bijSoortStap(stapKnop);
+      return;
+    }
+    // Herstelknopje: terug naar de standaardverdeling van deze vorm.
+    const resetKnop = doel.closest?.('[data-plan-reset]');
+    if (resetKnop) {
+      herstelVerdeling(resetKnop.getAttribute('data-plan-reset') || '');
+      return;
+    }
+
     // De hele fotokaart klikt aan/uit. Kliks binnen een label (naam, vinkje)
     // toggelt de browser zelf al — die hier nóg eens omzetten zou de klik
     // per saldo tenietdoen. Invoerveld en knoppen blijven ook buiten schot.
@@ -407,16 +422,31 @@ function soortTegelHtml(vorm, s) {
   const slug = soortSlug(s.naam);
   const nederlands = s.naam.replace(/\s*\([^)]*\)\s*$/, '');
   const initialen = nederlands.split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase();
-  const uitLabel = 'klik om mee te planten';
+  const hoofd = isHoofdsoort(vorm, s.naam);
+  const uitLabel = vorm.menging === 'aanvullend' && vorm.soortkeuze === 'een'
+    ? 'klik voor bijmenging' : 'klik om mee te planten';
+
+  const aantalHtml = s.actief
+    ? `<span class="plan-soort-aantal">
+         <button type="button" class="plan-stap-knop" data-plan-stap="-1"
+                 aria-label="Eén minder">−</button>
+         <strong>${s.aantal} ×</strong>
+         <button type="button" class="plan-stap-knop" data-plan-stap="1"
+                 aria-label="Eén meer">+</button>
+       </span>`
+    : `<span class="plan-soort-aantal is-uit">${esc(uitLabel)}</span>`;
+
   return `
-    <label class="plan-soort${s.actief ? '' : ' uit'}"
+    <label class="plan-soort${s.actief ? '' : ' uit'}${hoofd ? ' is-hoofd' : ''}"
            data-vorm="${esc(vorm.id)}" data-soort="${esc(s.naam)}">
-      <input type="checkbox" class="plan-soort-check" data-plan-soort
-             ${s.actief ? 'checked' : ''}>
+      ${hoofd
+        ? '<span class="plan-soort-hoofd">hoofdsoort</span>'
+        : `<input type="checkbox" class="plan-soort-check" data-plan-soort
+             ${s.actief ? 'checked' : ''}>`}
       <span class="plan-soort-foto" data-ini="${esc(initialen)}"><img
         src="/static/assets/soorten/${esc(slug)}.jpg" alt="" loading="lazy"
         onerror="this.remove()"></span>
-      <span class="plan-soort-aantal">${s.actief ? `${s.aantal} ×` : uitLabel}</span>
+      ${aantalHtml}
       <span class="plan-soort-naam">${esc(nederlands)}</span>
       <span class="plan-soort-latijn">${esc(latijn !== s.naam ? latijn : '')}</span>
     </label>`;
@@ -449,13 +479,33 @@ function renderResultaat() {
       aantalChip = actiefTotaal
         ? `<span class="plan-aantal-chip">${actiefTotaal} planten</span>`
         : '<span class="plan-aantal-chip is-leeg">geen soorten aan</span>';
-      const hint = v.soortkeuze === 'een'
-        ? 'Traditiegetrouw stellen we hier één soort voor; andere soorten aanzetten of wisselen mag gewoon.'
-        : 'Klik een soort aan of uit; de aantallen verdelen zich opnieuw over de rest.';
+
+      // Wijkt de verdeling af van wat de server voorstelde, dan is er een
+      // herstelknopje en staat het rekenadvies erbij.
+      const server = new Map((Array.isArray(v.soorten) ? v.soorten : [])
+        .map((s) => [text(s.soort), Number(s.aantal) || 0]));
+      const afwijkend = soorten.some((s) => (server.get(s.naam) || 0) !== s.aantal);
+
+      const aanvullend = v.soortkeuze === 'een' && v.menging === 'aanvullend';
+      const hoofdnaam = aanvullend && Array.isArray(v.alle_soorten) && v.alle_soorten[0]
+        ? text(v.alle_soorten[0]).replace(/\s*\([^)]*\)\s*$/, '').toLowerCase() : '';
+      const hint = aanvullend
+        ? `De ${hoofdnaam || 'hoofdsoort'} blijft de rij zelf; soorten die je aanzet komen er als bijmenging of ondergroei bíj en vervangen de hoofdsoort niet. Stel aantallen bij met − en +.`
+        : v.soortkeuze === 'een'
+          ? 'Traditiegetrouw stellen we één soort voor; zet je er meer aan, dan wisselen ze elkaar af in de rij. Stel aantallen bij met − en +.'
+          : 'Klik soorten aan of uit; de aantallen verdelen zich opnieuw over de rest. Stel ze bij met − en +.';
+
       soortenHtml = `
         ${text(v.soortkeuze_toelichting) ? `<p class="plan-soortkeuze">${esc(text(v.soortkeuze_toelichting))}</p>` : ''}
         <div class="plan-soorten">${soorten.map((s) => soortTegelHtml(v, s)).join('')}</div>
-        <p class="plan-note">${esc(hint)}</p>`;
+        <p class="plan-note">${esc(hint)}${afwijkend
+          ? ` <button type="button" class="plan-reset-knop" data-plan-reset="${esc(v.id)}">herstel verdeling</button>`
+          : ''}</p>`;
+
+      if (afwijkend && actiefTotaal !== Number(v.aantal_planten)) {
+        aantalChip = `<span class="plan-aantal-chip">${actiefTotaal} planten
+          <small>advies: ${Number(v.aantal_planten)}</small></span>`;
+      }
     } else {
       aantalChip = '<span class="plan-aantal-chip is-advies">aanlegadvies</span>';
       if (text(v.soortkeuze_toelichting)) {
@@ -546,6 +596,13 @@ function renderResultaat() {
   // chips in de kaartkoppen zijn al geschilderd met dezelfde telling.
 }
 
+/** Is deze soort de hoofdsoort van een aanvullend gemengde vorm (elzensingel)? */
+function isHoofdsoort(vorm, soort) {
+  if (!vorm || vorm.soortkeuze !== 'een' || vorm.menging !== 'aanvullend') return false;
+  const alle = Array.isArray(vorm.alle_soorten) ? vorm.alle_soorten.map(text) : [];
+  return alle.length > 0 && alle[0] === soort;
+}
+
 function bijSoortToggle(doel) {
   const tegel = doel.closest('.plan-soort');
   const vormId = tegel?.getAttribute('data-vorm') || '';
@@ -556,12 +613,24 @@ function bijSoortToggle(doel) {
   if (!vorm || !aantallen) return;
 
   const aan = /** @type {HTMLInputElement} */ (doel).checked;
-  if (handmatig.has(vormId)) {
+  const advies = Number(vorm.aantal_planten) || 0;
+
+  if (isHoofdsoort(vorm, soort)) {
+    // De hoofdsoort ís het element (zonder els geen elzensingel): altijd aan.
+    /** @type {HTMLInputElement} */ (doel).checked = true;
+    if ((aantallen.get(soort) || 0) < 1) aantallen.set(soort, advies || 1);
+    renderResultaat();
+    return;
+  }
+
+  if (vorm.menging === 'aanvullend' && vorm.soortkeuze === 'een') {
+    // Bijmenging komt bóven op de hoofdsoort en verdringt die niet.
+    aantallen.set(soort, aan ? Math.max(1, Math.round(advies / 10)) : 0);
+  } else if (handmatig.has(vormId)) {
     // Handmatige modus: raak de andere aantallen niet aan.
     if (aan) {
       const actieven = [...aantallen.values()].filter((n) => n > 0).length;
-      aantallen.set(soort, Math.max(1,
-        Math.round((Number(vorm.aantal_planten) || 1) / (actieven + 1))));
+      aantallen.set(soort, Math.max(1, Math.round((advies || 1) / (actieven + 1))));
     } else {
       aantallen.set(soort, 0);
     }
@@ -570,9 +639,39 @@ function bijSoortToggle(doel) {
     if (aan) aantallen.set(soort, 1);
     else aantallen.set(soort, 0);
     const actief = [...aantallen.entries()].filter(([, n]) => n > 0).map(([n]) => n);
-    const nieuw = verdeel(Number(vorm.aantal_planten) || 0, actief);
+    const nieuw = verdeel(advies, actief);
     for (const naam of aantallen.keys()) aantallen.set(naam, nieuw.get(naam) || 0);
   }
+  renderResultaat();
+}
+
+/** Plus- of minknopje op een soorttegel: stel het aantal met de hand bij. */
+function bijSoortStap(knop) {
+  const tegel = knop.closest('.plan-soort');
+  const vormId = tegel?.getAttribute('data-vorm') || '';
+  const soort = tegel?.getAttribute('data-soort') || '';
+  const delta = Number(knop.getAttribute('data-plan-stap')) || 0;
+  const vorm = (laatstePlan?.vormen || []).find((v) => v.id === vormId);
+  const aantallen = soortAantal.get(vormId);
+  if (!vorm || !aantallen || !delta) return;
+
+  const minimum = isHoofdsoort(vorm, soort) ? 1 : 0;
+  const nieuw = Math.max(minimum, (aantallen.get(soort) || 0) + delta);
+  aantallen.set(soort, nieuw);
+  // Vanaf nu niet meer automatisch herverdelen voor deze vorm.
+  if (vorm.menging !== 'aanvullend') handmatig.add(vormId);
+  renderResultaat();
+}
+
+/** Herstelknopje: terug naar de verdeling zoals de server die voorstelde. */
+function herstelVerdeling(vormId) {
+  const vorm = (laatstePlan?.vormen || []).find((v) => v.id === vormId);
+  const aantallen = soortAantal.get(vormId);
+  if (!vorm || !aantallen) return;
+  const server = new Map((Array.isArray(vorm.soorten) ? vorm.soorten : [])
+    .map((s) => [text(s.soort), Number(s.aantal) || 0]));
+  for (const naam of aantallen.keys()) aantallen.set(naam, server.get(naam) || 0);
+  handmatig.delete(vormId);
   renderResultaat();
 }
 
@@ -634,7 +733,9 @@ function bouwPlanTekst() {
       const soorten = actueleSoorten(v).filter((s) => s.actief && s.aantal > 0);
       const som = soorten.reduce((acc, s) => acc + s.aantal, 0);
       totaal += som;
-      regels.push(`**Benodigde planten:** ${som}`, '');
+      const advies = som !== Number(v.aantal_planten)
+        ? ` (advies: ${Number(v.aantal_planten)})` : '';
+      regels.push(`**Benodigde planten:** ${som}${advies}`, '');
       for (const s of soorten) {
         regels.push(`- ${s.naam}: ${s.aantal}`);
         besteld.set(s.naam, (besteld.get(s.naam) || 0) + s.aantal);

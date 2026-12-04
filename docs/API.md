@@ -121,10 +121,20 @@ De beplantingsplan-maker: van "dit past hier" naar "dit ga ik aanleggen".
   onderhoud-regel uit maatregelen.yaml als terugval.
 - Optioneel, herhaalbaar: `kies=<vorm-id>:<soortslug>[,<soortslug>…]` — beperk
   de soorten van een vorm (slug = Latijnse naam, kleine letters en
-  koppeltekens, bv. `kies=knotbomen:salix-alba`). Bij `soortkeuze: een` telt
-  alleen de eerste slug. Mixpercentages uit de rekenregels gelden alleen bij
-  de volledige voorbeeldset; met een keuze wordt gelijk verdeeld
-  (grootste-restmethode, identiek aan de webplanner).
+  koppeltekens, bv. `kies=knotbomen:salix-alba`). Met `=<aantal>` per slug
+  (bv. `kies=elzensingel:alnus-glutinosa=100,prunus-padus=8`) neemt de
+  server de aantallen van de gebruiker letterlijk over — de planner stuurt
+  dat zo door, zodat rapport en scherm identiek rekenen; `totaal_planten` en
+  `bestellijst` volgen dan de werkelijke aantallen en de weergave meldt
+  "(advies: N)" bij afwijking. Zonder aantallen wordt gelijk verdeeld
+  (grootste-restmethode); mixpercentages uit de rekenregels gelden alleen
+  bij de volledige voorbeeldset.
+- Per vorm additief veld `menging` (alleen zinvol bij `soortkeuze: een`):
+  `vervangend` = extra soorten wisselen elkaar af op de plantplekken
+  (knotbomenrij, laan, heg — het totaal blijft het rekenaantal);
+  `aanvullend` = de hoofdsoort blijft de rij zelf en houdt het volledige
+  rekenaantal, extra soorten zijn bijmenging of ondergroei die erbíj komt
+  (elzensingel: de hoofdsoort doet altijd mee en is niet uit te zetten).
 - Rekenregels: `content/plan_regels.yaml`, per vorm geverifieerd (LEU
   Landschapswijzer, SLG-informatiebladen, Landschapsbeheer Groningen,
   Landschap Overijssel). Vormen zonder onderbouwde aantallen (poel, griend,

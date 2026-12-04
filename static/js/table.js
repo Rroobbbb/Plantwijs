@@ -518,12 +518,13 @@ function wireColumnButton() {
 /* ───────────────────────── popover ───────────────────────── */
 
 /**
- * Open het gedeelde popover-paneel onder een knop.
+ * Open het gedeelde popover-paneel onder een knop. Ook in gebruik door het
+ * downloadmenu in de toolbar (main.js).
  * @param {HTMLElement} anchor
  * @param {string} html
  * @param {(panel: HTMLElement) => void} wire
  */
-function openPopover(anchor, html, wire) {
+export function openPopover(anchor, html, wire) {
   const panel = qs('#popover');
   if (!panel) return;
   closePopover();
@@ -538,8 +539,13 @@ function openPopover(anchor, html, wire) {
   if (first) /** @type {HTMLElement} */ (first).focus();
 }
 
+/** Staat de popover op dit moment open onder deze knop? */
+export function popoverStaatOp(anchor) {
+  return popoverAnchor === anchor;
+}
+
 /** Sluit de popover en geef de focus terug. */
-function closePopover() {
+export function closePopover() {
   const panel = qs('#popover');
   if (!panel || panel.hidden) {
     popoverAnchor = null;

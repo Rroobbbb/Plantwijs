@@ -78,6 +78,21 @@
 > informatiebladen (SLG e.a.); scroll-bug gefixt (fantoom-overflow van o.a.
 > Leaflets zoomproxy maakte het document scrollbaar — html/body zijn nu
 > expliciet niet-scrollbaar, alles scrolt in eigen panelen).
+>
+> **U11 (5 december 2026) — mengsemantiek, fijnslijpen en downloadmenu:**
+> nieuw veld `menging` bij één-soort-vormen: `vervangend` (knotbomen, laan,
+> heg, leiboom, solitair — extra soorten wisselen elkaar af op de
+> plantplekken) of `aanvullend` (elzensingel — de els blijft de rij zelf met
+> het volledige rekenaantal, niet uitzetbaar met "hoofdsoort"-badge; extra
+> soorten zijn bijmenging/ondergroei die erbíj komt); per soorttegel
+> plus/min-knopjes voor handmatig bijstellen, met "herstel verdeling" en
+> "(advies: N)" bij afwijking; `kies=` accepteert aantallen
+> (`slug=aantal`) zodat PDF en scherm exact gelijk rekenen; de aparte sectie
+> "Meenemen" is vervangen door een compact downloadknopje naast "Kolommen"
+> (uitklapmenu: CSV, Excel, PDF-/erfadvies-rapport); foto's groter (3:2 in
+> de planner, 16:9 op de advieskaarten, grotere soorttegels) en hard op één
+> lijn; misklik-sprong in de wizard gefixt (sr-only vinkje kreeg
+> positioneringsanker). Testsuite: 394 groen.
 > Nog open: livegang (docs/LIVEGANG.md, actie eigenaar).
 
 *3 december 2026. Aanleiding: De Landschapswijzer (Landschap Erfgoed Utrecht, maart 2021, i.o.v.

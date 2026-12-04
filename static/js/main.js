@@ -16,7 +16,7 @@ import { huidigePlanParams, initPlan, setPlanContext } from './plan.js';
 import { addSearchControl } from './search.js';
 import { initSheet } from './sheet.js';
 import { getTheme, hasThemePreference, on, setTheme, state } from './state.js';
-import { initTable, renderSpecies, showSkeleton, showTableError, updateContextHints } from './table.js';
+import { closePopover, initTable, openPopover, popoverStaatOp, renderSpecies, showSkeleton, showTableError, updateContextHints } from './table.js';
 
 /** @type {ReturnType<typeof initMap>|null} */
 let mapApi = null;
@@ -35,7 +35,7 @@ function boot() {
   initTheme();
   initPanel({ onRetry: retry });
   initTable();
-  initTakeaway();
+  initDownloadMenu();
   initPlan();
   initSplitter();
 
@@ -60,7 +60,6 @@ function boot() {
   }
 
   on('filters', () => {
-    refreshTakeaway();
     if (state.point) loadSpecies();
   });
 
@@ -205,7 +204,6 @@ async function selectPoint(lat, lon, label) {
     renderAdvies(data, state.point);
     setPlanContext(data);
     setSheetTitle(locationLabel(state.point, data));
-    refreshTakeaway();
     loadSpecies();
   } catch (err) {
     if (isAbortError(err) || geoController !== controller) return;
@@ -260,34 +258,62 @@ function abortAll() {
   speciesController = null;
 }
 
-/* ───────────────────────── meenemen (export) ───────────────────────── */
+/* ───────────────────────── downloadmenu (export) ───────────────────────── */
 
-/** Koppel de export- en rapportknoppen. */
-function initTakeaway() {
-  refreshTakeaway();
+/** Het downloadknopje in de tabel-toolbar: CSV, Excel en het PDF-rapport. */
+function initDownloadMenu() {
   checkPdfAvailability();
 
-  qs('#btnPdf')?.addEventListener('click', () => {
-    const url = pdfUrl();
-    if (!url) {
-      toast('Kies eerst een plek op de kaart; het rapport gaat over die plek.');
+  const btn = qs('#btnDownload');
+  btn?.addEventListener('click', () => {
+    if (popoverStaatOp(btn)) {
+      closePopover();
       return;
     }
-    if (state.pdfAvailable !== true) {
-      toast('Het PDF-rapport is op deze server niet beschikbaar. Gebruik zolang CSV of Excel.');
-      return;
-    }
-    startDownload(url);
-  });
-}
+    if (state.pdfAvailable === null) checkPdfAvailability();
 
-/** Zet de download-links op de huidige filters en plek. */
-function refreshTakeaway() {
-  const params = buildSpeciesQuery(state.filters, state.context);
-  const csv = qs('#btnCsv');
-  const xlsx = qs('#btnXlsx');
-  if (csv) csv.setAttribute('href', `/export/csv?${params}`);
-  if (xlsx) xlsx.setAttribute('href', `/export/xlsx?${params}`);
+    const params = buildSpeciesQuery(state.filters, state.context);
+    const metPlan = !!huidigePlanParams();
+    const pdfLabel = metPlan ? 'Erfadvies-rapport (PDF)' : 'PDF-rapport';
+    const pdfUit = !state.point || state.pdfAvailable === false;
+    const pdfTitel = !state.point
+      ? 'Kies eerst een plek op de kaart; het rapport gaat over die plek.'
+      : state.pdfAvailable === false
+        ? 'Het PDF-rapport is op deze server niet beschikbaar.'
+        : 'Kaartgegevens, landschapsverhaal, beplantingsplan en soortenlijst in één document.';
+
+    openPopover(
+      btn,
+      '<h3>Downloaden</h3>' +
+        '<div class="download-menu">' +
+        `<a class="download-item" href="/export/csv?${params}" download>` +
+        'CSV-bestand <span>de soortenlijst, voor spreadsheets</span></a>' +
+        `<a class="download-item" href="/export/xlsx?${params}" download>` +
+        'Excel-bestand <span>de soortenlijst, opgemaakt</span></a>' +
+        `<button type="button" class="download-item" data-act="pdf" ${pdfUit ? 'disabled' : ''} title="${esc(pdfTitel)}">` +
+        `${esc(pdfLabel)} <span>${esc(pdfTitel)}</span></button>` +
+        '</div>' +
+        '<p class="download-hint">Je downloadt de soorten zoals de tabel nu gefilterd staat.</p>',
+      (panel) => {
+        panel.addEventListener('click', (ev) => {
+          const doel = /** @type {Element} */ (ev.target);
+          if (doel.closest('a.download-item')) {
+            closePopover();
+            return;
+          }
+          if (doel.closest('[data-act="pdf"]')) {
+            const url = pdfUrl();
+            if (!url) {
+              toast('Kies eerst een plek op de kaart; het rapport gaat over die plek.');
+              return;
+            }
+            closePopover();
+            startDownload(url);
+          }
+        });
+      },
+    );
+  });
 }
 
 /**
@@ -308,33 +334,19 @@ function pdfUrl() {
 
 /**
  * Eén keer per sessie bij /api/health opvragen of de server een PDF-rapport
- * kan bouwen. Geen probe-request op /advies/pdf meer: die leverde bij een
- * server zonder rapportmodule een foutmelding in de console op.
+ * kan bouwen; het downloadmenu leest de uitkomst bij het openen. Geen
+ * probe-request op /advies/pdf: die leverde bij een server zonder
+ * rapportmodule een foutmelding in de console op.
  */
 async function checkPdfAvailability() {
-  if (state.pdfAvailable !== null) {
-    paintPdfButton();
-    return;
-  }
+  if (state.pdfAvailable !== null) return;
   try {
     const health = await getHealth();
     state.pdfAvailable = health?.pdf_beschikbaar === true;
   } catch (err) {
-    // Netwerkhapering: niet onthouden, de knop blijft uit tot het wél lukt.
+    // Netwerkhapering: niet onthouden; de volgende menu-opening probeert opnieuw.
     state.pdfAvailable = null;
   }
-  paintPdfButton();
-}
-
-/** Zet de PDF-knop aan of uit. */
-function paintPdfButton() {
-  const btn = /** @type {HTMLButtonElement|null} */ (qs('#btnPdf'));
-  const note = qs('#pdfNote');
-  if (!btn) return;
-  const available = state.pdfAvailable === true;
-  btn.disabled = !available;
-  btn.title = available ? 'Download het rapport als PDF' : 'Rapport binnenkort beschikbaar';
-  if (note) note.hidden = available;
 }
 
 /**

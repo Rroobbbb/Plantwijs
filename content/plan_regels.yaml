@@ -26,6 +26,14 @@
 #   aangeplant (de gebruiker kiest er één; de eerste voorbeeldsoort uit
 #   content/maatregelen.yaml is de standaard); "mix" = menging is de bedoeling
 #   of gangbaar. Ook ingevuld bij advies_only-vormen, als uitleg.
+# - `menging` (alleen bij soortkeuze "een"): wat er gebeurt als de gebruiker
+#   tóch meer soorten kiest. "vervangend" = de soorten wisselen elkaar af op
+#   dezelfde plantplekken in de rij (knotbomen, laan, heg: het totaal blijft
+#   het rekenaantal). "aanvullend" = de hoofdsoort blijft de rij zelf en
+#   houdt het volledige rekenaantal; extra soorten zijn bijmenging of
+#   ondergroei die erbíj komt (elzensingel: de els bepaalt het karakter,
+#   andere soorten horen er hooguit als bijsoort — SLG, Landschap
+#   Overijssel).
 # - `soortkeuze_toelichting`: verplicht bij "een", gewenst bij opvallende
 #   mix-gevallen; alleen wat de bronnen zeggen.
 # - `aanleg_stappen`: 3 tot 7 concrete stappen; de regel `aanleg` blijft de
@@ -297,6 +305,7 @@ vormen:
       meidoornhagen in Zuid-Limburg en Zeeland, haagbeuk en beuk in de duin- en
       bollenstreek; soorten afstemmen op groeisnelheid)
     soortkeuze: een
+    menging: vervangend
     soortkeuze_toelichting: >-
       Een knip- of scheerheg mag uit één soort of uit een mengsel bestaan (SLG,
       RCE), maar de traditionele voorbeelden zijn hagen van één soort, zoals de
@@ -438,6 +447,7 @@ vormen:
       verharden onder de kroon); LEU p. 10 (vormsnoei eerste 5 jaar, daarna
       eens per 10 jaar)
     soortkeuze: een
+    menging: vervangend
     soortkeuze_toelichting: >-
       Een solitaire boom is één markante, vrijstaande boom, dus je kiest één
       soort die past bij de plek en de ruimte. Op boerenerven was de grootste
@@ -689,6 +699,7 @@ vormen:
       https://www.landschaperfgoedutrecht.nl/media/6093/help-de-wilde-bij-knotbomen.pdf
       (gefaseerd knotten, niet de hele rij tegelijk)
     soortkeuze: een
+    menging: vervangend
     soortkeuze_toelichting: >-
       Plant per rij één soort, afgestemd op de grond: op natte grond vooral
       wilg (en els), op drogere gronden zoals essen en kampen ook eik, terwijl
@@ -825,6 +836,7 @@ vormen:
       hoofdstuk Elzensingel (instandhouding vraagt hakhoutbeheer; cyclus tot 25
       jaar afhankelijk van de vruchtbaarheid van de bodem)
     soortkeuze: een
+    menging: aanvullend
     soortkeuze_toelichting: >-
       Een elzensingel is een rij zwarte elzen: die soort bepaalt het karakter en
       wordt als enkele rij aangeplant (SLG, Landschap Overijssel; LEU noemt
@@ -1315,6 +1327,7 @@ vormen:
       vaak te laag; vormen vanuit een gewone boom; ook paardenkastanje, es of
       iep geschikt)
     soortkeuze: een
+    menging: vervangend
     soortkeuze_toelichting: >-
       Leibomen staan als paar of als rij voor de gevel, bij voorkeur
       symmetrisch; van oudsher zijn het vooral lindes (de leilinde), soms

@@ -89,6 +89,11 @@ def _lees_regels(path: str) -> Dict[str, dict]:
         # de eerste voorbeeldsoort is de standaard); "mix" = mengen is juist
         # de bedoeling. Inhoudelijk bepaald per vorm in plan_regels.yaml.
         soortkeuze = _tekst(r.get("soortkeuze")).lower()
+        # Alleen betekenis bij soortkeuze "een": wisselen extra soorten elkaar
+        # af op de plantplekken ("vervangend", zoals een knotbomenrij) of
+        # komt bijmenging bóven op de hoofdsoort ("aanvullend", zoals de
+        # elzensingel — de els blijft de rij zelf).
+        menging = _tekst(r.get("menging")).lower()
         meer_lezen = [
             {"titel": _tekst(l.get("titel")), "url": _tekst(l.get("url"))}
             for l in (r.get("meer_lezen") or [])
@@ -109,6 +114,7 @@ def _lees_regels(path: str) -> Dict[str, dict]:
             "mix": {_tekst(k): _getal(v) for k, v in (mix or {}).items()
                     if _tekst(k) and _getal(v)},
             "soortkeuze": soortkeuze if soortkeuze in ("een", "mix") else "mix",
+            "menging": menging if menging in ("vervangend", "aanvullend") else "vervangend",
             "soortkeuze_toelichting": _tekst(r.get("soortkeuze_toelichting")),
             "aanleg_stappen": [_tekst(s) for s in (r.get("aanleg_stappen") or [])
                                if _tekst(s)],
@@ -221,6 +227,11 @@ def _actieve_soorten(vorm: dict, r: dict,
         gekozen = {s for s, _a in keuze if s}
         actief = [s for s in alle if soort_slug(s) in gekozen]
         if actief:
+            # Bij aanvullende menging (elzensingel) blijft de hoofdsoort
+            # altijd meedoen: zonder els is het geen elzensingel.
+            if (r.get("soortkeuze") == "een" and r.get("menging") == "aanvullend"
+                    and alle[0] not in actief):
+                actief.insert(0, alle[0])
             return actief
     return alle[:1] if r.get("soortkeuze") == "een" else alle
 
@@ -319,6 +330,13 @@ def bereken(items: Sequence[Tuple[str, float]],
         actief = _actieve_soorten(vorm, r, keuze)
         # Eigen aantallen van de gebruiker winnen; anders verdelen we zelf.
         verdeling = None if aantal is None else _handmatige_aantallen(actief, keuze)
+        if (verdeling is None and aantal is not None and len(actief) > 1
+                and r.get("soortkeuze") == "een" and r.get("menging") == "aanvullend"):
+            # Aanvullende menging zonder eigen aantallen: de hoofdsoort houdt
+            # het volledige rekenaantal (de rij zelf); elke bijsoort start
+            # minimaal met 1 en is met `kies=…slug=aantal` op maat te zetten.
+            verdeling = ([{"soort": actief[0], "aantal": int(aantal)}]
+                         + [{"soort": s, "aantal": 1} for s in actief[1:]])
         if verdeling is None:
             verdeling = _soortverdeling(actief, r, aantal,
                                         volledige_set=len(actief) == len(alle_soorten))
@@ -342,6 +360,7 @@ def bereken(items: Sequence[Tuple[str, float]],
             "soorten": verdeling,
             "alle_soorten": alle_soorten,
             "soortkeuze": r["soortkeuze"],
+            "menging": r["menging"],
             "soortkeuze_toelichting": r["soortkeuze_toelichting"],
             "materiaal": r["materiaal"],
             "plantperiode": r["plantperiode"],

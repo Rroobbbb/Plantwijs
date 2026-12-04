@@ -284,3 +284,45 @@ def test_echte_plan_regels_geldig():
             assert p["vormen"] and p["vormen"][0]["aantal_planten"], o["id"]
     finally:
         plan_service.reload_cache()
+
+
+def test_elzensingel_bijmenging_vervangt_de_els_niet():
+    """Aanvullende menging (echte YAML): de els blijft de rij zelf.
+
+    Bijsoorten komen er bóven op (ondergroei/bijmenging) en delen niet de
+    plantplekken van de hoofdsoort — anders dan bij een knotbomenrij, waar
+    soorten elkaar afwisselen op dezelfde plekken.
+    """
+    plan_service.reload_cache()
+    try:
+        # standaard: alleen de els, één per meter
+        p = plan_service.bereken([("elzensingel", 100)])
+        v = p["vormen"][0]
+        assert v["menging"] == "aanvullend"
+        assert [s["soort"] for s in v["soorten"]] == ["Zwarte els (Alnus glutinosa)"]
+        assert v["soorten"][0]["aantal"] == 100
+
+        # bijmenging gekozen: els houdt 100, de bijsoort komt erbij
+        keuzes = plan_service.parse_keuzes(["elzensingel:prunus-padus"])
+        p2 = plan_service.bereken([("elzensingel", 100)], keuzes=keuzes)
+        per = {s["soort"]: s["aantal"] for s in p2["vormen"][0]["soorten"]}
+        assert per["Zwarte els (Alnus glutinosa)"] == 100
+        assert per["Vogelkers (Prunus padus)"] >= 1
+        assert p2["totaal_planten"] > 100
+
+        # eigen aantallen winnen; de hoofdsoort doet altijd mee
+        keuzes3 = plan_service.parse_keuzes(
+            ["elzensingel:alnus-glutinosa=100,prunus-padus=8"])
+        p3 = plan_service.bereken([("elzensingel", 100)], keuzes=keuzes3)
+        per3 = {s["soort"]: s["aantal"] for s in p3["vormen"][0]["soorten"]}
+        assert per3 == {"Zwarte els (Alnus glutinosa)": 100,
+                        "Vogelkers (Prunus padus)": 8}
+        assert p3["totaal_planten"] == 108
+
+        # knotbomen blijft vervangend: soorten delen de plekken
+        p4 = plan_service.bereken(
+            [("knotbomen", 300)],
+            keuzes=plan_service.parse_keuzes(["knotbomen:salix-alba,alnus-glutinosa"]))
+        assert sum(s["aantal"] for s in p4["vormen"][0]["soorten"]) == 50
+    finally:
+        plan_service.reload_cache()
