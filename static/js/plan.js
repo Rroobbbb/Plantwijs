@@ -21,7 +21,9 @@ let opties = null; // cache van /api/plan/vormen
 let keuze = new Map(); // vorm-id → {aan:boolean, waarde:string} zolang de modal leeft
 let laatsteParams = null; // URLSearchParams van het laatste berekende plan
 let laatstePlan = null; // JSON-antwoord van /api/plan
-let uitgezet = new Map(); // vorm-id → Set(soortnaam) die de gebruiker uitzette
+// vorm-id → Set(actieve soortnamen). Vormen met soortkeuze "een" (knotbomen,
+// laan, leiboom …) gedragen zich als keuzerondje: precies één soort actief.
+let soortKeuze = new Map();
 
 /**
  * Onthoud het advies van de huidige plek en toon/verberg de plan-knop.
@@ -32,7 +34,7 @@ export function setPlanContext(data) {
   keuze = new Map();
   laatsteParams = null;
   laatstePlan = null;
-  uitgezet = new Map();
+  soortKeuze = new Map();
   const bar = qs('#planBar');
   if (bar) {
     const heeftVormen = !!(context && Array.isArray(context.aanbevolen_beplanting)
@@ -42,12 +44,39 @@ export function setPlanContext(data) {
 }
 
 /**
- * De vorm-parameters van het laatste berekende plan, voor het
- * erfadvies-rapport (PDF). Null zolang er geen plan is berekend.
+ * De vorm- en kies-parameters van het laatste berekende plan, voor het
+ * erfadvies-rapport (PDF). Null zolang er geen plan is berekend. De
+ * kies-parameters zorgen dat het rapport dezelfde soorten rekent als het
+ * scherm (bijvoorbeeld alleen schietwilg voor de knotbomenrij).
  * @returns {URLSearchParams|null}
  */
 export function huidigePlanParams() {
-  return laatsteParams ? new URLSearchParams(laatsteParams) : null;
+  if (!laatsteParams) return null;
+  const params = new URLSearchParams(laatsteParams);
+  for (const kies of kiesParams()) params.append('kies', kies);
+  return params;
+}
+
+/** Slug van een soortnaam: de Latijnse naam tussen haakjes (zelfde regel als de server). */
+function soortSlug(naam) {
+  const latijn = (String(naam).match(/\(([^)]+)\)\s*$/) || [])[1] || String(naam);
+  return latijn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/** `kies=<vorm>:<slug>,…`-waarden voor vormen waar de keuze afwijkt van de standaard. */
+function kiesParams() {
+  const uit = [];
+  for (const v of laatstePlan?.vormen || []) {
+    const alle = Array.isArray(v.alle_soorten) ? v.alle_soorten.map(text).filter(Boolean) : [];
+    if (!alle.length || !v.aantal_planten) continue;
+    const actief = soortKeuze.get(v.id);
+    if (!actief) continue;
+    const standaard = v.soortkeuze === 'een' ? [alle[0]] : alle;
+    const zelfde = actief.size === standaard.length && standaard.every((n) => actief.has(n));
+    if (zelfde || !actief.size) continue;
+    uit.push(`${v.id}:${alle.filter((n) => actief.has(n)).map(soortSlug).join(',')}`);
+  }
+  return uit;
 }
 
 export function initPlan() {
@@ -316,7 +345,12 @@ async function berekenPlan() {
   }
   laatsteParams = params;
   laatstePlan = plan;
-  uitgezet = new Map();
+  // Actieve soorten per vorm: wat de server in de verdeling zette (bij
+  // soortkeuze "een" is dat alleen de gangbaarste soort).
+  soortKeuze = new Map((plan.vormen || []).map((v) => [
+    v.id,
+    new Set((Array.isArray(v.soorten) ? v.soorten : []).map((s) => text(s.soort)).filter(Boolean)),
+  ]));
   renderResultaat();
 }
 
@@ -335,32 +369,50 @@ function verdeel(totaal, namen) {
   return uit;
 }
 
-/** De soorten van een vorm met actuele aantallen, rekening houdend met uitgezette soorten. */
+/** De soorten van een vorm met actuele aantallen, volgens de soortkeuze.
+
+ * Zolang de keuze gelijk is aan wat de server rekende, gelden de
+ * server-aantallen (die kunnen een bron-gedekte mixverhouding volgen);
+ * zodra de gebruiker wisselt of weglaat, verdelen we gelijk (grootste rest),
+ * precies zoals de server dat bij een `kies`-parameter ook doet.
+ */
 function actueleSoorten(v) {
-  const alle = (Array.isArray(v.soorten) ? v.soorten : [])
-    .map((s) => text(s.soort)).filter(Boolean);
-  const uit = uitgezet.get(v.id) || new Set();
-  const actief = alle.filter((naam) => !uit.has(naam));
-  const aantallen = verdeel(v.aantal_planten || 0, actief);
+  const serverVerdeling = new Map((Array.isArray(v.soorten) ? v.soorten : [])
+    .map((s) => [text(s.soort), Number(s.aantal) || 0]));
+  const alle = (Array.isArray(v.alle_soorten) && v.alle_soorten.length
+    ? v.alle_soorten.map(text) : [...serverVerdeling.keys()]).filter(Boolean);
+  const actiefSet = soortKeuze.get(v.id) || new Set(serverVerdeling.keys());
+  const actief = alle.filter((naam) => actiefSet.has(naam));
+
+  const zelfdeAlsServer = actief.length === serverVerdeling.size
+    && actief.every((naam) => serverVerdeling.has(naam));
+  const aantallen = zelfdeAlsServer
+    ? serverVerdeling
+    : verdeel(v.aantal_planten || 0, actief);
+
   return alle.map((naam) => ({
     naam,
-    actief: !uit.has(naam),
-    aantal: aantallen.get(naam) || 0,
+    actief: actiefSet.has(naam),
+    aantal: actiefSet.has(naam) ? (aantallen.get(naam) || 0) : 0,
   }));
 }
 
-function soortTegelHtml(vormId, s) {
+function soortTegelHtml(vorm, s) {
   const latijn = (s.naam.match(/\(([^)]+)\)\s*$/) || [])[1] || s.naam;
-  const slug = latijn.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = soortSlug(s.naam);
   const nederlands = s.naam.replace(/\s*\([^)]*\)\s*$/, '');
   const initialen = nederlands.split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase();
+  const radio = vorm.soortkeuze === 'een';
+  const uitLabel = radio ? 'klik om te kiezen' : 'uit het plan';
   return `
-    <label class="plan-soort${s.actief ? '' : ' uit'}" data-vorm="${esc(vormId)}" data-soort="${esc(s.naam)}">
-      <input type="checkbox" class="plan-soort-check" data-plan-soort ${s.actief ? 'checked' : ''}>
+    <label class="plan-soort${s.actief ? '' : ' uit'}${radio ? ' plan-soort-radio' : ''}"
+           data-vorm="${esc(vorm.id)}" data-soort="${esc(s.naam)}">
+      <input type="${radio ? 'radio' : 'checkbox'}" class="plan-soort-check" data-plan-soort
+             ${radio ? `name="soort-${esc(vorm.id)}"` : ''} ${s.actief ? 'checked' : ''}>
       <span class="plan-soort-foto" data-ini="${esc(initialen)}"><img
         src="/static/assets/soorten/${esc(slug)}.jpg" alt="" loading="lazy"
         onerror="this.remove()"></span>
-      <span class="plan-soort-aantal">${s.actief ? `${s.aantal} ×` : 'uit het plan'}</span>
+      <span class="plan-soort-aantal">${s.actief ? `${s.aantal} ×` : uitLabel}</span>
       <span class="plan-soort-naam">${esc(nederlands)}</span>
       <span class="plan-soort-latijn">${esc(latijn !== s.naam ? latijn : '')}</span>
     </label>`;
@@ -377,28 +429,49 @@ function renderResultaat() {
   }
 
   let totaal = 0;
+  const besteld = new Map(); // soortnaam → totaal aantal over alle vormen
   const kaarten = vormen.map((v) => {
     const hoeveelheid = `${Number(v.hoeveelheid) % 1 ? Number(v.hoeveelheid).toFixed(1) : Number(v.hoeveelheid).toFixed(0)} ${esc(text(v.eenheid_label))}`;
+    const radio = v.soortkeuze === 'een';
     let soortenHtml = '';
     let aantalChip = '';
     if (v.aantal_planten) {
       const soorten = actueleSoorten(v);
       const actiefTotaal = soorten.reduce((som, s) => som + (s.actief ? s.aantal : 0), 0);
       totaal += actiefTotaal;
+      for (const s of soorten) {
+        if (s.actief && s.aantal) besteld.set(s.naam, (besteld.get(s.naam) || 0) + s.aantal);
+      }
       aantalChip = actiefTotaal
         ? `<span class="plan-aantal-chip">${actiefTotaal} planten</span>`
         : '<span class="plan-aantal-chip is-leeg">geen soorten aan</span>';
+      const hint = radio
+        ? 'Dit element plant je met één soort; klik een andere soort om te wisselen.'
+        : 'Klik een soort aan of uit; de aantallen verdelen zich opnieuw over de rest.';
       soortenHtml = `
-        <div class="plan-soorten">${soorten.map((s) => soortTegelHtml(v.id, s)).join('')}</div>
-        <p class="plan-note">Klik een soort aan of uit; de aantallen verdelen zich opnieuw over de rest.</p>`;
+        ${text(v.soortkeuze_toelichting) ? `<p class="plan-soortkeuze">${esc(text(v.soortkeuze_toelichting))}</p>` : ''}
+        <div class="plan-soorten">${soorten.map((s) => soortTegelHtml(v, s)).join('')}</div>
+        <p class="plan-note">${esc(hint)}</p>`;
     } else {
       aantalChip = '<span class="plan-aantal-chip is-advies">aanlegadvies</span>';
+      if (text(v.soortkeuze_toelichting)) {
+        soortenHtml = `<p class="plan-soortkeuze">${esc(text(v.soortkeuze_toelichting))}</p>`;
+      }
     }
+
+    const stappen = (Array.isArray(v.aanleg_stappen) ? v.aanleg_stappen : [])
+      .map(text).filter(Boolean);
+    const aanlegHtml = stappen.length
+      ? `<div class="plan-kv">
+           <span class="plan-kv-label">Aanleg</span>
+           <ol class="plan-stappen-lijst">${stappen.map((st) => `<li>${esc(st)}</li>`).join('')}</ol>
+         </div>`
+      : '';
 
     const kvs = [
       ['Plantmateriaal', text(v.materiaal)],
       ['Wanneer planten', text(v.plantperiode)],
-      ['Aanleg', text(v.aanleg)],
+      ...(stappen.length ? [] : [['Aanleg', text(v.aanleg)]]),
       ['Beheer', text(v.beheer)],
     ].filter(([, waarde]) => waarde)
       .map(([label, waarde]) => `
@@ -406,6 +479,10 @@ function renderResultaat() {
           <span class="plan-kv-label">${esc(label)}</span>
           <span class="plan-kv-waarde">${esc(waarde)}</span>
         </div>`).join('');
+
+    const links = (Array.isArray(v.meer_lezen) ? v.meer_lezen : [])
+      .filter((l) => l && /^https:\/\//.test(text(l.url)))
+      .map((l) => `<a href="${esc(text(l.url))}" target="_blank" rel="noopener">${esc(text(l.titel) || text(l.url))}</a>`);
 
     return `
       <article class="plan-result-card">
@@ -418,10 +495,24 @@ function renderResultaat() {
           ${aantalChip}
         </header>
         ${soortenHtml}
-        ${kvs ? `<div class="plan-kvs">${kvs}</div>` : ''}
+        ${kvs || aanlegHtml ? `<div class="plan-kvs">${kvs}${aanlegHtml}</div>` : ''}
+        ${links.length ? `<p class="plan-links">Meer lezen: ${links.join(' · ')}</p>` : ''}
         ${text(v.bron) ? `<p class="plan-bron">Bron: ${esc(text(v.bron))}</p>` : ''}
       </article>`;
   }).join('');
+
+  // Bestellijst: alle soorten over alle vormen bij elkaar opgeteld.
+  const bestelRegels = [...besteld.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const bestellijstHtml = bestelRegels.length
+    ? `
+      <section class="plan-bestel">
+        <h3 class="plan-bestel-titel">Bestellijst — alles samen</h3>
+        <ul class="plan-bestel-lijst">${bestelRegels.map(([naam, n]) => `
+          <li><strong>${n} ×</strong> ${esc(naam)}</li>`).join('')}
+        </ul>
+        <p class="plan-bestel-totaal">Totaal: <strong>${totaal} planten</strong></p>
+      </section>`
+    : '';
 
   const plek = locatieKort();
   body.innerHTML = `
@@ -432,11 +523,12 @@ function renderResultaat() {
         pas hieronder je soorten aan of reken met andere maten.</p>
     </header>
     ${kaarten}
+    ${bestellijstHtml}
     <p class="plan-note">${esc(text(plan.disclaimer))}</p>
     <p class="plan-note">
       Het erfadvies-rapport (PDF) bundelt alles: jouw plek, het
-      landschapsverhaal, de wortelruimte, dit beplantingsplan en de passende
-      soortenlijst.
+      landschapsverhaal, de wortelruimte, dit beplantingsplan — met jouw
+      soortkeuze — en de passende soortenlijst.
     </p>`;
 
   setStap(2, `
@@ -455,10 +547,18 @@ function bijSoortToggle(doel) {
   const vormId = tegel?.getAttribute('data-vorm') || '';
   const soort = tegel?.getAttribute('data-soort') || '';
   if (!vormId || !soort) return;
-  const set = uitgezet.get(vormId) || new Set();
-  if (/** @type {HTMLInputElement} */ (doel).checked) set.delete(soort);
-  else set.add(soort);
-  uitgezet.set(vormId, set);
+  const vorm = (laatstePlan?.vormen || []).find((v) => v.id === vormId);
+  const set = new Set(soortKeuze.get(vormId) || []);
+  if (vorm?.soortkeuze === 'een') {
+    // Keuzerondje: er is altijd precies één soort actief.
+    set.clear();
+    set.add(soort);
+  } else if (/** @type {HTMLInputElement} */ (doel).checked) {
+    set.add(soort);
+  } else {
+    set.delete(soort);
+  }
+  soortKeuze.set(vormId, set);
   renderResultaat();
 }
 
@@ -487,11 +587,11 @@ function downloadPlan() {
 
 function openPdf() {
   const loc = context?.locatie || {};
-  if (!Number.isFinite(loc.lat) || !Number.isFinite(loc.lon) || !laatsteParams) {
+  const params = huidigePlanParams();
+  if (!Number.isFinite(loc.lat) || !Number.isFinite(loc.lon) || !params) {
     toast('Geen locatie bekend voor het rapport.');
     return;
   }
-  const params = new URLSearchParams(laatsteParams);
   params.set('lat', String(loc.lat));
   params.set('lon', String(loc.lon));
   window.open(`/advies/pdf?${params.toString()}`, '_blank', 'noopener');
@@ -510,23 +610,46 @@ function bouwPlanTekst() {
   const plan = laatstePlan || {};
   const regels = ['# Jouw beplantingsplan', ''];
   let totaal = 0;
+  const besteld = new Map();
   for (const v of plan.vormen || []) {
     const h = Number(v.hoeveelheid);
     const getal = Number.isFinite(h) ? (h % 1 ? h.toFixed(1) : h.toFixed(0)) : text(v.hoeveelheid);
     regels.push(`## ${text(v.vorm)} — ${getal} ${text(v.eenheid_label)}`, '');
+    if (text(v.soortkeuze_toelichting)) regels.push(text(v.soortkeuze_toelichting), '');
     if (v.aantal_planten) {
       const soorten = actueleSoorten(v).filter((s) => s.actief && s.aantal > 0);
       const som = soorten.reduce((acc, s) => acc + s.aantal, 0);
       totaal += som;
       regels.push(`**Benodigde planten:** ${som}`, '');
-      for (const s of soorten) regels.push(`- ${s.naam}: ${s.aantal}`);
+      for (const s of soorten) {
+        regels.push(`- ${s.naam}: ${s.aantal}`);
+        besteld.set(s.naam, (besteld.get(s.naam) || 0) + s.aantal);
+      }
       regels.push('');
     }
     if (text(v.materiaal)) regels.push(`**Plantmateriaal:** ${text(v.materiaal)}`, '');
     if (text(v.plantperiode)) regels.push(`**Wanneer planten:** ${text(v.plantperiode)}`, '');
-    if (text(v.aanleg)) regels.push(`**Aanleg:** ${text(v.aanleg)}`, '');
+    const stappen = (Array.isArray(v.aanleg_stappen) ? v.aanleg_stappen : []).map(text).filter(Boolean);
+    if (stappen.length) {
+      regels.push('**Aanleg, stap voor stap:**', '');
+      stappen.forEach((st, i) => regels.push(`${i + 1}. ${st}`));
+      regels.push('');
+    } else if (text(v.aanleg)) {
+      regels.push(`**Aanleg:** ${text(v.aanleg)}`, '');
+    }
     if (text(v.beheer)) regels.push(`**Beheer:** ${text(v.beheer)}`, '');
+    const links = (Array.isArray(v.meer_lezen) ? v.meer_lezen : [])
+      .filter((l) => l && /^https:\/\//.test(text(l.url)))
+      .map((l) => `[${text(l.titel) || text(l.url)}](${text(l.url)})`);
+    if (links.length) regels.push(`Meer lezen: ${links.join(' · ')}`, '');
     if (text(v.bron)) regels.push(`*Bron: ${text(v.bron)}*`, '');
+  }
+  if (besteld.size) {
+    regels.push('## Bestellijst (alles samen)', '');
+    for (const [naam, n] of [...besteld.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
+      regels.push(`- ${n} × ${naam}`);
+    }
+    regels.push('');
   }
   if (totaal) regels.push(`**Totaal benodigde planten: ${totaal}**`, '');
   if (text(plan.disclaimer)) regels.push(text(plan.disclaimer), '');

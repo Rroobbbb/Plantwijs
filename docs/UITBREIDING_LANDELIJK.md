@@ -63,6 +63,21 @@
 > erven mee — Amerikaanse vogelkers en Amerikaanse eik staan niet meer in de
 > lijst) en de voetnoot erover is weg; invasief-voetnoot en aparte
 > ook-uitklapper verwijderd. Testsuite: 390 groen.
+>
+> **U10 (4 december 2026, avond) — soortkeuze per vorm, bestellijst en
+> verdieping:** per vorm is nu inhoudelijk vastgelegd (`soortkeuze` in
+> plan_regels.yaml, bron-gedekt) of je het element met één soort aanplant
+> (knotbomenrij, laan, leiboom … — de planner toont dan keuzerondjes, met de
+> gangbaarste soort als standaard en een toelichting) of juist mengt
+> (houtwal, struweelhaag, hoogstamboomgaard …); `/api/plan` en `/advies/pdf`
+> accepteren `kies=<vorm>:<soortslug>` zodat rapport en scherm altijd
+> dezelfde soorten rekenen; het plan sluit af met een **bestellijst** (alle
+> soorten over alle vormen opgeteld) in wizard, Markdown én PDF; de aanleg-
+> en beheerteksten zijn per vorm verdiept (aanleg stap voor stap,
+> beheercyclus) met per vorm geverifieerde "meer lezen"-links naar openbare
+> informatiebladen (SLG e.a.); scroll-bug gefixt (fantoom-overflow van o.a.
+> Leaflets zoomproxy maakte het document scrollbaar — html/body zijn nu
+> expliciet niet-scrollbaar, alles scrolt in eigen panelen).
 > Nog open: livegang (docs/LIVEGANG.md, actie eigenaar).
 
 *3 december 2026. Aanleiding: De Landschapswijzer (Landschap Erfgoed Utrecht, maart 2021, i.o.v.

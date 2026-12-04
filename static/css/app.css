@@ -97,7 +97,12 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html, body { height: 100%; }
+/* De app vult precies het scherm; alles scrolt in eigen containers
+   (adviespaneel, tabel, planner). Zonder deze regel kan fantoom-overflow —
+   bijvoorbeeld Leaflets zoom-proxy met kilometergrote transforms — het hele
+   document scrollbaar maken, waardoor de pagina wegschuift zodra je scrolt
+   met de cursor buiten een scrollgebied (zoals op de planknop). */
+html, body { height: 100%; overflow: hidden; }
 
 body {
   margin: 0;
@@ -1048,6 +1053,7 @@ a { color: var(--primary); }
 @media print {
   .map-pane, .site-header, .sheet-head, .filters, .table-toolbar,
   .pager, .takeaway, .map-hint { display: none !important; }
+  html, body { overflow: visible; }
   .app-shell { display: block; height: auto; }
   .advice-pane { position: static; transform: none; height: auto; }
   .advice-scroll { overflow: visible; height: auto; }
@@ -1274,6 +1280,44 @@ body.plan-open { overflow: hidden; }
 .plan-soort-check {
   position: absolute; top: 6px; right: 6px; width: 15px; height: 15px;
   accent-color: var(--primary);
+}
+/* Vormen die je met één soort aanplant (knotbomen, laan, leiboom …):
+   de tegels gedragen zich als keuzerondjes. */
+.plan-soort-radio.uit { opacity: .55; }
+.plan-soort-radio.uit:hover { opacity: .85; }
+.plan-soortkeuze {
+  margin: 10px 0 0; padding: 8px 11px;
+  font-size: .82rem; line-height: 1.5; color: var(--fg);
+  background: var(--primary-soft); border-radius: var(--r-sm);
+  border-left: 3px solid var(--primary);
+}
+
+/* Aanleg-stappen en meer-lezen-links in het resultaat. */
+.plan-stappen-lijst { margin: 0; padding-left: 1.3em; }
+.plan-stappen-lijst li { margin: 0 0 5px; }
+.plan-stappen-lijst li::marker { color: var(--primary); font-weight: 700; }
+.plan-links { margin: 9px 0 0; font-size: .82rem; color: var(--muted); }
+.plan-links a { color: var(--primary); font-weight: 600; }
+
+/* Bestellijst: alles samen in één overzicht. */
+.plan-bestel {
+  margin: 2px 0 12px; padding: 13px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-left: 4px solid var(--accent);
+  border-radius: var(--r-lg); background: var(--accent-soft);
+}
+.plan-bestel-titel { margin: 0 0 8px; font-size: .95rem; }
+.plan-bestel-lijst {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 4px 18px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  font-size: .865rem;
+}
+.plan-bestel-lijst strong { color: var(--accent-text); }
+.plan-bestel-totaal {
+  margin: 10px 0 0; padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  font-size: .9rem;
 }
 
 /* Stap 2: aanleg, beheer en bron per vorm. */

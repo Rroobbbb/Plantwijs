@@ -25,8 +25,9 @@ from __future__ import annotations
 
 import math
 import os
+import re
 import threading
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import yaml
 
@@ -50,6 +51,19 @@ def _tekst(v: Any) -> str:
     return " ".join(str(v if v is not None else "").split())
 
 
+def soort_slug(naam: Any) -> str:
+    """URL-slug van een soortnaam: de Latijnse naam tussen haakjes.
+
+    Zelfde regel als de frontend (static/js/plan.js) en de fotobestanden:
+    "Schietwilg (Salix alba)" → "salix-alba". Zonder haakjes slugt de hele
+    naam.
+    """
+    s = _tekst(naam)
+    m = re.search(r"\(([^)]+)\)\s*$", s)
+    kern = m.group(1) if m else s
+    return re.sub(r"(^-|-$)", "", re.sub(r"[^a-z0-9]+", "-", kern.lower()))
+
+
 def _getal(v: Any) -> Optional[float]:
     try:
         f = float(v)
@@ -71,6 +85,16 @@ def _lees_regels(path: str) -> Dict[str, dict]:
         if not vid or eenheid not in EENHEID_LABEL:
             continue
         mix = r.get("mix") if isinstance(r.get("mix"), dict) else None
+        # "een" = traditioneel één soort per element (gebruiker kiest er één,
+        # de eerste voorbeeldsoort is de standaard); "mix" = mengen is juist
+        # de bedoeling. Inhoudelijk bepaald per vorm in plan_regels.yaml.
+        soortkeuze = _tekst(r.get("soortkeuze")).lower()
+        meer_lezen = [
+            {"titel": _tekst(l.get("titel")), "url": _tekst(l.get("url"))}
+            for l in (r.get("meer_lezen") or [])
+            if isinstance(l, dict) and _tekst(l.get("titel"))
+            and _tekst(l.get("url")).startswith("https://")
+        ]
         uit[vid] = {
             "id": vid,
             "eenheid": eenheid,
@@ -84,6 +108,12 @@ def _lees_regels(path: str) -> Dict[str, dict]:
             "advies_only": bool(r.get("advies_only")),
             "mix": {_tekst(k): _getal(v) for k, v in (mix or {}).items()
                     if _tekst(k) and _getal(v)},
+            "soortkeuze": soortkeuze if soortkeuze in ("een", "mix") else "mix",
+            "soortkeuze_toelichting": _tekst(r.get("soortkeuze_toelichting")),
+            "aanleg_stappen": [_tekst(s) for s in (r.get("aanleg_stappen") or [])
+                               if _tekst(s)],
+            "beheer": _tekst(r.get("beheer")),
+            "meer_lezen": meer_lezen,
             "materiaal": _tekst(r.get("materiaal")),
             "plantperiode": _tekst(r.get("plantperiode")),
             "aanleg": _tekst(r.get("aanleg")),
@@ -153,6 +183,7 @@ def invoer_opties() -> List[dict]:
             "min": r["min"],
             "max": r["max"],
             "advies_only": r["advies_only"],
+            "soortkeuze": r["soortkeuze"],
         })
     return uit
 
@@ -173,13 +204,39 @@ def _aantal_planten(r: dict, hoeveelheid: float) -> Optional[int]:
     return None
 
 
-def _soortverdeling(vorm: dict, r: dict, totaal: Optional[int]) -> List[dict]:
-    """Verdeel het totaal over de voorbeeldsoorten (mix-percentages of gelijk)."""
-    soorten = [_tekst(s) for s in (vorm.get("voorbeeldsoorten") or []) if _tekst(s)]
+def _actieve_soorten(vorm: dict, r: dict,
+                     keuze_slugs: Optional[Sequence[str]]) -> List[str]:
+    """Welke voorbeeldsoorten doen mee in de verdeling.
+
+    - Met een expliciete keuze (slugs van de Latijnse naam): die soorten, in
+      catalogusvolgorde; onbekende slugs worden stil genegeerd.
+    - Zonder keuze: bij `soortkeuze: een` alleen de eerste (gangbaarste)
+      soort, anders alle voorbeeldsoorten.
+    """
+    alle = [_tekst(s) for s in (vorm.get("voorbeeldsoorten") or []) if _tekst(s)]
+    if not alle:
+        return []
+    if keuze_slugs:
+        gekozen = {s for s in keuze_slugs if s}
+        actief = [s for s in alle if soort_slug(s) in gekozen]
+        if actief:
+            return actief[:1] if r.get("soortkeuze") == "een" else actief
+    return alle[:1] if r.get("soortkeuze") == "een" else alle
+
+
+def _soortverdeling(soorten: List[str], r: dict, totaal: Optional[int],
+                    volledige_set: bool) -> List[dict]:
+    """Verdeel het totaal over de actieve soorten.
+
+    Mix-percentages uit de rekenregel gelden alleen zolang de volledige
+    voorbeeldset meedoet; zodra de gebruiker soorten weglaat of kiest, is een
+    gelijke verdeling (grootste rest) de enige eerlijke basis — dezelfde die
+    de frontend hanteert, zodat scherm en rapport altijd gelijk optellen.
+    """
     if not soorten or not totaal:
         return []
     mix: Dict[str, float] = r.get("mix") or {}
-    if mix and all(s in soorten for s in mix):
+    if volledige_set and mix and all(s in soorten for s in mix):
         som = sum(mix.values())
         rest_soorten = [s for s in soorten if s not in mix]
         rest_pct = max(0.0, 100.0 - som)
@@ -203,17 +260,22 @@ def _soortverdeling(vorm: dict, r: dict, totaal: Optional[int]) -> List[dict]:
     return [{"soort": s, "aantal": a} for s, a in aantallen if a > 0]
 
 
-def bereken(items: Sequence[Tuple[str, float]]) -> dict:
+def bereken(items: Sequence[Tuple[str, float]],
+            keuzes: Optional[Mapping[str, Sequence[str]]] = None) -> dict:
     """Het beplantingsplan voor een lijst (vorm-id, hoeveelheid)-paren.
 
-    Onbekende of niet-berekenbare vorm-id's komen in `overgeslagen`; de rest
-    van het plan gaat gewoon door (zelfde afspraak als elders: nooit alles
-    laten klappen op één fout element).
+    `keuzes` is optioneel: per vorm-id de soortslugs (Latijnse naam) die de
+    gebruiker in het plan houdt — bij `soortkeuze: een` telt alleen de
+    eerste. Onbekende of niet-berekenbare vorm-id's komen in `overgeslagen`;
+    de rest van het plan gaat gewoon door (zelfde afspraak als elders: nooit
+    alles laten klappen op één fout element).
     """
     regels = _regels()
+    keuzes = keuzes or {}
     plan_vormen: List[dict] = []
     overgeslagen: List[str] = []
     totaal_planten = 0
+    besteld: Dict[str, int] = {}
 
     for ruw_id, ruw_hoeveelheid in items:
         vid = _tekst(ruw_id).lower()
@@ -228,6 +290,15 @@ def bereken(items: Sequence[Tuple[str, float]]) -> dict:
         aantal = _aantal_planten(r, hoeveelheid)
         if aantal is not None:
             totaal_planten += aantal
+
+        alle_soorten = [_tekst(s) for s in (vorm.get("voorbeeldsoorten") or [])
+                        if _tekst(s)]
+        actief = _actieve_soorten(vorm, r, keuzes.get(vid))
+        verdeling = _soortverdeling(actief, r, aantal,
+                                    volledige_set=len(actief) == len(alle_soorten))
+        for s in verdeling:
+            besteld[s["soort"]] = besteld.get(s["soort"], 0) + s["aantal"]
+
         plan_vormen.append({
             "id": vid,
             "vorm": _tekst(vorm.get("naam")) or vid,
@@ -236,22 +307,51 @@ def bereken(items: Sequence[Tuple[str, float]]) -> dict:
             "hoeveelheid": hoeveelheid,
             "advies_only": r["advies_only"],
             "aantal_planten": aantal,
-            "soorten": _soortverdeling(vorm, r, aantal),
+            "soorten": verdeling,
+            "alle_soorten": alle_soorten,
+            "soortkeuze": r["soortkeuze"],
+            "soortkeuze_toelichting": r["soortkeuze_toelichting"],
             "materiaal": r["materiaal"],
             "plantperiode": r["plantperiode"],
             "aanleg": r["aanleg"],
-            "beheer": _tekst(vorm.get("onderhoud")),
+            "aanleg_stappen": r["aanleg_stappen"],
+            # Uitgebreide beheertekst uit de rekenregels wint; anders de
+            # korte onderhoud-regel uit maatregelen.yaml.
+            "beheer": r["beheer"] or _tekst(vorm.get("onderhoud")),
+            "meer_lezen": r["meer_lezen"],
             "bron": r["bron"],
         })
+
+    bestellijst = [{"soort": s, "aantal": n}
+                   for s, n in sorted(besteld.items(),
+                                      key=lambda t: (-t[1], t[0])) if n > 0]
 
     return {
         "vormen": plan_vormen,
         "totaal_planten": totaal_planten,
+        # Eén overzicht van alles samen: de boodschappenlijst voor de kweker.
+        "bestellijst": bestellijst,
         "overgeslagen": overgeslagen,
         "disclaimer": (_regels().get("_meta") or {}).get("disclaimer") or (
             "Indicatieve aantallen; controleer de regels van gemeente en "
             "waterschap voordat je plant."),
     }
+
+
+def parse_keuzes(ruw: Optional[Sequence[str]]) -> Dict[str, List[str]]:
+    """`kies`-parameters ("<vorm-id>:<soortslug>,<soortslug>…") naar een dict.
+
+    Ongeldige of lege stukken worden stil genegeerd; herhaalde parameters
+    voor dezelfde vorm worden samengevoegd.
+    """
+    uit: Dict[str, List[str]] = {}
+    for stuk in ruw or []:
+        vid, _, rest = str(stuk or "").partition(":")
+        vid = _tekst(vid).lower()
+        slugs = [s.strip().lower() for s in rest.split(",") if s.strip()]
+        if vid and slugs:
+            uit.setdefault(vid, []).extend(s for s in slugs if s not in uit.get(vid, []))
+    return uit
 
 
 def beschikbaar() -> bool:
@@ -274,6 +374,8 @@ def plan_markdown(plan: dict) -> str:
         return "\n".join(regels)
     for v in vormen:
         regels += [f"## {v['vorm']} — {_fmt_hoeveelheid(v)}", ""]
+        if v.get("soortkeuze_toelichting"):
+            regels += [v["soortkeuze_toelichting"], ""]
         if v["aantal_planten"]:
             regels += [f"**Benodigde planten:** {v['aantal_planten']}", ""]
             for s in v["soorten"]:
@@ -283,12 +385,24 @@ def plan_markdown(plan: dict) -> str:
             regels += [f"**Plantmateriaal:** {v['materiaal']}", ""]
         if v["plantperiode"]:
             regels += [f"**Wanneer planten:** {v['plantperiode']}", ""]
-        if v["aanleg"]:
+        if v.get("aanleg_stappen"):
+            regels += ["**Aanleg, stap voor stap:**", ""]
+            regels += [f"{i}. {stap}" for i, stap in enumerate(v["aanleg_stappen"], 1)]
+            regels.append("")
+        elif v["aanleg"]:
             regels += [f"**Aanleg:** {v['aanleg']}", ""]
         if v["beheer"]:
             regels += [f"**Beheer:** {v['beheer']}", ""]
+        if v.get("meer_lezen"):
+            regels += ["Meer lezen: " + " · ".join(
+                f"[{l['titel']}]({l['url']})" for l in v["meer_lezen"]), ""]
         if v["bron"]:
             regels += [f"*Bron: {v['bron']}*", ""]
+    if plan.get("bestellijst"):
+        regels += ["## Bestellijst (alles samen)", ""]
+        for s in plan["bestellijst"]:
+            regels.append(f"- {s['aantal']} × {s['soort']}")
+        regels.append("")
     if plan.get("totaal_planten"):
         regels += [f"**Totaal benodigde planten: {plan['totaal_planten']}**", ""]
     if plan.get("overgeslagen"):

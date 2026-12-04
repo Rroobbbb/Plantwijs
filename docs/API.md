@@ -107,8 +107,24 @@ De beplantingsplan-maker: van "dit past hier" naar "dit ga ik aanleggen".
   aantal benodigde planten (ceil; lijnvormen: lengte/plantafstand × rijen,
   vlakken: oppervlakte/rasterafstand² of × dichtheid, stuks: het aantal zelf),
   de verdeling over de voorbeeldsoorten, plantmateriaal, plantperiode, aanleg-
-  en beheeradvies en de bron per vorm; plus `totaal_planten`, `overgeslagen`
-  (onbekende id's) en `disclaimer`. Zonder geldige `vorm`-parameters: 422.
+  en beheeradvies en de bron per vorm; plus `totaal_planten`, `bestellijst`
+  (alle soorten over alle vormen opgeteld: `[{soort, aantal}]`),
+  `overgeslagen` (onbekende id's) en `disclaimer`. Zonder geldige
+  `vorm`-parameters: 422.
+- Sinds 4 dec 2026 per vorm additief: `soortkeuze` (`een` = traditioneel één
+  soort per element, bv. een knotbomenrij of laan — de eerste voorbeeldsoort
+  is dan de standaard; `mix` = mengen is de bedoeling),
+  `soortkeuze_toelichting`, `alle_soorten` (de volledige voorbeeldlijst, voor
+  het wisselen in de planner), `aanleg_stappen` (genummerde stappen) en
+  `meer_lezen` (`[{titel, url}]`, geverifieerde informatiebladen). Het veld
+  `beheer` bevat de uitgebreide beheertekst uit de rekenregels, met de korte
+  onderhoud-regel uit maatregelen.yaml als terugval.
+- Optioneel, herhaalbaar: `kies=<vorm-id>:<soortslug>[,<soortslug>…]` — beperk
+  de soorten van een vorm (slug = Latijnse naam, kleine letters en
+  koppeltekens, bv. `kies=knotbomen:salix-alba`). Bij `soortkeuze: een` telt
+  alleen de eerste slug. Mixpercentages uit de rekenregels gelden alleen bij
+  de volledige voorbeeldset; met een keuze wordt gelijk verdeeld
+  (grootste-restmethode, identiek aan de webplanner).
 - Rekenregels: `content/plan_regels.yaml`, per vorm geverifieerd (LEU
   Landschapswijzer, SLG-informatiebladen, Landschapsbeheer Groningen,
   Landschap Overijssel). Vormen zonder onderbouwde aantallen (poel, griend,
@@ -125,6 +141,10 @@ sectie "Jouw beplantingsplan" (aantallen per soort, plantmateriaal,
 plantperiode, aanleg en beheer) komt tussen "Wat kun jij doen" en de
 soortenlijst te staan. De webplanner linkt hier rechtstreeks naartoe, en de
 PDF-knop onder "Meenemen" stuurt het laatst berekende plan automatisch mee.
+Sinds 4 dec 2026 gaat ook de soortkeuze mee (`kies=…`, zie /api/plan), zodat
+het rapport exact rekent wat de planner op het scherm toont, en sluit de
+plansectie af met het kader "Bestellijst — alles samen" (alle soorten over
+alle vormen opgeteld plus het totaal).
 Met plan heet het document en het bestand `beplantingswijzer_erfadvies.pdf`;
 zonder plan blijft het `beplantingswijzer_rapport.pdf`. Elk rapport opent met
 het kader "In het kort" (plek, landschap, bodem/vocht, wortelruimte, beste

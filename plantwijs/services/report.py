@@ -742,13 +742,14 @@ def _vormenblok(vormen: List[Dict[str, Any]], s: Dict[str, ParagraphStyle]) -> L
     return uit
 
 
-def _plan_data(plan_items: Optional[List[Tuple[str, Any]]]) -> Optional[Dict[str, Any]]:
+def _plan_data(plan_items: Optional[List[Tuple[str, Any]]],
+               plan_keuzes: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
     """Het beplantingsplan via services.plan; None zonder items of bij een fout."""
     if not plan_items:
         return None
     try:
-        from .plan import bereken  # lazy: alleen nodig mét een plan
-        plan = bereken(plan_items)
+        from .plan import bereken, parse_keuzes  # lazy: alleen nodig mét een plan
+        plan = bereken(plan_items, keuzes=parse_keuzes(plan_keuzes))
         return plan if plan.get("vormen") else None
     except Exception as e:  # extra sectie mag het rapport nooit slopen
         print("[REPORT] beplantingsplan faalde:", e)
@@ -823,10 +824,15 @@ def _planblok(plan: Dict[str, Any],
                 "Aanleg- en beheeradvies; voor deze vorm rekenen we geen "
                 "plantaantallen.", s["klein_muted"])
 
+        kop_delen: List[Any] = [kop, aantal]
+        toelichting = _tekst(v.get("soortkeuze_toelichting"))
+        if toelichting:
+            kop_delen.append(Paragraph(_esc(toelichting), s["klein_muted"]))
+
         foto_cel = _plan_foto_cel(_tekst(v.get("id")), s)
         if foto_cel:
             fotos_gebruikt = True
-            rij = Table([[foto_cel, [kop, aantal]]],
+            rij = Table([[foto_cel, kop_delen]],
                         colWidths=[34 * mm, PAGINA_BREEDTE - 34 * mm], hAlign="LEFT")
             rij.setStyle(TableStyle([
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -838,18 +844,34 @@ def _planblok(plan: Dict[str, Any],
             ]))
             uit.append(KeepTogether([rij]))
         else:
-            uit.append(KeepTogether([kop, aantal]))
+            uit.append(KeepTogether(kop_delen))
 
         minitabel = _soorten_minitabel(v, s)
         if minitabel is not None:
             uit.append(Spacer(1, 1))
             uit.append(minitabel)
             uit.append(Spacer(1, 2))
-        for label, veld in (("Plantmateriaal", "materiaal"), ("Wanneer planten", "plantperiode"),
-                            ("Aanleg", "aanleg"), ("Beheer", "beheer")):
+        for label, veld in (("Plantmateriaal", "materiaal"), ("Wanneer planten", "plantperiode")):
             t = _tekst(v.get(veld))
             if t:
                 uit.append(Paragraph(f"<b>{label}:</b> {_esc(t)}", s["klein"]))
+        stappen = [x for x in (v.get("aanleg_stappen") or []) if _tekst(x)]
+        if stappen:
+            uit.append(Paragraph("<b>Aanleg, stap voor stap:</b>", s["klein"]))
+            uit.extend(Paragraph(_esc(_tekst(stap)), s["genummerd"], bulletText=f"{i}.")
+                       for i, stap in enumerate(stappen, 1))
+        elif _tekst(v.get("aanleg")):
+            uit.append(Paragraph(f"<b>Aanleg:</b> {_esc(v.get('aanleg'))}", s["klein"]))
+        if _tekst(v.get("beheer")):
+            uit.append(Paragraph(f"<b>Beheer:</b> {_esc(v.get('beheer'))}", s["klein"]))
+        links = [l for l in (v.get("meer_lezen") or [])
+                 if isinstance(l, dict) and _tekst(l.get("url"))]
+        if links:
+            uit.append(Paragraph(
+                "Meer lezen: " + " · ".join(
+                    f'<link href="{_esc(l["url"])}"><u>{_esc(l.get("titel") or l["url"])}</u></link>'
+                    for l in links),
+                s["klein_muted"]))
         bron = _tekst(v.get("bron"))
         if bron:
             uit.append(Paragraph(f"Bron: {_esc(bron)}", s["klein_muted"]))
@@ -859,18 +881,45 @@ def _planblok(plan: Dict[str, Any],
         else:
             uit.append(Spacer(1, 6))
 
-    if plan.get("totaal_planten"):
-        kader = Table([[Paragraph(
-            f'<b>Totaal benodigde planten: {int(plan["totaal_planten"])}</b>',
-            s["tekst"])]],
-            colWidths=[PAGINA_BREEDTE], hAlign="LEFT")
+    # Bestellijst: alle soorten over alle vormen opgeteld — in één oogopslag
+    # wat er in totaal nodig is, afgesloten met het totaal.
+    bestellijst = [b for b in (plan.get("bestellijst") or [])
+                   if _tekst(b.get("soort")) and b.get("aantal")]
+    if bestellijst or plan.get("totaal_planten"):
+        inhoud: List[Any] = [Paragraph("Bestellijst — alles samen", s["subkop"])]
+        if bestellijst:
+            cellen = [Paragraph(f'<b>{int(b["aantal"])} ×</b> {_esc(b["soort"])}',
+                                s["klein"]) for b in bestellijst]
+            helft = (len(cellen) + 1) // 2
+            rijen = []
+            for i in range(helft):
+                links_cel = cellen[i]
+                rechts_cel = (cellen[helft + i] if helft + i < len(cellen)
+                              else Paragraph("", s["klein"]))
+                rijen.append([links_cel, rechts_cel])
+            lijst = Table(rijen, colWidths=[(PAGINA_BREEDTE - 18) / 2 - 2 * mm] * 2,
+                          hAlign="LEFT")
+            lijst.setStyle(TableStyle([
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+            ]))
+            inhoud.append(lijst)
+        if plan.get("totaal_planten"):
+            inhoud.append(Spacer(1, 3))
+            inhoud.append(Paragraph(
+                f'<b>Totaal benodigde planten: {int(plan["totaal_planten"])}</b>',
+                s["tekst"]))
+        kader = Table([[inhoud]], colWidths=[PAGINA_BREEDTE], hAlign="LEFT")
         kader.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, -1), C_ZACHT),
             ("LINEBEFORE", (0, 0), (0, -1), 2.2, C_AMBER),
             ("LEFTPADDING", (0, 0), (-1, -1), 9),
             ("RIGHTPADDING", (0, 0), (-1, -1), 9),
-            ("TOPPADDING", (0, 0), (-1, -1), 6),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+            ("TOPPADDING", (0, 0), (-1, -1), 2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
         ]))
         uit.append(kader)
         uit.append(Spacer(1, 3))
@@ -1101,6 +1150,7 @@ def maak_rapport(
     bodem: Optional[List[str]] = None,
     beplantingstype: Optional[List[str]] = None,
     plan_items: Optional[List[Tuple[str, Any]]] = None,
+    plan_keuzes: Optional[List[str]] = None,
 ) -> bytes:
     """Bouw het PDF-locatierapport en geef de bytes terug.
 
@@ -1111,6 +1161,9 @@ def maak_rapport(
             Vocht en bodem overschrijven de kaartwaarde van deze locatie.
         plan_items: optionele (vorm-id, hoeveelheid)-paren; dan krijgt het
             rapport een sectie "Jouw beplantingsplan" (erfadvies).
+        plan_keuzes: optionele `kies`-parameters (soortkeuze per vorm, zie
+            /api/plan), zodat het rapport dezelfde soorten rekent als de
+            planner op het scherm.
 
     Returns:
         De PDF als bytes. Faalt een bron, dan staat er "niet gevonden" in het
@@ -1134,7 +1187,7 @@ def maak_rapport(
     coordinaten = f"{lat:.5f}, {lon:.5f}"
 
     # Mét een beplantingsplan is dit een erfadvies; zonder een locatierapport.
-    plan_data = _plan_data(plan_items)
+    plan_data = _plan_data(plan_items, plan_keuzes)
     doctype = "Erfadvies" if plan_data else "Locatierapport"
     titel_tekst = f"Beplantingswijzer — {doctype}"
 

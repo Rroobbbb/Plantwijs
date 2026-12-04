@@ -20,6 +20,25 @@
 #   is dat aangehouden.
 # - Geen `mix:` opgenomen: geen van de bronnen noemt een soortverdeling in
 #   percentages (alleen "bijsoorten maximaal 5%" bij Landschap Overijssel).
+#
+# Aanvulling december 2026 (velden per vorm, alle optioneel voor de code):
+# - `soortkeuze`: "een" = het element wordt vakinhoudelijk met één soort
+#   aangeplant (de gebruiker kiest er één; de eerste voorbeeldsoort uit
+#   content/maatregelen.yaml is de standaard); "mix" = menging is de bedoeling
+#   of gangbaar. Ook ingevuld bij advies_only-vormen, als uitleg.
+# - `soortkeuze_toelichting`: verplicht bij "een", gewenst bij opvallende
+#   mix-gevallen; alleen wat de bronnen zeggen.
+# - `aanleg_stappen`: 3 tot 7 concrete stappen; de regel `aanleg` blijft de
+#   samenvatting.
+# - `beheer`: uitgebreide beheertekst; vervangt in het plan de korte
+#   onderhoud-regel uit content/maatregelen.yaml.
+# - `meer_lezen`: 1 tot 3 openbare informatiebladen (titel + https-url), elk
+#   live gecontroleerd op 4 december 2026 (HTTP 200, gaat over dit element).
+# - Extra bronnen die hiervoor zijn gebruikt staan per vorm in `bron`. Vaak
+#   genoemd: RCE = Handboek Cultuurhistorisch beheer (Landschapsbeheer
+#   Nederland, uitgegeven door de Rijksdienst voor het Cultureel Erfgoed,
+#   versie januari 2010), hoofdstuk 3, https://www.cultureelerfgoed.nl/publicaties/publicaties/2010/01/01/handboek-cultuurhistorisch-beheer;
+#   SLG kennisbank = https://slgelderland.nl/kennisbank/<element>.
 meta:
   versie: "2026-12-03"
   disclaimer: >-
@@ -48,7 +67,57 @@ vormen:
       De Landschapswijzer (LEU 2021), p. 4 Houtwal; Landschap Overijssel,
       https://landschapoverijssel.nl/veelgestelde-vragen/houtwal (minimaal 3
       plantrijen, 1,5 m); SLG informatieblad Houtsingel (geldt voor singel en
-      wal), https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Houtsingel.pdf
+      wal), https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Houtsingel.pdf;
+      aanvulling: Landschap Overijssel houtwal (hoofdsoorten, bijsoorten
+      maximaal 5%, beheer in de jeugdfase, hakhout iedere 15-20 jaar); SLG
+      informatieblad Houtsingel (autochtoon plantsoen, frezen, groepjes van 5-7,
+      opkuilen, water de eerste twee jaar, afzetten tot 10-20 cm, oude bomen en
+      holtebomen sparen); SLG kennisbank Houtsingel/Houtwal,
+      https://slgelderland.nl/kennisbank/houtsingel-houtwal (wal en greppels
+      behouden); LEU p. 22 (zonder beheer raken elementen in verval)
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      Een houtwal is een gemengde beplanting van bomen en struiken. Landschap
+      Overijssel noemt als hoofdsoorten onder meer zomereik, lijsterbes, ruwe
+      berk, meidoorn en hazelaar, met bijsoorten tot hooguit 5% van de
+      aanplant; plant elke soort in groepjes van 5 tot 7 stuks.
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst.
+        Gebruik bij voorkeur autochtoon plantmateriaal dat in de streek past.
+      - >-
+        Maak de plantstrook op de wal vooraf los, bijvoorbeeld door te frezen.
+      - >-
+        Plant minimaal drie rijen op 1,5 bij 1,5 meter: boomvormers in de
+        middelste rij, struiken aan de randen en om de 10 tot 20 meter een boom
+        die mag doorgroeien.
+      - >-
+        Zet elke soort in een groepje van minstens 5 tot 7 stuks, zodat snelle
+        groeiers de langzame niet overwoekeren.
+      - >-
+        Plant niet te diep: alleen de wortels horen in het plantgat. Duw de
+        grond na het dichtgooien licht aan. Kun je niet direct planten, kuil het
+        plantsoen dan tijdelijk in op een vochtige, schaduwrijke plek.
+      - >-
+        Zet bij vee een raster op 2 meter afstand van de beplanting.
+    beheer: >-
+      Houd de eerste jaren de aanplant vrij van braam, brandnetel en ander
+      onkruid, en geef vooral de eerste twee jaar water in droge perioden. Na
+      vijf à zes jaar sluit de beplanting en kun je waar nodig snoeien en
+      dunnen; rond tien jaar is een eerste onderhoudsbeurt nodig. Daarna beheer
+      je de wal als hakhout: zet de bomen en struiken af tot 10 à 20 cm boven de
+      grond, eens per 10 tot 15 jaar (LEU; Landschap Overijssel noemt 15 tot 20
+      jaar), en steeds maar een deel tegelijk. Laat oude bomen en bomen met
+      holten staan als overstaander, en zorg dat er na het afzetten genoeg
+      licht op de stobben valt. Houd ook de aarden wal en de greppels in stand.
+      Zonder beheer raakt een houtwal geleidelijk in verval.
+    meer_lezen:
+      - titel: "Houtwal (Landschap Overijssel, veelgestelde vragen)"
+        url: "https://landschapoverijssel.nl/veelgestelde-vragen/houtwal"
+      - titel: "Houtsingel en houtwal (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/houtsingel-houtwal"
+      - titel: "Informatieblad aanleg en beheer houtsingel en houtwal (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Houtsingel.pdf"
 
   - id: houtsingel
     eenheid: m
@@ -73,7 +142,55 @@ vormen:
       https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Houtsingel.pdf
       (1,50 x 1,50 m, 2-jarig 60-80 cm, half november tot half maart);
       Landschap Overijssel, https://landschapoverijssel.nl/veelgestelde-vragen/houtsingel
-      (minimaal 3 plantrijen)
+      (minimaal 3 plantrijen); aanvulling: Landschap Overijssel houtsingel
+      (soorten droge en natte bodem, bijsoorten maximaal 5%, beheer in de
+      jeugdfase, hakhout iedere 15-20 jaar); SLG informatieblad Houtsingel
+      (autochtoon plantsoen, opkuilen, water en onkruidvrij de eerste twee jaar,
+      snoeien en dunnen na 5-6 jaar, eerste onderhoud na 10 jaar, afzetten
+      tussen 10 en 12 jaar tot 10-20 cm, vrij drastisch dunnen, oude bomen en
+      holtebomen sparen); LEU p. 6 (afzetten eens per 10-15 jaar)
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      De soorten verschillen per streek en bodem: op droge grond onder meer
+      zomereik, lijsterbes en ruwe berk, op natte grond zachte berk, boswilg en
+      zwarte els, aangevuld met struiken als meidoorn, hazelaar en sleedoorn
+      (Landschap Overijssel). Plant elke soort in groepjes van 5 tot 7 stuks.
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst, met
+        2-jarig bosplantsoen van 60-80 cm, bij voorkeur van autochtone herkomst.
+      - >-
+        Bewerk de plantstrook vooraf, bijvoorbeeld door te frezen.
+      - >-
+        Plant minimaal drie rijen op 1,5 bij 1,5 meter: boomvormers in het
+        midden, struiken aan de randen. Met meer ruimte kun je rijen toevoegen.
+      - >-
+        Zet elke soort in een groepje van minstens 5 tot 7 stuks, zodat snelle
+        groeiers de langzame niet overwoekeren.
+      - >-
+        Plant niet te diep: alleen de wortels horen in het plantgat. Kun je niet
+        direct planten, kuil het plantsoen dan in op een vochtige, schaduwrijke
+        plek.
+      - >-
+        Zet bij vee een raster op 2 meter afstand van de singel.
+    beheer: >-
+      Geef de jonge aanplant de eerste twee jaar water in droge perioden en houd
+      hem zoveel mogelijk vrij van onkruid zoals braam en brandnetel. Na vijf à
+      zes jaar raken de takken elkaar; snoei en dun dan waar nodig. Na ongeveer
+      tien jaar is de eerste onderhoudsbeurt nodig. Daarna beheer je de singel
+      als hakhout: zet bomen en struiken af tot 10 à 20 cm boven de grond, eens
+      per 10 tot 12 jaar (SLG), 10 tot 15 jaar (LEU) of 15 tot 20 jaar
+      (Landschap Overijssel). Werk kleinschalig en zet elk jaar maar een deel
+      af, met een vrij stevige dunning zodat de stobben genoeg licht krijgen om
+      uit te lopen. Oude bomen en bomen met holten, waar vogels en vleermuizen
+      in wonen, laat je staan.
+    meer_lezen:
+      - titel: "Houtsingel (Landschap Overijssel, veelgestelde vragen)"
+        url: "https://landschapoverijssel.nl/veelgestelde-vragen/houtsingel"
+      - titel: "Houtsingel en houtwal (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/houtsingel-houtwal"
+      - titel: "Informatieblad aanleg en beheer houtsingel en houtwal (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Houtsingel.pdf"
 
   - id: struweelhaag
     eenheid: m
@@ -97,7 +214,51 @@ vormen:
       (minimaal 2 plantrijen, 0,5 m, 4 stuks per meter); SLG informatieblad
       Struweelhaag,
       https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_struweelhaag.pdf
-      (enkele of dubbele rij, 1 tot 2 stuks per meter per rij, 2-jarig 60-80 cm)
+      (enkele of dubbele rij, 1 tot 2 stuks per meter per rij, 2-jarig 60-80 cm);
+      aanvulling: Landschap Overijssel struweelhaag (hoofdsoorten meidoorn,
+      sleedoorn, hondsroos; eens per 6 jaar geheel tot 20 cm of gedeeltelijk
+      tot 1 m terugzetten); SLG informatieblad Struweelhaag (raster 1-2 m,
+      water en onkruidvrij de eerste twee jaar, na circa 3 jaar gesloten,
+      afzetten tussen 6 en 15 jaar, stobben het eerste jaar onkruidvrij,
+      vlechten); SLG kennisbank Struweelhaag,
+      https://slgelderland.nl/kennisbank/struweelhaag
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      Een struweelhaag is van oudsher een gemengde haag met vooral doornige
+      struiken: meidoorn, sleedoorn en hondsroos als hoofdsoorten, aangevuld
+      met onder meer hazelaar, Gelderse roos en kardinaalsmuts (Landschap
+      Overijssel, SLG).
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst, met
+        2-jarig bosplantsoen van 60-80 cm, bij voorkeur van autochtone herkomst.
+      - >-
+        Graaf een plantsleuf, of maak de hele strook los door te frezen.
+      - >-
+        Plant twee rijen met 0,5 meter tussen de rijen en tussen de struiken in
+        de rij, dus vier struiken per strekkende meter.
+      - >-
+        Plant niet te diep: alleen de wortels horen in de grond. Duw de grond
+        licht aan terwijl je de plant vasthoudt.
+      - >-
+        Zet bij vee een raster op 1 tot 2 meter afstand van de haag.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden en houd de haag vrij van
+      onkruid. Na ongeveer drie jaar sluit de haag; snoei dan alleen takken weg
+      die problemen geven. Laat de haag verder vrij uitgroeien en zet hem niet
+      vaker dan eens in de zes jaar terug: helemaal tot 10 à 20 cm boven de
+      grond, of gedeeltelijk tot ongeveer 1 meter. Afzetten kan eens per 6 tot
+      15 jaar, bij voorkeur gefaseerd, zodat er altijd een deel in bloei en bes
+      staat. Houd het eerste jaar na het afzetten de stobben vrij van onkruid.
+      Vlechten is een bijzondere beheervorm die de haag ondoordringbaar maakt
+      voor vee.
+    meer_lezen:
+      - titel: "Struweelhaag (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/struweelhaag"
+      - titel: "Informatieblad aanleg en beheer struweelhaag (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_struweelhaag.pdf"
+      - titel: "Struweelhaag (Landschap Overijssel, veelgestelde vragen)"
+        url: "https://landschapoverijssel.nl/veelgestelde-vragen/struweelhaag"
 
   - id: knipheg
     eenheid: m
@@ -120,7 +281,62 @@ vormen:
       Landschapsbeheer Groningen, instructieblad Haag,
       https://landschapsbeheergroningen.nl/media/1753/plantinstructie_haag_web.pdf
       (één rij, vier stuks per strekkende meter, 3-jarig 80-100 cm, half
-      november tot half maart)
+      november tot half maart); aanvulling: SLG informatieblad Knip- en
+      scheerheg,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_knipenscheerheg.pdf
+      (sleuf, direct terugsnoeien tot de helft of tweederde, raster 1 m, 2 tot 3
+      keer per jaar knippen, meidoorn voor de langste dag); SLG kennisbank
+      Knip- en scheerheg, https://slgelderland.nl/kennisbank/knip-en-scheerheg
+      (één soort of een mengsel); Landschapsbeheer Groningen, instructieblad
+      Haag (beuk niet inkorten bij planten, te laat beginnen met knippen geeft
+      een heg die kaal is van onderen); Landschap Erfgoed Utrecht, factsheet
+      knip- en scheerheg,
+      https://www.landschaperfgoedutrecht.nl/media/9393/factsheet-knip-en-scheerheg.pdf
+      (snoeien tussen 15 juli en 15 maart, snoeiafval afvoeren, niet
+      bemesten); RCE, hoofdstuk Heggen en hagen (één soort of meer soorten;
+      meidoornhagen in Zuid-Limburg en Zeeland, haagbeuk en beuk in de duin- en
+      bollenstreek; soorten afstemmen op groeisnelheid)
+    soortkeuze: een
+    soortkeuze_toelichting: >-
+      Een knip- of scheerheg mag uit één soort of uit een mengsel bestaan (SLG,
+      RCE), maar de traditionele voorbeelden zijn hagen van één soort, zoals de
+      meidoornhagen in Zuid-Limburg en Zeeland en hagen van haagbeuk of beuk in
+      de duin- en bollenstreek (RCE). Eén soort groeit en knipt gelijkmatig,
+      omdat groeisnelheid en knipmoment per soort verschillen; wil je een
+      gemengde, bloeiende haag, kies dan de struweelhaag.
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst, met
+        inheems plantmateriaal dat in de streek past.
+      - >-
+        Span een draad en graaf langs die lijn een sleuf die diep en breed genoeg
+        is om de wortels ruim in te leggen.
+      - >-
+        Zet één rij met vier planten per strekkende meter, met de wortels goed
+        uitgespreid, en sluit de sleuf weer met aarde.
+      - >-
+        Snoei de planten direct na het planten terug tot de helft of tweederde
+        van hun lengte, zodat de heg sneller vertakt en breder wordt. Beuk kort
+        je bij het planten niet in.
+      - >-
+        Zet bij vee een raster op 1 meter afstand van de heg.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden en houd de voet van de
+      heg onkruidvrij. Begin in de eerste jaren meteen met knippen: wie te laat
+      begint, krijgt een brede, slappe heg die van onderen kaal is. De meeste
+      hagen knip je twee tot drie keer per jaar, liguster soms vaker; een
+      meidoornheg knip je de eerste keer vóór de langste dag, als de doorns nog
+      zacht zijn. Knip altijd in A-vorm, onder breder dan boven, zodat ook de
+      onderkant licht krijgt. Controleer vooraf op nesten; Landschap Erfgoed
+      Utrecht houdt om het broedseizoen te ontzien de periode 15 juli tot 15
+      maart aan. Voer het snoeiafval af en bemest de heg niet.
+    meer_lezen:
+      - titel: "Knip- en scheerheg (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/knip-en-scheerheg"
+      - titel: "Informatieblad aanleg en beheer knip- en scheerheg (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_knipenscheerheg.pdf"
+      - titel: "Instructieblad haag: aanleg en beheer (Landschapsbeheer Groningen, pdf)"
+        url: "https://landschapsbeheergroningen.nl/media/1753/plantinstructie_haag_web.pdf"
 
   - id: bomenrij_laan
     eenheid: m
@@ -142,7 +358,58 @@ vormen:
       soorten mengen) en p. 8 Laan; Landschap Overijssel,
       https://landschapoverijssel.nl/veelgestelde-vragen/bomenrijen-en-lanen
       (plantafstand minimaal 10 m, bomenrij minimaal 6 bomen, laan in
-      driehoeks- of blokverband); content/maatregelen.yaml (meestal 8 tot 12 m)
+      driehoeks- of blokverband); content/maatregelen.yaml (meestal 8 tot 12 m);
+      aanvulling: LEU p. 8 (laan veelal van dezelfde soort; jonge bomen eerste
+      vijf jaar vormsnoei, oudere eens per tien jaar); RCE, hoofdstuk over
+      lanen (gewoonlijk één boomsoort, ongeveer dezelfde leeftijd); SLG
+      kennisbank Bomenrij, https://slgelderland.nl/kennisbank/bomenrij
+      (formele lanen: overeenkomst in soort, leeftijd en vorm; uitgevallen bomen
+      vervangen; onderste takken weghalen); SLG informatieblad Solitaire boom en
+      bomengroep (plantwijze per boom: laanboom 10-12 cm, plantgat 70 x 70 x 70
+      cm, boompaal, raster 2 m, water twee jaar, paal na 4-5 jaar weg);
+      Landschapsbeheer Groningen, plantinstructie solitaire en laanbomen,
+      https://landschapsbeheergroningen.nl/media/1756/plantinstructie_solitaire-en-laanbomen_web.pdf
+      (boompalen meestal twee groeiseizoenen; opkronen); Landschap Overijssel
+      (kruisende takken verwijderen, opkronen)
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      De bronnen verschillen hier. Een laan bestaat traditioneel uit één
+      boomsoort van ongeveer gelijke leeftijd, wat het geordende beeld geeft
+      (RCE, SLG; LEU: veelal dezelfde soort). Voor nieuwe aanplant van een
+      bomenrij of laan raadt LEU juist verschillende boomsoorten aan, om plagen
+      zoals de eikenprocessierups te voorkomen.
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst,
+        laanbomen met een stamomtrek van minimaal 10-12 cm.
+      - >-
+        Houd minimaal 10 meter tussen de bomen aan. Een bomenrij telt minstens
+        vijf à zes bomen; een laan plant je aan beide zijden, recht tegenover
+        elkaar (blokverband) of verspringend (driehoeksverband).
+      - >-
+        Graaf per boom een ruim plantgat van ongeveer 70 x 70 x 70 cm en spit
+        de bodem los. Let op kabels en leidingen.
+      - >-
+        Zet een boompaal van onbehandeld hout op ongeveer 15 cm van de boom aan
+        de kant van de heersende wind (zuidwest) en bind de boom vast met
+        boomtouw in een 8-vorm.
+      - >-
+        Zet bij vee een raster op 2 meter afstand van de bomen.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden. Snoei de jonge bomen de
+      eerste vijf jaar op vorm en haal kruisende takken weg; oudere bomen snoei
+      je gemiddeld eens per tien jaar, met tussentijds het weghalen van dood
+      hout. Kroon de bomen geleidelijk op, zodat langs de rij en door de laan
+      een doorgang blijft. Haal paal en band weg zodra de boom goed geworteld
+      is: Landschapsbeheer Groningen noemt meestal twee groeiseizoenen, SLG vier
+      tot vijf jaar. Vervang uitgevallen bomen, zodat de rij compleet blijft.
+    meer_lezen:
+      - titel: "Bomenrij en laan (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/bomenrij"
+      - titel: "Bomenrijen en lanen (Landschap Overijssel, veelgestelde vragen)"
+        url: "https://landschapoverijssel.nl/veelgestelde-vragen/bomenrijen-en-lanen"
+      - titel: "Plantinstructie solitaire en laanbomen (Landschapsbeheer Groningen, pdf)"
+        url: "https://landschapsbeheergroningen.nl/media/1756/plantinstructie_solitaire-en-laanbomen_web.pdf"
 
   - id: solitaire_boom
     eenheid: stuks
@@ -159,7 +426,55 @@ vormen:
     bron: >-
       De Landschapswijzer (LEU 2021), p. 10 Solitaire boom en p. 52 (tips voor
       het planten van een boom: plantgat, erfscheiding); content/maatregelen.yaml
-      (kroon van tien tot twintig meter)
+      (kroon van tien tot twintig meter); aanvulling: SLG informatieblad
+      Solitaire boom en bomengroep,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_SOLITAIRE-BOOM-EN-BOMENGROEP.pdf
+      (laanboom 10-12 cm, plantgat 70 x 70 x 70 cm, boompaal zuidwest, raster
+      2 m, water twee jaar, snoeitijd per soort, paal en band na 4-5 jaar weg);
+      SLG kennisbank Solitaire boom, https://slgelderland.nl/kennisbank/solitaire-boom
+      (grootste erfboom vaak een eik; walnoot en linde als erfboom); Landschap
+      Overijssel, https://landschapoverijssel.nl/veelgestelde-vragen/solitaire-boom
+      (minimaal 20 m van andere beplanting of bebouwing; niet graven of
+      verharden onder de kroon); LEU p. 10 (vormsnoei eerste 5 jaar, daarna
+      eens per 10 jaar)
+    soortkeuze: een
+    soortkeuze_toelichting: >-
+      Een solitaire boom is één markante, vrijstaande boom, dus je kiest één
+      soort die past bij de plek en de ruimte. Op boerenerven was de grootste
+      boom vaak een eik; ook walnoot en linde waren gebruikelijke erfbomen
+      (SLG).
+    aanleg_stappen:
+      - >-
+        Kies een plek waar de kroon vrij kan uitgroeien: Landschap Overijssel
+        adviseert minimaal 20 meter afstand tot andere beplanting en gebouwen.
+        Volg de gemeentelijke regels voor de afstand tot de erfgrens.
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst, een
+        laanboom met een stamomtrek van minimaal 10-12 cm.
+      - >-
+        Graaf een plantgat van ongeveer 70 x 70 x 70 cm en spit de bodem los.
+        Pas op voor kabels en leidingen.
+      - >-
+        Zet een boompaal van onbehandeld hout op ongeveer 15 cm van de boom aan
+        de zuidwestkant en bind de boom vast met boomtouw in een 8-vorm.
+      - >-
+        Zet bij vee een raster op 2 meter afstand van de boom.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden. Snoei de jonge boom de
+      eerste vijf jaar op vorm; daarna is gemiddeld eens per tien jaar een
+      snoeibeurt genoeg, of wanneer dode takken weg moeten. Verwijder waar nodig
+      waterlot, schurende takken en dood hout. Snoei in de winter, behalve
+      haagbeuk, walnoot, paardenkastanje, esdoorn en berk: die snoei je van
+      september tot begin januari, omdat ze anders gaan bloeden. Haal paal en
+      boomband na 4 tot 5 jaar weg. Graaf niet onder de kroon en leg er geen
+      verharding, zodat de grond niet verdicht.
+    meer_lezen:
+      - titel: "Solitaire boom (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/solitaire-boom"
+      - titel: "Informatieblad aanleg en beheer solitaire boom en bomengroep (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_SOLITAIRE-BOOM-EN-BOMENGROEP.pdf"
+      - titel: "Solitaire boom (Landschap Overijssel, veelgestelde vragen)"
+        url: "https://landschapoverijssel.nl/veelgestelde-vragen/solitaire-boom"
 
   - id: hoogstamboomgaard
     eenheid: m2
@@ -185,7 +500,78 @@ vormen:
       Hoogstamboomgaard,
       https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_hoogstamboomgaard.pdf
       (één plantafstand van 10 tot 12 m voor alles mogelijk; oude rassen 8-10 cm
-      omtrek); content/maatregelen.yaml (50 tot 150 bomen per hectare)
+      omtrek); content/maatregelen.yaml (50 tot 150 bomen per hectare);
+      aanvulling: LEU p. 13 (huis- of boerderijboomgaard met vaak 10 tot 20
+      verschillende fruitbomen; rassenkeuze naar gebruik, smaak, bewaarbaarheid,
+      bestuiving en vochttoestand; jonge bomen jaarlijks, oudere eens per twee
+      jaar snoeien) en p. 49-50 (streekrassen, bodem, boomspiegel 50-75 cm,
+      begrazing); SLG informatieblad Hoogstamboomgaard (plantgat 70 x 70 x 70
+      cm, boompaal zuidwest, water twee jaar, vormsnoei met hooguit 4
+      gesteltakken, jaarlijkse onderhoudssnoei); SLG kennisbank
+      Hoogstamboomgaard, https://slgelderland.nl/kennisbank/hoogstamfruit-fruitbomen
+      (vaak verschillende fruitsoorten); RCE, hoofdstuk Hoogstamboomgaard
+      (letten op bestuivingseigenschappen, streekeigen soorten, paal vóór de
+      boom zetten, pruimentakken na de pluk inkorten tegen loodglans,
+      begrazing met schapen, te zware takken scheuren af); Rassenlijst voor
+      Fruitgewassen 1999, deel Grootfruit (CPRO-DLO), https://edepot.wur.nl/475233,
+      hoofdstuk Bestuiving (appel, peer en zoete kers zijn kruisbestuivers en
+      vragen minstens twee rassen; zure kers, kweepeer en een aantal
+      pruimenrassen zijn zelfbestuivend)
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      Een boerderijboomgaard bestaat van oudsher uit verschillende fruitsoorten
+      zoals appel, peer, pruim en kers (LEU, SLG); de streekeigenheid zit vooral
+      in de rassen, en bij herstel sluit je aan bij wat al in de boomgaard of in
+      de buurt staat (RCE). Kruisbestuiving speelt tussen rassen van dezelfde
+      soort: appel, peer en zoete kers hebben meestal een tweede, geschikt ras
+      nodig dat tegelijk bloeit, terwijl zure kers, kweepeer en een aantal
+      pruimenrassen zichzelf bestuiven (Rassenlijst voor Fruitgewassen 1999).
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst,
+        hoogstammen van oude rassen met een stamomtrek van 8-10 cm. Let bij de
+        rassenkeuze op bestuiving, gebruik, bewaarbaarheid en hoe nat de grond
+        is.
+      - >-
+        Houd ruime plantafstanden aan: appel 10 tot 15 meter, peer en pruim 8
+        tot 10 meter, kers 10 tot 15 meter; één afstand van 10 tot 12 meter voor
+        de hele boomgaard kan ook.
+      - >-
+        Graaf een ruim plantgat (LEU: 100 x 100 cm en 50 cm diep; SLG: 70 x 70 x
+        70 cm), spit de bodem los en meng bij arme grond organisch materiaal
+        door de plantgrond.
+      - >-
+        Zet eerst de boompaal, aan de zuidwestkant op ongeveer 15 cm van de
+        stam, en plant de boom niet dieper dan hij op de kwekerij stond. Plant
+        op zware klei iets ondieper en werk de grond bolvormig af.
+      - >-
+        Bind de boom vast met boomband of boomtouw in een 8-vorm en bescherm
+        hem tegen vee, hazen en konijnen met een boomkorf, gaas of hekwerk.
+      - >-
+        Geef direct na het planten de eerste vormsnoei: houd meestal niet meer
+        dan vier gesteltakken aan.
+      - >-
+        Houd rond de jonge boom een boomspiegel van 50 tot 75 cm vrij van gras
+        en kruiden.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden en houd de boomspiegel
+      vrij; je kunt hem bestrooien met oude ruige stalmest. De eerste jaren is
+      jaarlijkse vormsnoei nodig: bij appel meestal een bolvorm zonder harttak,
+      bij peer een piramidale kroon met harttak. Daarna volgt onderhoudssnoei,
+      volgens SLG het liefst jaarlijks en volgens LEU bij oudere bomen eens per
+      twee jaar. Snoei afgedragen en ziek hout en naar binnen groeiende of
+      schurende takken weg, zodat de kroon open blijft, en voer zieke takken
+      af. Lange pruimentakken kort je in direct na de pluk, niet in de winter,
+      om loodglans te voorkomen. Laat het gras eronder begrazen door schapen of
+      maai het; paarden, koeien en geiten beschadigen de bomen. Zonder snoei
+      worden takken te zwaar en scheuren ze af.
+    meer_lezen:
+      - titel: "Hoogstamboomgaard (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/hoogstamfruit-fruitbomen"
+      - titel: "Informatieblad aanleg en beheer hoogstamboomgaard (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_hoogstamboomgaard.pdf"
+      - titel: "De Landschapswijzer, hoofdstuk Hoogstamfruitbomen p. 48-50 (Landschap Erfgoed Utrecht, 2021, pdf)"
+        url: "https://www.provincie-utrecht.nl/sites/default/files/2021-04/de-interactieve-landschapswijzer%281%29.pdf"
 
   - id: geriefbosje
     eenheid: m2
@@ -206,7 +592,60 @@ vormen:
       en p. 9 (groter dan 150 m² heet een bosje); Landschap Overijssel,
       https://landschapoverijssel.nl/veelgestelde-vragen/hakhoutbosje (minimaal
       50 stuks per 100 m², plantafstand 1,5 m, minimaal 200 m² voor gefaseerd
-      beheer)
+      beheer); aanvulling: SLG informatieblad Vogel- of geriefhoutbosje,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_vogelbosje-of-geriefhoutbosje.pdf
+      (2-jarig 60-80 cm, frezen, groepjes van 5-7 per soort, zonminnende
+      struiken aan de zuidzijde, raster 2 m, water twee jaar, afzetten tot
+      10-20 cm, takkenril, niet versnipperen); SLG kennisbank Vogelbosje of
+      geriefhoutbosje, https://slgelderland.nl/kennisbank/vogelbosje-geriefhoutbosje
+      (van oudsher beperkt aantal soorten, tegenwoordig meer soorten); LEU,
+      factsheet geriefhoutbosje,
+      https://www.landschaperfgoedutrecht.nl/media/8981/factsheet-geriefhoutbosje.pdf
+      (hakhout eens per 10-15 jaar of opgaand bosje dunnen eens per 10-15
+      jaar); Landschap Overijssel hakhoutbosje (jeugdfase vrijhouden van
+      ruigtekruiden, hakhout iedere 15-20 jaar)
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      Van oudsher bestond een geriefhoutbosje uit een beperkt aantal soorten,
+      afgestemd op de grond: op natte grond zwarte els, wilgen en es, op droge
+      grond eik, berk en haagbeuk (LEU, SLG). Tegenwoordig worden meer soorten
+      gemengd voor de biodiversiteit; plant elke soort in groepjes van minstens
+      5 tot 7 stuks (SLG).
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst, met
+        2-jarig inheems bosplantsoen van 60-80 cm dat in de streek past.
+      - >-
+        Bewerk de grond vooraf, bijvoorbeeld door te frezen.
+      - >-
+        Plant in blok-, driehoeks- of wildverband op ongeveer 1,5 meter
+        afstand, minimaal 50 stuks per 100 m².
+      - >-
+        Zet boomvormers in het midden en struiken aan de randen, met
+        zonminnende, bloeiende struiken vooral aan de zuidkant.
+      - >-
+        Plant elke soort in een groepje van minstens 5 tot 7 stuks en plant
+        niet te diep: alleen de wortels horen in de grond.
+      - >-
+        Zet bij vee een raster op 2 meter afstand van het bosje.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden en houd braam,
+      brandnetel en ander onkruid weg. Na ongeveer vijf jaar raken de takken
+      elkaar; snoei dan alleen wat problemen geeft. Na ongeveer tien jaar volgt
+      de eerste onderhoudsbeurt. Daarna beheer je het bosje als hakhout: zet het
+      gefaseerd af tot 10 à 20 cm boven de grond, eens per 10 tot 15 jaar (LEU;
+      Landschap Overijssel noemt 15 tot 20 jaar), en laat eventueel enkele
+      bomen staan als overstaander. Verwerk takken en dun hout in een
+      takkenril, voer dik hout af en versnipper het snoeiafval niet, want dat
+      verrijkt de bodem en geeft veel brandnetels. Kies je voor een opgaand
+      bosje zonder hakhout, dan dun en snoei je eens per 10 tot 15 jaar.
+    meer_lezen:
+      - titel: "Vogelbosje of geriefhoutbosje (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/vogelbosje-geriefhoutbosje"
+      - titel: "Informatieblad aanleg en beheer vogel- of geriefhoutbosje (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_vogelbosje-of-geriefhoutbosje.pdf"
+      - titel: "Hakhoutbosje (Landschap Overijssel, veelgestelde vragen)"
+        url: "https://landschapoverijssel.nl/veelgestelde-vragen/hakhoutbosje"
 
   - id: knotbomen
     eenheid: m
@@ -232,7 +671,71 @@ vormen:
       https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_knotboom.pdf
       (minstens 3 m, 5-6 m landschappelijk het beste); Landschap Overijssel,
       https://landschapoverijssel.nl/veelgestelde-vragen/knotbomen (minimaal 6 m
-      in de rij)
+      in de rij); aanvulling: SLG kennisbank Knotboom,
+      https://slgelderland.nl/kennisbank/knotboom (op nattere gronden vooral
+      knotwilgen en knotelzen, knoteiken op drogere delen zoals essen- en
+      kampenlandschap, knotessen in vrijwel alle landschapstypen; om en om
+      knotten); SLG informatieblad Knotbomen (meestal een wilg; stam de eerste
+      jaren vrij houden van takken; knotten om de 4 tot 6 jaar tussen half
+      november en half maart, op 2-3 cm van de stam, haaks); RCE, hoofdstuk
+      Knotbomen (soorten per regio: in laagveengebieden en langs rivieren en
+      dijken wilgen en populieren, vooral in het laagveen ook es; knotcyclus
+      wilg en populier circa 4 jaar, es 5-6, eik 7-8; watermerkziekte; jonge
+      knotwilg stevig snoeien; bomen met een te zware kroon vallen om);
+      Landschap Overijssel knotbomen (hoofdsoorten schietwilg, zomereik,
+      winterlinde; eik en linde na 5 jaar knotten; wilg en linde gemiddeld om
+      de 3 jaar; knotten bij takdikte 6-8 cm); Landschap Erfgoed Utrecht, Help
+      de wilde bij: knotbomen,
+      https://www.landschaperfgoedutrecht.nl/media/6093/help-de-wilde-bij-knotbomen.pdf
+      (gefaseerd knotten, niet de hele rij tegelijk)
+    soortkeuze: een
+    soortkeuze_toelichting: >-
+      Plant per rij één soort, afgestemd op de grond: op natte grond vooral
+      wilg (en els), op drogere gronden zoals essen en kampen ook eik, terwijl
+      es in vrijwel alle landschappen voorkomt (SLG). In het rivierengebied en
+      het laagveen staan langs sloten, rivieren en dijken vooral wilgen en
+      populieren, in het laagveen ook es (RCE); Landschap Overijssel noemt
+      schietwilg als hoofdsoort. Plantwijze en knotcyclus verschillen per soort,
+      dus één soort per rij houdt aanleg en beheer gelijkmatig.
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst.
+      - >-
+        Wilg plant je als staak: een rechte tak van een bestaande knotboom van
+        250-300 cm lang en ongeveer 5 cm dik. Gebruik geen tak met een bruine
+        stip of vlek in het hart, want dat wijst op watermerkziekte.
+      - >-
+        Schil de staak onderaan over de eerste meter, maak een gat met een
+        grondboor of spade en steek de staak ongeveer 1 meter diep in de grond.
+        Haal de zijtakken weg en knot de staak op minimaal 2 meter hoogte.
+      - >-
+        Els, es, populier en eik plant je als bewortelde stek van ongeveer 250
+        cm in een plantgat van 40 x 40 cm; zaag hem af op minimaal 2 meter. Eik
+        en linde kun je ook als gewone boom planten en na ongeveer vijf jaar op
+        de gewenste hoogte knotten.
+      - >-
+        Plant de bomen minstens 3 meter uit elkaar; 5 à 6 meter is
+        landschappelijk het beste, en ze hoeven niet strak op een rij.
+      - >-
+        Zet bij vee een raster op 2 meter afstand van de bomen.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden. Houd de eerste jaren de
+      stam vrij van zijtakken, zodat alleen de top uitloopt; een jonge
+      knotwilg moet je daarvoor stevig snoeien, ook in de zomer. Knot daarna
+      regelmatig tussen half november en half maart: wilg en populier
+      gemiddeld eens per drie à vier jaar, es eens per vijf à zes jaar en eik
+      eens per zeven à acht jaar; als richtlijn knot je wanneer de takken 6 tot
+      8 cm dik zijn. Zaag de takken haaks af op 2 à 3 cm van de knot. Knot om
+      en om of gefaseerd in plaats van de hele rij tegelijk, zodat er voedsel en
+      schuilplek blijft voor bijen, vogels en vleermuizen. Wacht je te lang,
+      dan wordt de kroon te zwaar en scheurt de knot open of valt de boom om.
+    meer_lezen:
+      - titel: "Knotboom (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/knotboom"
+      - titel: "Informatieblad aanleg en beheer knotbomen (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_knotboom.pdf"
+      - titel: "Knotbomen (Landschap Overijssel, veelgestelde vragen)"
+        url: "https://landschapoverijssel.nl/veelgestelde-vragen/knotbomen"
 
   - id: griend
     eenheid: m2
@@ -247,7 +750,48 @@ vormen:
       stobbe afgezet (hakgriend). Voor de plantdichtheid geven de bronnen geen
       richtlijn; vraag hiervoor advies bij de landschapsbeheerorganisatie in je
       provincie.
-    bron: "De Landschapswijzer (LEU 2021), p. 16 Griend"
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 16 Griend; aanvulling: RCE, hoofdstuk
+      Griend (snijgriend jaarlijks, hakgriend eens in de twee à vier jaar;
+      traditioneel elk jaar een deel, na hooguit vier jaar rond; inboet met
+      plantmateriaal uit de griend zelf; letten op de wilgensoort die van
+      oudsher is gebruikt; sloot op diepte, wal herstellen); SLG kennisbank
+      Griend, https://slgelderland.nl/kennisbank/griend (natte percelen, in het
+      kommenlandschap op natte, zware klei; tenen jaarlijks in de winter
+      gesneden); content/maatregelen.yaml (zonder beheer wordt het wilgenbos)
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      Een griend bestaat uit wilgen, soms met es; LEU spreekt van verschillende
+      soorten wilg. Een vaste soortverdeling per perceel geven de bronnen niet;
+      RCE adviseert bij herstel aan te sluiten bij de wilgensoort die er van
+      oudsher stond.
+    aanleg_stappen:
+      - >-
+        Kies een nat perceel: grienden liggen van oudsher op natte, zware
+        kleigronden in de kommen en uiterwaarden van het rivierengebied.
+      - >-
+        Zorg voor een sloot rond de griend en houd die op diepte.
+      - >-
+        Sluit bij de soortkeuze aan bij de wilgensoort die in de streek of op
+        het perceel van oudsher is gebruikt.
+      - >-
+        Vul open plekken in een bestaande griend aan met plantmateriaal uit de
+        griend zelf.
+      - >-
+        Vraag voor plantdichtheid en plantmateriaal advies bij de
+        landschapsbeheerorganisatie in je provincie.
+    beheer: >-
+      Een snijgriend snijd je elk jaar in de winter voor dunne tenen; een
+      hakgriend zet je om de paar jaar tot op de stobbe af (RCE: eens in de twee
+      à vier jaar; LEU: eens in de vier tot zes jaar). Bij een groter perceel
+      zet je elk jaar een deel af, zodat het hele perceel binnen enkele jaren
+      rond is en er altijd verschillende leeftijden naast elkaar staan. Bind de
+      takken tot bossen en voer ze af. Houd de sloten op diepte en herstel
+      schade aan de wal. Zonder afzetten groeit een griend door tot opgaand
+      wilgenbos.
+    meer_lezen:
+      - titel: "Griend (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/griend"
 
   - id: elzensingel
     eenheid: m
@@ -270,7 +814,56 @@ vormen:
       https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Elzensingel.pdf
       (enkele rij, 1 m, bewortelde stek 200-250 cm, plantgat 40 x 40 cm);
       Landschap Overijssel, https://landschapoverijssel.nl/veelgestelde-vragen/elzensingel
-      (in het talud van sloten)
+      (in het talud van sloten); aanvulling: SLG kennisbank Elzensingel,
+      https://slgelderland.nl/kennisbank/elzensingel (de zwarte els bepaalt het
+      karakter; andere soorten kunnen ertussen groeien); SLG informatieblad
+      Elzensingel (opkuilen; vrij laten uitgroeien of eens in de 6 tot 10 jaar
+      afzetten tot 10-20 cm, begin november tot eind februari, gefaseerd,
+      stamhout grotendeels afvoeren, takkenril); Landschap Overijssel
+      elzensingel (hoofdsoort zwarte els, bijsoorten zachte berk, zomereik,
+      boswilg, schietwilg, meidoorn; afzetten om de 10 tot 15 jaar); RCE,
+      hoofdstuk Elzensingel (instandhouding vraagt hakhoutbeheer; cyclus tot 25
+      jaar afhankelijk van de vruchtbaarheid van de bodem)
+    soortkeuze: een
+    soortkeuze_toelichting: >-
+      Een elzensingel is een rij zwarte elzen: die soort bepaalt het karakter en
+      wordt als enkele rij aangeplant (SLG, Landschap Overijssel; LEU noemt
+      singels van alleen zwarte els kenmerkend voor Utrecht). Soorten als
+      zachte berk, boswilg, schietwilg en meidoorn horen er hooguit als bijsoort
+      tussen.
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst.
+      - >-
+        Gebruik bewortelde stek van zwarte els van 200-250 cm hoogte vanaf de
+        wortelhals. Kun je niet direct planten, kuil de stekken dan in op een
+        vochtige, schaduwrijke plek.
+      - >-
+        Plant één rij op ongeveer 1 meter afstand in onbewerkte grond, meestal
+        in het talud langs een sloot, aan één of aan beide zijden.
+      - >-
+        Graaf plantgaten van ongeveer 40 x 40 cm, ruim genoeg voor het
+        wortelgestel; een boompaal is niet nodig.
+      - >-
+        Zet bij vee een raster op minimaal 1 meter afstand van de singel.
+    beheer: >-
+      Je kunt een elzensingel vrij laten uitgroeien tot volwassen bomen; dan is
+      weinig beheer nodig. Wil je een dichte singel, beheer hem dan als
+      hakhout: zet de elzen tussen begin november en eind februari af tot 10 à
+      20 cm boven de grond, eens per 6 tot 10 jaar (SLG) of 10 tot 15 jaar
+      (Landschap Overijssel). Werk gefaseerd, elk jaar een deel, en laat
+      eventueel enkele bomen staan. Voer het meeste stamhout af; stapel een
+      deel en verwerk tak- en tophout in een takkenril als schuilplek voor
+      kleine dieren. Volgens RCE blijft een elzensingel alleen als singel
+      bestaan met hakhoutbeheer; afhankelijk van de vruchtbaarheid van de bodem
+      kan de cyclus oplopen tot 25 jaar.
+    meer_lezen:
+      - titel: "Elzensingel (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/elzensingel"
+      - titel: "Informatieblad aanleg en beheer elzensingel (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Elzensingel.pdf"
+      - titel: "Elzensingel (Landschap Overijssel, veelgestelde vragen)"
+        url: "https://landschapoverijssel.nl/veelgestelde-vragen/elzensingel"
 
   - id: bloemrijke_zoom
     eenheid: m
@@ -285,7 +878,48 @@ vormen:
       vrij en maai die één keer per jaar in de nazomer, met afvoer van het
       maaisel. Maai gefaseerd en laat elk jaar een deel staan. De
       struikenmantel ertussen zet je eens in de vijf tot tien jaar terug.
-    bron: "content/maatregelen.yaml (bloemrijke_zoom: breedte, maaibeheer)"
+    bron: >-
+      content/maatregelen.yaml (bloemrijke_zoom: breedte, maaibeheer);
+      aanvulling: Ecopedia, Zoom, https://www.ecopedia.be/encyclopedie/zoom
+      (zoom en mantel als overgang van bos naar grasland; extensief maaibeheer
+      verhoogt de botanische waarde; zomen op sterk bemeste grond zijn
+      soortenarm, met distels en brandnetels); Ecopedia, Mantel,
+      https://www.ecopedia.be/encyclopedie/mantel (struiken zoals sleedoorn,
+      Gelderse roos en vlier); SLG kennisbank Struweel,
+      https://slgelderland.nl/kennisbank/struweel (struweel als mantel tussen
+      bomen en kruidenrijke zoom); SLG kennisbank Kruidachtige elementen,
+      https://slgelderland.nl/kennisbank/kruidachtige-elementen (maaien en
+      afvoeren; overstaande stengels als overwinteringsplek)
+    soortkeuze: mix
+    aanleg_stappen:
+      - >-
+        Kies de zonzijde van een bestaand bosje, houtwal of haag en houd daar
+        een strook van twee tot zes meter breed vrij.
+      - >-
+        Bemest de strook niet: een zoom op sterk bemeste grond blijft
+        soortenarm en raakt overwoekerd door distels en brandnetels.
+      - >-
+        Laat tussen de bomen en de kruidenstrook een mantel van struiken staan,
+        zoals sleedoorn, Gelderse roos of vlier, zodat de overgang geleidelijk
+        verloopt.
+      - >-
+        Begin meteen met maaien en afvoeren, zodat de grond verschraalt en de
+        kruiden de ruimte krijgen.
+    beheer: >-
+      Maai de kruidenzoom één keer per jaar in de nazomer en voer het maaisel
+      altijd af; verschraling is de sleutel. Maai gefaseerd en laat elk jaar
+      een deel staan: overstaande stengels zijn een overwinteringsplek voor
+      insecten. Zet de struikenmantel eens in de vijf tot tien jaar terug. Een
+      stabiel, extensief maaibeheer verhoogt met de jaren de waarde voor
+      planten; op voedselrijke grond waar niet wordt afgevoerd, overheersen
+      distels en brandnetels.
+    meer_lezen:
+      - titel: "Zoom (Ecopedia)"
+        url: "https://www.ecopedia.be/encyclopedie/zoom"
+      - titel: "Mantel (Ecopedia)"
+        url: "https://www.ecopedia.be/encyclopedie/mantel"
+      - titel: "Struweel, mantel en zoom (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/struweel"
 
   - id: graft
     eenheid: m
@@ -298,9 +932,38 @@ vormen:
       Een graft is een strook struiken en bomen op de perceelgrens dwars op de
       helling, die afspoelende grond tegenhoudt. Laat bij aanleg en herstel de
       grondwal en de wortels intact, want die houden de helling vast. Voor
-      plantafstanden geven de bronnen geen richtlijn; vraag advies bij IKL in
-      Limburg.
-    bron: "content/maatregelen.yaml (graft); geen plantafstand gevonden in LEU of bij IKL"
+      plantafstanden geven de bronnen geen richtlijn; vraag advies bij de
+      landschapsbeheerorganisatie in Limburg.
+    bron: >-
+      content/maatregelen.yaml (graft); geen plantafstand gevonden in LEU of
+      bij de Limburgse landschapsbeheerorganisaties; aanvulling: RCE,
+      hoofdstuk Hakhout (graften zijn lijnvormige
+      hakhoutaanplant parallel aan de hoogtelijnen; door verwaarlozing blijven
+      enkele zware bomen over die kunnen omvallen, daarom het hakhoutbeheer
+      voortzetten); Ecopedia, Graft, https://www.ecopedia.be/encyclopedie/graft
+      (graften onderbreken de helling, gaan erosie tegen en lopen evenwijdig
+      aan de hoogtelijnen)
+    soortkeuze: mix
+    aanleg_stappen:
+      - >-
+        Leg de beplanting aan als strook evenwijdig aan de hoogtelijnen, dwars
+        op de helling, zodat hij afspoelende grond opvangt.
+      - >-
+        Laat bij herstel de grondwal en de wortels intact; juist die houden de
+        helling vast.
+      - >-
+        Plant de strook als hakhout aan; voor soortkeuze en plantafstanden geven
+        de bronnen geen richtlijn, dus vraag advies bij de
+        landschapsbeheerorganisatie in Limburg.
+    beheer: >-
+      Beheer de graft als hakhout. Zet de struiklaag gefaseerd af, in een
+      cyclus van zes tot vijftien jaar, zodat nooit de hele strook tegelijk kaal
+      is. Laat daarbij de wortels en de grondwal intact, want die houden de
+      helling vast. Zonder hakhoutbeheer groeit een graft uit tot
+      enkele zware, losse bomen, die kunnen omvallen.
+    meer_lezen:
+      - titel: "Graft (Ecopedia)"
+        url: "https://www.ecopedia.be/encyclopedie/graft"
 
   - id: houtkade
     eenheid: m
@@ -315,7 +978,40 @@ vormen:
       de kade. Bij een tiendweg ligt aan beide zijden een watervoerende sloot.
       Voor plantafstanden geven de bronnen geen richtlijn; overleg met het
       waterschap voordat je aan een kade werkt.
-    bron: "De Landschapswijzer (LEU 2021), p. 5 Houtkade"
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 5 Houtkade (afzetten eens per 10 tot
+      15 jaar, gefaseerd, eventueel met overstaanders); aanvulling: RCE,
+      hoofdstuk Tiendweg, houtkade en landscheiding (hakhout op kades vaak els,
+      ook es, met struiken als vlier en roos, ongeveer eens per zes jaar
+      afzetten; knotbomen op de kade eens per drie à vier jaar; oeverzone
+      ongemoeid laten of alleen in het najaar maaien; geen bagger op de kade;
+      weggeslagen delen aanvullen en beschoeien; schade door muskusratten)
+    soortkeuze: mix
+    aanleg_stappen:
+      - >-
+        Overleg vooraf met het waterschap voordat je aan een kade of aan de
+        sloten ernaast werkt.
+      - >-
+        Herstel eerst het kadelichaam: vul weggeslagen delen en zwakke plekken
+        aan. Waar aan beide zijden water ligt, moet het nieuwe deel beschoeid
+        worden.
+      - >-
+        Beplant de kade met hakhout van onder meer zwarte els en es, aangevuld
+        met struiken als meidoorn, lijsterbes, vlier en roos, of met knotwilgen.
+      - >-
+        Voor plantafstanden geven de bronnen geen richtlijn; vraag advies bij
+        de landschapsbeheerorganisatie in je provincie.
+    beheer: >-
+      Zet het hakhout gefaseerd af en laat eventueel enkele bomen staan als
+      overstaander: LEU noemt eens per 10 tot 15 jaar, RCE voor hakhout op
+      kades ongeveer eens per zes jaar. Knotbomen op of langs de kade knot je
+      gefaseerd, eens per drie à vier jaar. Laat de oeverzone ongemoeid of maai
+      hem alleen in het najaar, en stort geen bagger op de kade. Houd de
+      sloten op diepte en herstel afslag of graafschade, bijvoorbeeld van
+      muskusratten, op tijd.
+    meer_lezen:
+      - titel: "De Landschapswijzer, p. 5 Houtkade (Landschap Erfgoed Utrecht, 2021, pdf)"
+        url: "https://www.provincie-utrecht.nl/sites/default/files/2021-04/de-interactieve-landschapswijzer%281%29.pdf"
 
   - id: vlechtheg
     eenheid: m
@@ -333,7 +1029,56 @@ vormen:
     bron: >-
       content/maatregelen.yaml (vlechtheg); SLG informatieblad Struweelhaag,
       https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_struweelhaag.pdf
-      (leggen en invlechten)
+      (leggen en invlechten); aanvulling: Kenniscentrum Immaterieel Erfgoed
+      Nederland, Maasheggenvlechten,
+      https://www.immaterieelerfgoed.nl/nl/maasheggenvlechten (alleen levend
+      materiaal, bij voorkeur meidoorn; stammen polsdik; staanders ongeveer om
+      de meter, ingezaagd op 120-130 cm; liggers schuin ingezaagd met een
+      verbinding van minimaal 1,5 cm; alleen handgereedschap; alleen in de
+      winter); RCE, hoofdstuk Heggen en hagen (Maasheggen zijn gevlochten
+      meidoornhagen; verticale takken twee à drie jaar laten doorgroeien voor
+      het vlechtonderhoud; alternatief: jaarlijks de zijkant en periodiek de
+      bovenkant scheren); Het Limburgs Landschap, Heggen (lente 2023),
+      https://www.limburgs-landschap.nl/wp-content/uploads/2023/03/2023-Heggen.pdf
+      (bacterievuur in meidoorn, bestrijdingsplicht in grote delen van Limburg;
+      autochtone meidoorn van lokale herkomst minder vatbaar); SLG kennisbank
+      Struweelhaag (voor gevlochten doornhagen vooral meidoorn en sleedoorn)
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      Meidoorn is de basis: voor het Maasheggenvlechten wordt bij voorkeur
+      meidoorn gebruikt (Kenniscentrum Immaterieel Erfgoed). Voor gevlochten
+      veekeringen plantten boeren vooral meidoorn en sleedoorn (SLG), dus een
+      beperkte menging met andere doornige struiken past.
+    aanleg_stappen:
+      - >-
+        Plant de heg aan als een struweelhaag van vooral meidoorn, bij voorkeur
+        met autochtoon plantmateriaal van lokale herkomst; dat is minder vatbaar
+        voor bacterievuur.
+      - >-
+        Laat de struiken vrij uitgroeien tot de stammen ongeveer polsdik zijn.
+      - >-
+        Snoei de heg in de winter flink uit en kies ongeveer om de meter een
+        staander; die zaag je op 120 tot 130 cm hoogte in.
+      - >-
+        Zaag de stammen die je neerlegt (liggers) schuin in met een snoeizaag of
+        hiep. Laat een verbinding van minimaal 1,5 cm heel, zodat de sapstroom
+        blijft lopen.
+      - >-
+        Buig de liggers om en vlecht ze tussen de staanders. Werk alleen met
+        handgereedschap en leer het vak bij een cursus of vrijwilligersgroep.
+    beheer: >-
+      Na het vlechten loopt de heg opnieuw uit en wordt hij van onder tot boven
+      dicht. Laat de verticale takken twee à drie jaar doorgroeien voor het
+      volgende vlechtonderhoud. Is vlechten te arbeidsintensief, scheer de heg
+      dan elk jaar aan de zijkant en periodiek aan de bovenkant, zodat hij smal
+      en dicht blijft. Vlecht alleen in de winter, buiten het broedseizoen.
+      Meidoorn is gevoelig voor bacterievuur; in grote delen van Limburg geldt
+      een plicht om een besmette heg terug te zetten of te rooien.
+    meer_lezen:
+      - titel: "Maasheggenvlechten (Kenniscentrum Immaterieel Erfgoed Nederland)"
+        url: "https://www.immaterieelerfgoed.nl/nl/maasheggenvlechten"
+      - titel: "Informatieblad struweelhaag, met leggen en invlechten (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_struweelhaag.pdf"
 
   - id: natuurvriendelijke_oever
     eenheid: m
@@ -349,7 +1094,38 @@ vormen:
       Overleg vooraf met het waterschap, want dat gaat over de sloten.
     bron: >-
       De Landschapswijzer (LEU 2021), p. 19 Natuurvriendelijke oever;
-      content/maatregelen.yaml (overleg waterschap)
+      content/maatregelen.yaml (overleg waterschap); aanvulling: LEU p. 19
+      (oever maaien eens per 1 tot 2 jaar, oever en sloot gefaseerd; begroeiing
+      na 3 tot 5 jaar, mede afhankelijk van bodem en waterkwaliteit); SLG
+      kennisbank Natuurvriendelijke oever,
+      https://slgelderland.nl/kennisbank/natuurvriendelijke-oever (plas- of
+      drasberm of talud van minimaal 1:3; 3 tot 10 m breed en minimaal 25 m
+      lang; gefaseerd maaien; waterafvoer en onderhoud van de watergang moeten
+      mogelijk blijven); content/maatregelen.yaml (maaisel afvoeren)
+    soortkeuze: mix
+    aanleg_stappen:
+      - >-
+        Overleg vooraf met het waterschap; de waterafvoer en het onderhoud van
+        de watergang moeten mogelijk blijven.
+      - >-
+        Graaf de oever af tot een flauw talud van minimaal 1:3, maak een plas-
+        of drasberm, of combineer beide.
+      - >-
+        Maak de oever bij voorkeur 3 tot 10 meter breed en minimaal 25 meter
+        lang.
+      - >-
+        Laat oever- en waterplanten zich vanzelf vestigen; na drie tot vijf
+        jaar is de oever begroeid met soorten die bij de streek horen.
+    beheer: >-
+      Maai de oever eens per één tot twee jaar en voer het maaisel af. Maai de
+      oever en schoon de sloot bij voorkeur gefaseerd, zodat er steeds een deel
+      blijft staan als schuil- en leefgebied voor dieren. Hoe snel de oever
+      begroeid raakt, hangt mede af van de bodem en de waterkwaliteit. Stem het
+      beheer af op de functie van de watergang en op de afspraken met het
+      waterschap.
+    meer_lezen:
+      - titel: "Natuurvriendelijke oever (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/natuurvriendelijke-oever"
 
   - id: poel
     eenheid: m2
@@ -371,7 +1147,47 @@ vormen:
       sloten, landbiotoop); SLG informatieblad Poel,
       https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Poel.pdf
       (zonnige plek, taluds 1:8-1:10 noord en max. 1:3 zuid, diepte 50 cm onder
-      laagste grondwaterstand en max. 2 m, vergunning, niets uitzetten)
+      laagste grondwaterstand en max. 2 m, vergunning, niets uitzetten);
+      aanvulling: SLG informatieblad Poel (bestemming voor de vrijkomende grond;
+      struweel aan de noordzijde als landbiotoop; uitzetten van amfibieën
+      wettelijk verboden; jaarlijks opslag van els en wilg verwijderen en de
+      kanten maaien; gemiddeld eens per 6 jaar gefaseerd opschonen, begin
+      september tot half oktober); LEU p. 18 (gefaseerd schonen eens in de 2
+      tot 5 jaar, afhankelijk van het dichtgroeien); SLG kennisbank Poel,
+      https://slgelderland.nl/kennisbank/poel
+    soortkeuze: mix
+    aanleg_stappen:
+      - >-
+        Vraag bij de gemeente na welke vergunning nodig is (aanleg- of
+        ontgrondingsvergunning) en bepaal vooraf waar de vrijkomende grond
+        heen gaat, bij voorkeur verspreid over het land.
+      - >-
+        Kies een zonnige plek, los van sloten en ander water.
+      - >-
+        Graaf tot 50 cm onder de laagste grondwaterstand, maar bij voorkeur niet
+        dieper dan 2 meter onder het maaiveld.
+      - >-
+        Maak de noordoever zo flauw mogelijk (1:8 tot 1:10); de zuidoever mag
+        niet steiler zijn dan 1:3.
+      - >-
+        Plant struweel als landbiotoop aan de noordkant, op enige afstand van
+        de oever.
+      - >-
+        Zet geen planten, vissen of dieren uit; amfibieën komen vanzelf, en
+        uitzetten is voor hen zelfs wettelijk verboden.
+    beheer: >-
+      Verwijder elk jaar opslag van els en wilg en maai de kanten. Schoon de
+      poel gefaseerd: gemiddeld eens per zes jaar (SLG) of eens per twee tot
+      vijf jaar (LEU), afhankelijk van de grootte en van hoe snel hij
+      dichtgroeit met water- en oeverplanten. Doe bijvoorbeeld het ene jaar de
+      oostkant en het volgende jaar de westkant, zodat de noordoever steeds
+      deels intact blijft. Werk tussen begin september en half oktober, als er
+      nauwelijks amfibieën in het water zitten.
+    meer_lezen:
+      - titel: "Poel (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/poel"
+      - titel: "Informatieblad aanleg en beheer poel (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_Poel.pdf"
 
   - id: rietzoom
     eenheid: m2
@@ -385,7 +1201,36 @@ vormen:
       grondwaterstand. Voor een bloemrijk rietland maai je jaarlijks tussen half
       augustus en half september en voer je het maaisel af; voor overjarig riet
       maai je eens in de twee tot drie jaar, bij voorkeur bij vorst.
-    bron: "De Landschapswijzer (LEU 2021), p. 20 Rietlandje"
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 20 Rietlandje (kenmerkende soorten van
+      bloemrijk rietland; overjarig riet voor rietzanger en kleine karekiet);
+      aanvulling: SLG kennisbank Rietkraag,
+      https://slgelderland.nl/kennisbank/rietkraag (strook riet langs sloot,
+      poel of wetering; periodiek maaien; zonder maaien dichter en ruiger, met
+      opslag van struiken en bomen; maaisel bruikbaar voor een broeihoop)
+    soortkeuze: mix
+    aanleg_stappen:
+      - >-
+        Kies een laaggelegen plek met een hoge grondwaterstand, bijvoorbeeld een
+        nat perceel of een strook langs een sloot, poel of wetering.
+      - >-
+        Laat riet en moerasplanten zich vanzelf vestigen; aanplant is
+        doorgaans niet nodig.
+      - >-
+        Bepaal vooraf het doel: een bloemrijk rietland dat je jaarlijks maait,
+        of overjarig riet als leefgebied voor rietvogels.
+    beheer: >-
+      Voor een bloemrijk rietland met soorten als dotterbloem, echte
+      koekoeksbloem en grote ratelaar maai je jaarlijks tussen half augustus en
+      half september en voer je het maaisel af. Voor overjarig riet, leefgebied
+      van onder meer rietzanger en kleine karekiet, volstaat maaien eens per
+      twee à drie jaar, het liefst bij vorst zodat de bodem zo min mogelijk
+      beschadigt. Zonder maaien wordt een rietkraag dichter en ruiger en raakt
+      hij geleidelijk begroeid met struiken en bomen. Het rietmaaisel kun je
+      hergebruiken, bijvoorbeeld in een broeihoop.
+    meer_lezen:
+      - titel: "Rietkraag (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/rietkraag"
 
   - id: boomgroep
     eenheid: stuks
@@ -399,7 +1244,49 @@ vormen:
       verschillende boomsoorten, dan is de groep minder kwetsbaar voor plagen
       zoals de eikenprocessierups. Snoei de jonge bomen de eerste vijf jaar op
       vorm en bescherm ze tegen vraat door vee.
-    bron: "De Landschapswijzer (LEU 2021), p. 9 Boomgroep"
+    bron: >-
+      De Landschapswijzer (LEU 2021), p. 9 Boomgroep; aanvulling: SLG
+      kennisbank Boomgroep, https://slgelderland.nl/kennisbank/boomgroep (bomen
+      van dezelfde soort of van verschillende soorten); SLG informatieblad
+      Solitaire boom en bomengroep,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_SOLITAIRE-BOOM-EN-BOMENGROEP.pdf
+      (laanboom 10-12 cm, plantgat 70 x 70 x 70 cm, minimale plantafstand 6 m,
+      boompaal zuidwest, raster 2 m, water twee jaar, nauwelijks beheer, snoei
+      in de winter behalve haagbeuk, walnoot, paardenkastanje, esdoorn en berk,
+      paal en band na 4-5 jaar weg)
+    soortkeuze: mix
+    soortkeuze_toelichting: >-
+      De bomen in een boomgroep kunnen van dezelfde soort zijn of van
+      verschillende soorten (SLG). LEU raadt verschillende soorten aan, omdat de
+      groep dan minder kwetsbaar is voor plagen zoals de eikenprocessierups.
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst,
+        laanbomen met een stamomtrek van minimaal 10-12 cm.
+      - >-
+        Zet de bomen ruim uit elkaar, minimaal 6 meter; een volwassen boom
+        krijgt al snel een kroon van 10 meter breed.
+      - >-
+        Graaf per boom een plantgat van ongeveer 70 x 70 x 70 cm en spit de
+        bodem los.
+      - >-
+        Zet een boompaal van onbehandeld hout op ongeveer 15 cm van de boom aan
+        de zuidwestkant en bind de boom vast met boomtouw in een 8-vorm.
+      - >-
+        Zet bij vee een raster op 2 meter afstand van de groep.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden. Snoei jonge bomen de
+      eerste vijf jaar op vorm; daarna is gemiddeld eens per tien jaar een
+      snoeibeurt genoeg, met tussentijds het weghalen van dood hout. Verder is
+      weinig beheer nodig: verwijder waar nodig waterlot en schurende takken.
+      Snoei in de winter, behalve haagbeuk, walnoot, paardenkastanje, esdoorn
+      en berk: die snoei je van september tot begin januari, omdat ze anders
+      gaan bloeden. Haal paal en boomband na 4 tot 5 jaar weg.
+    meer_lezen:
+      - titel: "Boomgroep (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/boomgroep"
+      - titel: "Informatieblad aanleg en beheer solitaire boom en bomengroep (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_SOLITAIRE-BOOM-EN-BOMENGROEP.pdf"
 
   - id: leiboom
     eenheid: stuks
@@ -413,4 +1300,58 @@ vormen:
       gevel. Snoei elk jaar, vaak en dun in plaats van zelden en zwaar.
     bron: >-
       De Landschapswijzer (LEU 2021), p. 61 Verklarende woordenlijst (Leiboom);
-      content/maatregelen.yaml (leiboom)
+      content/maatregelen.yaml (leiboom); aanvulling: SLG informatieblad
+      Leibomen,
+      https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_leibomen.pdf
+      (van oudsher leilindes of leiperen; bij voorkeur 2 bomen of een oneven
+      aantal, symmetrisch; 4 tot 6 m uit elkaar en 2 tot 3 m uit de gevel;
+      laanboom 12-14 cm met kluit; plantgat 70 x 70 x 70 cm; raamwerk met
+      zijpalen van 5 m, eerste legger op circa 2,5 m, leggers 50-70 cm uit
+      elkaar; jaarlijks kaal snoeien in herfst of winter; raamwerk na 6-10 jaar
+      weg); SLG kennisbank Leiboom, https://slgelderland.nl/kennisbank/leiboom;
+      Landschap Overijssel, Plantwijzer knot- en leilinde,
+      https://www.landschapoverijssel.nl/media/3188/download/plantwijzerknotleilinde.pdf?v=1
+      (van oudsher knot- of leilindes voor de boerderij; kant-en-klare leilindes
+      vaak te laag; vormen vanuit een gewone boom; ook paardenkastanje, es of
+      iep geschikt)
+    soortkeuze: een
+    soortkeuze_toelichting: >-
+      Leibomen staan als paar of als rij voor de gevel, bij voorkeur
+      symmetrisch; van oudsher zijn het vooral lindes (de leilinde), soms
+      leiperen (SLG, LEU). Kies daarom één soort voor een gelijkmatig beeld;
+      Landschap Overijssel noemt naast linde ook paardenkastanje, es en iep als
+      geschikte zonneschermboom.
+    aanleg_stappen:
+      - >-
+        Plant tussen half november en half maart, op een dag zonder vorst, een
+        laanboom met kluit van 12-14 cm stamomtrek: voorgeleid in een klein
+        raamwerk, of zonder raamwerk als je de vorm zelf wilt bepalen.
+      - >-
+        Plant bij voorkeur twee bomen of een oneven aantal, 4 tot 6 meter uit
+        elkaar en 2 tot 3 meter uit de gevel; zet de stam niet voor een raam.
+      - >-
+        Graaf een plantgat van ongeveer 70 x 70 x 70 cm en spit de bodem los.
+      - >-
+        Zet een boompaal op ongeveer 15 cm van de boom aan de zuidwestkant en
+        bind de boom vast met boomtouw in een 8-vorm.
+      - >-
+        Bouw een raamwerk met stevige zijpalen van 5 meter aan weerszijden van
+        de rij en span daartussen draden om de leggers langs te leiden: de
+        eerste legger op ongeveer 2,5 meter hoogte, daarboven om de 50 tot 70
+        cm. Zo blijft het uitzicht vanuit het huis behouden.
+    beheer: >-
+      Geef de eerste twee jaar water in droge perioden. Snoei de leiboom elk
+      jaar in de herfst of winter helemaal kaal en leid nieuwe takken langs de
+      draden. Na 6 tot 10 jaar zijn boom en leggers stevig genoeg en kan het
+      raamwerk weg. Snoei vaak en dun in plaats van zelden en zwaar, want grote
+      zaagwonden rotten snel in. Begin je met een gewone boom, knip dan de
+      takken weg die naar voren en naar achteren groeien, snoei de onderste
+      takken tot ongeveer 2 meter hoogte weg en laat de takken in het begin
+      schuin omhoog wijzen, want met de jaren zakken ze.
+    meer_lezen:
+      - titel: "Leiboom (SLG kennisbank)"
+        url: "https://slgelderland.nl/kennisbank/leiboom"
+      - titel: "Informatieblad aanleg en beheer leibomen (SLG, pdf)"
+        url: "https://slgelderland.nl/assets/docs/pdf/SLG_Informatieblad_aanplantenbeheer_leibomen.pdf"
+      - titel: "Plantwijzer knot- en leilinde (Landschap Overijssel, pdf)"
+        url: "https://www.landschapoverijssel.nl/media/3188/download/plantwijzerknotleilinde.pdf?v=1"

@@ -11,7 +11,7 @@ from typing import List, Optional, Tuple
 from fastapi import APIRouter, Query
 from fastapi.responses import JSONResponse, PlainTextResponse
 
-from ..services.plan import bereken, beschikbaar, invoer_opties, plan_markdown
+from ..services.plan import bereken, beschikbaar, invoer_opties, parse_keuzes, plan_markdown
 
 router = APIRouter(tags=["plan"])
 
@@ -34,8 +34,12 @@ def plan_vormen():
         "De eenheid per vorm (meter, m² of stuks) staat in /api/plan/vormen. "
         "Het antwoord bevat per vorm het aantal benodigde planten, de verdeling "
         "over passende soorten, plantmateriaal, plantperiode, aanleg- en "
-        "beheeradvies. Met `format=md` komt hetzelfde plan terug als leesbaar "
-        "Markdown-document."
+        "beheeradvies, plus een gezamenlijke `bestellijst`. Met het optionele, "
+        "herhaalbare `kies=<vorm-id>:<soortslug>,<soortslug>` beperk je per vorm "
+        "de soorten (slug = Latijnse naam, bijv. `kies=knotbomen:salix-alba`); "
+        "vormen met `soortkeuze: een` (zoals knotbomen of een laan) rekenen "
+        "standaard met één soort. Met `format=md` komt hetzelfde plan terug "
+        "als leesbaar Markdown-document."
     ),
     responses={
         200: {"content": {"application/json": {}, "text/markdown": {}}},
@@ -46,6 +50,10 @@ def plan(
     vorm: List[str] = Query(
         default=[],
         description="Herhaalbaar: `<vorm-id>:<hoeveelheid>`, bijv. `houtsingel:100`."),
+    kies: List[str] = Query(
+        default=[],
+        description=("Optioneel, herhaalbaar: `<vorm-id>:<soortslug>,<soortslug>` — "
+                     "beperk de soorten van een vorm, bijv. `knotbomen:salix-alba`.")),
     format: Optional[str] = Query("json", description="`json` (standaard) of `md`."),
 ):
     items: List[Tuple[str, str]] = []
@@ -64,7 +72,7 @@ def plan(
             status_code=422,
         )
 
-    resultaat = bereken(items)
+    resultaat = bereken(items, keuzes=parse_keuzes(kies))
     fmt = str(format or "json").strip().lower()
     if fmt in ("md", "markdown"):
         return PlainTextResponse(plan_markdown(resultaat),

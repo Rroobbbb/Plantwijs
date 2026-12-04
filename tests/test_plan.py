@@ -61,6 +61,20 @@ FIXTURE = {
             "materiaal": "bosplantsoen", "plantperiode": "winter",
             "aanleg": "Plant dicht op elkaar.", "bron": "Testbron vlechtheg",
         },
+        {
+            # soortkeuze "een": traditioneel één soort per rij (knotbomencasus)
+            "id": "knotbomen", "eenheid": "m", "invoer_label": "lengte in meters",
+            "standaard": 60, "min": 6, "max": 2000,
+            "rijen": 1, "plantafstand_m": 6,
+            "soortkeuze": "een",
+            "soortkeuze_toelichting": "Een knotbomenrij bestaat uit één soort.",
+            "aanleg_stappen": ["Zet de staken uit.", "Plant en knot op hoogte."],
+            "beheer": "Knot elke drie tot zes jaar in de winter.",
+            "meer_lezen": [{"titel": "Testblad knotbomen",
+                            "url": "https://voorbeeld.test/knotbomen"}],
+            "materiaal": "staak 250-300 cm", "plantperiode": "winter",
+            "aanleg": "Plant op zes meter.", "bron": "Testbron knotbomen",
+        },
     ],
 }
 
@@ -120,6 +134,56 @@ def test_mix_percentages_sturen_de_verdeling(regels):
     assert sum(per_soort.values()) == 100
 
 
+def test_soortkeuze_een_rekent_met_een_soort(regels):
+    """Knotbomencasus: traditioneel één soort per rij, standaard de eerste."""
+    p = plan_service.bereken([("knotbomen", 300)])
+    v = p["vormen"][0]
+    assert v["soortkeuze"] == "een"
+    assert v["aantal_planten"] == 50
+    assert len(v["soorten"]) == 1, "zonder keuze rekent een een-vorm met één soort"
+    assert v["soorten"][0]["soort"].startswith("Schietwilg"), "eerste voorbeeldsoort is de standaard"
+    assert v["soorten"][0]["aantal"] == 50
+    assert len(v["alle_soorten"]) > 1, "de volledige lijst blijft beschikbaar om te wisselen"
+    assert v["soortkeuze_toelichting"]
+    assert v["aanleg_stappen"] == ["Zet de staken uit.", "Plant en knot op hoogte."]
+    assert v["beheer"].startswith("Knot elke")  # rekenregel wint van maatregelen-onderhoud
+    assert v["meer_lezen"][0]["url"].startswith("https://")
+
+
+def test_kies_parameter_stuurt_de_soorten(regels):
+    # een-vorm: wissel naar zwarte els
+    keuzes = plan_service.parse_keuzes(["knotbomen:alnus-glutinosa"])
+    p = plan_service.bereken([("knotbomen", 300)], keuzes=keuzes)
+    v = p["vormen"][0]
+    assert [s["soort"] for s in v["soorten"]] == ["Zwarte els (Alnus glutinosa)"]
+    assert v["soorten"][0]["aantal"] == 50
+
+    # mix-vorm: beperk tot twee soorten → gelijke verdeling, mix-percentages vervallen
+    keuzes2 = plan_service.parse_keuzes(["vlechtheg:crataegus-monogyna,prunus-spinosa"])
+    p2 = plan_service.bereken([("vlechtheg", 25)], keuzes=keuzes2)
+    per_soort = {s["soort"]: s["aantal"] for s in p2["vormen"][0]["soorten"]}
+    assert len(per_soort) == 2
+    assert sum(per_soort.values()) == 100
+    assert max(per_soort.values()) - min(per_soort.values()) <= 1  # gelijk verdeeld
+
+    # onbekende slugs vallen stil terug op de standaard
+    p3 = plan_service.bereken([("knotbomen", 300)],
+                              keuzes=plan_service.parse_keuzes(["knotbomen:bestaat-niet"]))
+    assert p3["vormen"][0]["soorten"][0]["soort"].startswith("Schietwilg")
+
+
+def test_bestellijst_telt_alles_op(regels):
+    p = plan_service.bereken([("houtsingel", 100), ("knotbomen", 300)])
+    assert p["totaal_planten"] == 251
+    lijst = {b["soort"]: b["aantal"] for b in p["bestellijst"]}
+    assert sum(lijst.values()) == 251
+    # de knotbomen-soort (schietwilg) telt mee in het totaaloverzicht
+    assert any(s.startswith("Schietwilg") for s in lijst)
+    # aflopend gesorteerd
+    aantallen = [b["aantal"] for b in p["bestellijst"]]
+    assert aantallen == sorted(aantallen, reverse=True)
+
+
 def test_hoeveelheid_wordt_geklemd_en_onbekende_vorm_overgeslagen(regels):
     p = plan_service.bereken([("houtsingel", 999999), ("tuinkabouter", 3)])
     assert p["vormen"][0]["hoeveelheid"] == 2000  # max uit de regel
@@ -131,6 +195,7 @@ def test_markdown_bevat_aantallen_en_disclaimer(regels):
         [("houtsingel", 100), ("poel", 150)]))
     assert "# Jouw beplantingsplan" in md
     assert "Benodigde planten:** 201" in md
+    assert "## Bestellijst (alles samen)" in md
     assert "Testdisclaimer." in md
 
 
@@ -153,6 +218,13 @@ def test_api_plan_json_en_md(regels, client):
     assert r.status_code == 200
     d = r.json()
     assert [v["id"] for v in d["vormen"]] == ["houtsingel", "poel"]
+    assert "bestellijst" in d
+
+    # kies-parameter werkt over de route
+    r2 = client.get("/api/plan", params=[("vorm", "knotbomen:300"),
+                                         ("kies", "knotbomen:alnus-glutinosa")])
+    soorten = r2.json()["vormen"][0]["soorten"]
+    assert [s["soort"] for s in soorten] == ["Zwarte els (Alnus glutinosa)"]
 
     md = client.get("/api/plan", params=[("vorm", "houtsingel:100"), ("format", "md")])
     assert md.status_code == 200
@@ -194,6 +266,16 @@ def test_echte_plan_regels_geldig():
         raw = yaml.safe_load(open(pad, encoding="utf-8"))
         for r in raw["vormen"]:
             assert str(r.get("bron") or "").strip(), (r.get("id"), "bron ontbreekt")
+            # sinds dec 2026: per vorm is vastgelegd of je één soort kiest
+            # (knotbomen, laan …) of juist mengt — inhoudelijk bepaald, met bron
+            assert r.get("soortkeuze") in ("een", "mix"), (
+                r.get("id"), "soortkeuze ontbreekt of ongeldig")
+            if r.get("soortkeuze") == "een":
+                assert str(r.get("soortkeuze_toelichting") or "").strip(), (
+                    r.get("id"), "een-vorm zonder toelichting")
+            for link in (r.get("meer_lezen") or []):
+                assert str(link.get("url") or "").startswith("https://"), (
+                    r.get("id"), "meer_lezen zonder https-url")
         # elke berekenbare vorm levert ook echt een aantal op
         for o in opties:
             if o["advies_only"]:

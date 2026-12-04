@@ -173,6 +173,7 @@ def test_pdf_met_vormen_bevat_beplantingsplan(client: TestClient, monkeypatch):
     assert "Houtsingel of erfsingel — 100 meter" in tekst
     assert "Benodigde planten: 201" in tekst  # 100 m / 1,5 m × 3 rijen
     assert "Poel of veedrinkpoel — 150" in tekst
+    assert "Bestellijst — alles samen" in tekst
     assert "Totaal benodigde planten: 201" in tekst
     # samenvatting bovenaan noemt het plan
     assert "In het kort" in tekst

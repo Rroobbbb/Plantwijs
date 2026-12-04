@@ -83,6 +83,10 @@ def advies_pdf(
         default=[],
         description="Optioneel, herhaalbaar: `<vorm-id>:<hoeveelheid>` — neemt het "
                     "beplantingsplan voor deze vormen op in het rapport (erfadvies)."),
+    kies: List[str] = Query(
+        default=[],
+        description="Optioneel, herhaalbaar: `<vorm-id>:<soortslug>,<soortslug>` — "
+                    "de soortkeuze per vorm, zoals in /api/plan."),
 ):
     """PDF-locatierapport voor één punt (docs/API.md § GET /advies/pdf).
 
@@ -119,6 +123,7 @@ def advies_pdf(
         bodem=bodem,
         beplantingstype=beplantingstype,
         plan_items=plan_items,
+        plan_keuzes=kies,
     )
     bestandsnaam = BESTANDSNAAM_ERFADVIES if plan_items else BESTANDSNAAM
     return Response(
