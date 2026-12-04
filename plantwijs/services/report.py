@@ -54,6 +54,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas as rl_canvas
 from reportlab.platypus import (
     CondPageBreak,
+    HRFlowable,
     Image as RLImage,
     KeepTogether,
     LongTable,
@@ -64,7 +65,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-from ..config import CONTENT_DIR, VERSION
+from ..config import CONTENT_DIR, STATIC_DIR, VERSION
 from .advies import stad_dorp, verrijk_advies
 from .dataset import _filter_plants_df, ensure_beplantingstype, get_df, status_filter_labels
 from .nsn import nsn_from_point
@@ -79,6 +80,7 @@ from .provincie import provincie_blok
 
 # ───────────────────── constanten
 BESTANDSNAAM = "beplantingswijzer_rapport.pdf"
+BESTANDSNAAM_ERFADVIES = "beplantingswijzer_erfadvies.pdf"
 TITEL = "Beplantingswijzer — Locatierapport"
 MAX_SOORTEN = 40
 
@@ -251,6 +253,62 @@ def _disclaimer() -> str:
     return tekst or STANDAARD_DISCLAIMER
 
 
+# ───────────────────── vormfoto's (optioneel, met bronvermelding)
+_FOTO_CACHE: Dict[str, Any] = {"data": None, "mtime": None}
+_FOTO_LOCK = threading.Lock()
+_FOTO_YAML = os.path.join(CONTENT_DIR, "fotoverantwoording.yaml")
+
+
+def _fotoverantwoording() -> Dict[str, Dict[str, str]]:
+    """content/fotoverantwoording.yaml als dict bestand→entry (mtime-gecachet).
+
+    Ontbreekt het bestand (nog), dan is de dict leeg en bouwt het rapport
+    gewoon zonder foto's.
+    """
+    try:
+        mtime = os.path.getmtime(_FOTO_YAML)
+    except OSError:
+        mtime = None
+    if _FOTO_CACHE["data"] is not None and _FOTO_CACHE["mtime"] == mtime:
+        return _FOTO_CACHE["data"]
+    with _FOTO_LOCK:
+        data: Dict[str, Dict[str, str]] = {}
+        if mtime is not None:
+            try:
+                with open(_FOTO_YAML, "r", encoding="utf-8") as f:
+                    raw = yaml.safe_load(f) or {}
+                for entry in raw.get("fotos") or []:
+                    if isinstance(entry, dict) and _tekst(entry.get("bestand")):
+                        data[_tekst(entry.get("bestand")).replace("\\", "/")] = entry
+            except Exception as e:
+                print("[REPORT] fotoverantwoording.yaml niet leesbaar:", e)
+        _FOTO_CACHE.update({"data": data, "mtime": mtime})
+    return _FOTO_CACHE["data"]
+
+
+def _vorm_foto(vorm_id: str) -> Tuple[Optional[str], str]:
+    """(pad, creditregel) van de vormfoto, of (None, "") zonder foto.
+
+    Zonder creditgegevens wordt de foto niet gebruikt: naamsvermelding is
+    verplicht bij de CC-licenties waar deze beelden onder vallen.
+    """
+    vid = _tekst(vorm_id).lower()
+    if not vid:
+        return None, ""
+    pad = os.path.join(STATIC_DIR, "assets", "vormen", f"{vid}.jpg")
+    if not os.path.exists(pad):
+        return None, ""
+    entry = _fotoverantwoording().get(f"vormen/{vid}.jpg")
+    if not entry:
+        return None, ""
+    maker = _tekst(entry.get("maker"))
+    licentie = _tekst(entry.get("licentie"))
+    if not (maker or licentie):
+        return None, ""
+    credit = "Foto: " + ", ".join(p for p in (maker, licentie) if p)
+    return pad, credit
+
+
 # ───────────────────── tekst-helpers
 def _tekst(waarde: Any) -> str:
     """Ruwe waarde naar één nette regel tekst (leeg blijft leeg)."""
@@ -321,6 +379,9 @@ def _stijlen() -> Dict[str, ParagraphStyle]:
         fontSize=8.5, leading=11.5, textColor=C_TEKST)
     s["klein_muted"] = ParagraphStyle(
         "PW_KleinMuted", parent=s["klein"], textColor=C_MUTED)
+    s["mini_muted"] = ParagraphStyle(
+        "PW_MiniMuted", parent=basis["Normal"], fontName="Helvetica",
+        fontSize=6.6, leading=8.4, textColor=C_MUTED)
     s["cel"] = ParagraphStyle(
         "PW_Cel", parent=basis["Normal"], fontName="Helvetica",
         fontSize=7.6, leading=9.6, textColor=C_TEKST)
@@ -452,10 +513,15 @@ SECTIE_RUIMTE = 40 * mm
 
 
 def _sectie(kop: str, intro: str, s: Dict[str, ParagraphStyle]) -> List[Any]:
-    """Sectiekop met introzin, die nooit alleen onder aan een pagina belandt."""
+    """Sectiekop met accentlijn en introzin; belandt nooit alleen onder aan een pagina."""
     return [
         CondPageBreak(SECTIE_RUIMTE),
-        KeepTogether([Paragraph(_esc(kop), s["kop"]), Paragraph(_esc(intro), s["tekst"])]),
+        KeepTogether([
+            Paragraph(_esc(kop), s["kop"]),
+            HRFlowable(width="100%", thickness=0.8, color=C_GROEN,
+                       spaceBefore=0, spaceAfter=5),
+            Paragraph(_esc(intro), s["tekst"]),
+        ]),
     ]
 
 
@@ -515,6 +581,66 @@ def _profieltabel(profiel: Dict[str, Optional[str]], s: Dict[str, ParagraphStyle
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
     ]))
     return tabel
+
+
+def _samenvattingsblok(
+    profiel: Dict[str, Optional[str]],
+    kennis: Dict[str, Any],
+    plan: Optional[Dict[str, Any]],
+    s: Dict[str, ParagraphStyle],
+) -> List[Any]:
+    """Kader "In het kort": het hele advies in vijf, zes regels."""
+    regels: List[Tuple[str, str]] = []
+
+    plaats = ", ".join(p for p in (_tekst(profiel.get("gemeente")),
+                                   _tekst(profiel.get("provincie"))) if p)
+    if plaats:
+        regels.append(("Plek", plaats))
+
+    landschap = kennis.get("landschap") or {}
+    for cat in ("nsn", "fgr"):
+        titel = _tekst((landschap.get(cat) or {}).get("titel"))
+        if titel:
+            regels.append(("Landschap", titel))
+            break
+
+    bodem_vocht = " — ".join(p for p in (_hoofdletter(profiel.get("bodem")),
+                                         _tekst(profiel.get("vocht"))) if p)
+    if bodem_vocht:
+        regels.append(("Bodem en vocht", bodem_vocht))
+
+    band = _tekst((kennis.get("wortelbare_diepte") or {}).get("band_cm"))
+    if band:
+        regels.append(("Wortelruimte", f"circa {band} cm"))
+
+    vormen = [_tekst(v.get("vorm")) for v in (kennis.get("aanbevolen_beplanting") or [])
+              if isinstance(v, dict) and _tekst(v.get("vorm"))]
+    if vormen:
+        regels.append(("Past hier het best", ", ".join(vormen[:3])))
+
+    if plan:
+        n = len(plan.get("vormen") or [])
+        delen = [f"{n} gekozen element{'' if n == 1 else 'en'}"]
+        if plan.get("totaal_planten"):
+            delen.insert(0, f"{int(plan['totaal_planten'])} planten")
+        regels.append(("Jouw plan", " in ".join(delen)))
+
+    if not regels:
+        return []
+
+    inhoud = [Paragraph("In het kort", s["subkop"])]
+    for label, waarde in regels:
+        inhoud.append(Paragraph(f"<b>{_esc(label)}.</b> {_esc(waarde)}", s["tekst"]))
+    kader = Table([[inhoud]], colWidths=[PAGINA_BREEDTE], hAlign="LEFT")
+    kader.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), C_ZACHT),
+        ("LINEBEFORE", (0, 0), (0, -1), 2.2, C_GROEN),
+        ("LEFTPADDING", (0, 0), (-1, -1), 9),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+        ("TOPPADDING", (0, 0), (-1, -1), 2),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+    ]))
+    return [Spacer(1, 3), kader]
 
 
 def _landschapsblok(landschap: Dict[str, Any], s: Dict[str, ParagraphStyle]) -> List[Any]:
@@ -629,26 +755,96 @@ def _plan_data(plan_items: Optional[List[Tuple[str, Any]]]) -> Optional[Dict[str
         return None
 
 
-def _planblok(plan: Dict[str, Any], s: Dict[str, ParagraphStyle]) -> List[Any]:
+def _plan_foto_cel(vorm_id: str, s: Dict[str, ParagraphStyle]) -> Optional[List[Any]]:
+    """Fotocel (afbeelding + verplichte creditregel) voor een planvorm, of None."""
+    pad, credit = _vorm_foto(vorm_id)
+    if not pad:
+        return None
+    try:
+        with Image.open(pad) as img:
+            breedte_px, hoogte_px = img.size
+        breedte = 30 * mm
+        hoogte = max(16 * mm, min(26 * mm, breedte * hoogte_px / max(1, breedte_px)))
+        return [RLImage(pad, width=breedte, height=hoogte),
+                Paragraph(_esc(credit), s["mini_muted"])]
+    except Exception as e:  # kapotte afbeelding mag het rapport nooit slopen
+        print("[REPORT] vormfoto niet bruikbaar:", vorm_id, e)
+        return None
+
+
+def _soorten_minitabel(v: Dict[str, Any], s: Dict[str, ParagraphStyle]) -> Optional[Table]:
+    """De soortverdeling van een planvorm in twee nette kolommen."""
+    paren = [(int(x.get("aantal") or 0), _tekst(x.get("soort")))
+             for x in (v.get("soorten") or []) if _tekst(x.get("soort"))]
+    if not paren:
+        return None
+    cellen = [Paragraph(f"<b>{aantal} ×</b> {_esc(soort)}", s["klein"])
+              for aantal, soort in paren]
+    helft = (len(cellen) + 1) // 2
+    rijen = []
+    for i in range(helft):
+        links = cellen[i]
+        rechts = cellen[helft + i] if helft + i < len(cellen) else Paragraph("", s["klein"])
+        rijen.append([links, rechts])
+    tabel = Table(rijen, colWidths=[PAGINA_BREEDTE / 2 - 2 * mm] * 2, hAlign="LEFT")
+    tabel.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LINEBELOW", (0, 0), (-1, -2), 0.25, C_LIJN),
+        ("LEFTPADDING", (0, 0), (-1, -1), 2),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+    ]))
+    return tabel
+
+
+def _planblok(plan: Dict[str, Any],
+              s: Dict[str, ParagraphStyle]) -> Tuple[List[Any], bool]:
+    """De plansectie; geeft ook terug of er foto's zijn gebruikt (bronnenlijst)."""
     uit: List[Any] = []
-    for v in plan.get("vormen") or []:
+    fotos_gebruikt = False
+    vormen = plan.get("vormen") or []
+    for nr, v in enumerate(vormen):
         try:
             h = float(v.get("hoeveelheid") or 0)
             getal = f"{h:.0f}" if h.is_integer() else f"{h:.1f}"
         except (TypeError, ValueError):
             getal = _tekst(v.get("hoeveelheid"))
+
         kop = Paragraph(
             f'{_esc(_tekst(v.get("vorm")))} — {_esc(getal)} '
             f'{_esc(_tekst(v.get("eenheid_label")))}', s["subkop"])
-        regels: List[Any] = [kop]
         if v.get("aantal_planten"):
-            soorten = ", ".join(
-                f'{int(x.get("aantal") or 0)} × {_tekst(x.get("soort"))}'
-                for x in (v.get("soorten") or []) if _tekst(x.get("soort")))
-            regels.append(Paragraph(
-                f'<b>Benodigde planten: {int(v["aantal_planten"])}.</b> {_esc(soorten)}',
-                s["tekst"]))
-        uit.append(KeepTogether(regels))
+            aantal = Paragraph(
+                f'<font color="#1d5c3f"><b>Benodigde planten: '
+                f'{int(v["aantal_planten"])}.</b></font>', s["tekst"])
+        else:
+            aantal = Paragraph(
+                "Aanleg- en beheeradvies; voor deze vorm rekenen we geen "
+                "plantaantallen.", s["klein_muted"])
+
+        foto_cel = _plan_foto_cel(_tekst(v.get("id")), s)
+        if foto_cel:
+            fotos_gebruikt = True
+            rij = Table([[foto_cel, [kop, aantal]]],
+                        colWidths=[34 * mm, PAGINA_BREEDTE - 34 * mm], hAlign="LEFT")
+            rij.setStyle(TableStyle([
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (0, 0), 6),
+                ("RIGHTPADDING", (1, 0), (1, 0), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]))
+            uit.append(KeepTogether([rij]))
+        else:
+            uit.append(KeepTogether([kop, aantal]))
+
+        minitabel = _soorten_minitabel(v, s)
+        if minitabel is not None:
+            uit.append(Spacer(1, 1))
+            uit.append(minitabel)
+            uit.append(Spacer(1, 2))
         for label, veld in (("Plantmateriaal", "materiaal"), ("Wanneer planten", "plantperiode"),
                             ("Aanleg", "aanleg"), ("Beheer", "beheer")):
             t = _tekst(v.get(veld))
@@ -657,14 +853,31 @@ def _planblok(plan: Dict[str, Any], s: Dict[str, ParagraphStyle]) -> List[Any]:
         bron = _tekst(v.get("bron"))
         if bron:
             uit.append(Paragraph(f"Bron: {_esc(bron)}", s["klein_muted"]))
-        uit.append(Spacer(1, 4))
+        if nr < len(vormen) - 1:
+            uit.append(Spacer(1, 5))
+            uit.append(HRFlowable(width="100%", thickness=0.4, color=C_LIJN, spaceAfter=5))
+        else:
+            uit.append(Spacer(1, 6))
+
     if plan.get("totaal_planten"):
-        uit.append(Paragraph(
-            f'<b>Totaal benodigde planten: {int(plan["totaal_planten"])}</b>', s["tekst"]))
+        kader = Table([[Paragraph(
+            f'<b>Totaal benodigde planten: {int(plan["totaal_planten"])}</b>',
+            s["tekst"])]],
+            colWidths=[PAGINA_BREEDTE], hAlign="LEFT")
+        kader.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), C_ZACHT),
+            ("LINEBEFORE", (0, 0), (0, -1), 2.2, C_AMBER),
+            ("LEFTPADDING", (0, 0), (-1, -1), 9),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+            ("TOPPADDING", (0, 0), (-1, -1), 6),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+        ]))
+        uit.append(kader)
+        uit.append(Spacer(1, 3))
     disclaimer = _tekst(plan.get("disclaimer"))
     if disclaimer:
         uit.append(Paragraph(_esc(disclaimer), s["klein_muted"]))
-    return uit
+    return uit, fotos_gebruikt
 
 
 def _stad_dorp_data(profiel: Dict[str, Optional[str]]) -> Optional[Dict[str, Any]]:
@@ -834,18 +1047,35 @@ class _GenummerdCanvas(rl_canvas.Canvas):
         self.restoreState()
 
 
-def _paginadecoratie(canv: rl_canvas.Canvas, doc, subtitel: str) -> None:
-    """Kop- en voetregel op elke pagina (het paginanummer komt uit de canvas)."""
+def _paginadecoratie(canv: rl_canvas.Canvas, doc, subtitel: str,
+                     doctype: str = "Locatierapport") -> None:
+    """Kop- en voetregel op elke pagina (het paginanummer komt uit de canvas).
+
+    Pagina 1 krijgt een volle groene kopband; vervolgpagina's de dunne lijn.
+    """
     canv.saveState()
-    canv.setStrokeColor(C_GROEN)
-    canv.setLineWidth(1.6)
-    canv.line(MARGE, A4[1] - MARGE + 6 * mm, A4[0] - MARGE, A4[1] - MARGE + 6 * mm)
-    canv.setFont("Helvetica-Bold", 7.5)
-    canv.setFillColor(C_GROEN)
-    canv.drawString(MARGE, A4[1] - MARGE + 8 * mm, "Beplantingswijzer")
-    canv.setFont("Helvetica", 7.5)
-    canv.setFillColor(C_MUTED)
-    canv.drawRightString(A4[0] - MARGE, A4[1] - MARGE + 8 * mm, "Locatierapport")
+    if canv.getPageNumber() == 1:
+        band_h = 13 * mm
+        canv.setFillColor(C_GROEN)
+        canv.rect(0, A4[1] - band_h, A4[0], band_h, stroke=0, fill=1)
+        canv.setFillColor(colors.white)
+        canv.setFont("Helvetica-Bold", 11.5)
+        canv.drawString(MARGE, A4[1] - band_h + 4.4 * mm, "Beplantingswijzer")
+        canv.setFont("Helvetica", 9)
+        canv.drawRightString(A4[0] - MARGE, A4[1] - band_h + 4.8 * mm, doctype)
+        # dun amber accent onder de band
+        canv.setFillColor(C_AMBER)
+        canv.rect(0, A4[1] - band_h - 0.9 * mm, A4[0], 0.9 * mm, stroke=0, fill=1)
+    else:
+        canv.setStrokeColor(C_GROEN)
+        canv.setLineWidth(1.6)
+        canv.line(MARGE, A4[1] - MARGE + 6 * mm, A4[0] - MARGE, A4[1] - MARGE + 6 * mm)
+        canv.setFont("Helvetica-Bold", 7.5)
+        canv.setFillColor(C_GROEN)
+        canv.drawString(MARGE, A4[1] - MARGE + 8 * mm, "Beplantingswijzer")
+        canv.setFont("Helvetica", 7.5)
+        canv.setFillColor(C_MUTED)
+        canv.drawRightString(A4[0] - MARGE, A4[1] - MARGE + 8 * mm, doctype)
 
     canv.setStrokeColor(C_LIJN)
     canv.setLineWidth(0.5)
@@ -903,13 +1133,22 @@ def maak_rapport(
     )
     coordinaten = f"{lat:.5f}, {lon:.5f}"
 
+    # Mét een beplantingsplan is dit een erfadvies; zonder een locatierapport.
+    plan_data = _plan_data(plan_items)
+    doctype = "Erfadvies" if plan_data else "Locatierapport"
+    titel_tekst = f"Beplantingswijzer — {doctype}"
+
     story: List[Any] = []
 
     # 1 ── kop
-    story.append(Paragraph(_esc(TITEL), s["titel"]))
+    story.append(Paragraph(_esc(titel_tekst), s["titel"]))
+    plaats = ", ".join(p for p in (_tekst(profiel.get("gemeente")),
+                                   _tekst(profiel.get("provincie"))) if p)
     story.append(Paragraph(
-        f"Opgesteld op {_esc(_datum_nl())} &nbsp;·&nbsp; "
-        f"Coördinaten (WGS84): <b>{_esc(coordinaten)}</b>", s["subtitel"]))
+        f"Opgesteld op {_esc(_datum_nl())}"
+        + (f" &nbsp;·&nbsp; {_esc(plaats)}" if plaats else "")
+        + f" &nbsp;·&nbsp; Coördinaten (WGS84): <b>{_esc(coordinaten)}</b>",
+        s["subtitel"]))
     story.append(Spacer(1, 7))
 
     # 2 ── kaartuitsnede
@@ -931,6 +1170,10 @@ def maak_rapport(
             "moment niet bereikbaar. De rest van het rapport is hierdoor niet beïnvloed.",
             s["klein_muted"]))
     story.append(Spacer(1, 4))
+
+    # 2b ── het hele advies in een paar regels
+    story.extend(_samenvattingsblok(profiel, kennis, plan_data, s))
+    story.append(Spacer(1, 2))
 
     # 3 ── jouw plek
     story.extend(_sectie(
@@ -969,22 +1212,25 @@ def maak_rapport(
     org_naam = _tekst(profiel.get("organisatie_naam"))
     if org_naam:
         org_url = _tekst(profiel.get("organisatie_url"))
-        waar = f" in {_tekst(profiel.get('provincie'))}" if _tekst(profiel.get("provincie")) else ""
+        # let op: niet door _esc halen mét voorloopspatie — _tekst() strips die
+        provincie_naam = _tekst(profiel.get("provincie"))
+        waar = f" in {_esc(provincie_naam)}" if provincie_naam else ""
         org_weergave = f"{org_naam} ({org_url})" if org_url else org_naam
         story.append(Paragraph(
             f"Hulp dichtbij: {_esc(org_weergave)} helpt bewoners en grondeigenaren"
-            f"{_esc(waar)} met advies over aanleg en beheer van streekeigen beplanting.",
+            f"{waar} met advies over aanleg en beheer van streekeigen beplanting.",
             s["tekst"]))
 
     # 6a ── jouw beplantingsplan (erfadvies; alleen met meegegeven vormen)
-    plan_data = _plan_data(plan_items)
+    plan_fotos_gebruikt = False
     if plan_data:
         story.extend(_sectie(
             "Jouw beplantingsplan",
             "Jouw keuze uit de beplantingsvormen, doorgerekend naar aantallen per "
             "soort, plantmateriaal en beheer. De aantallen zijn indicatief; rond "
             "ruim af en controleer de regels van gemeente en waterschap.", s))
-        story.extend(_planblok(plan_data, s))
+        plan_flow, plan_fotos_gebruikt = _planblok(plan_data, s)
+        story.extend(plan_flow)
 
     # 6b ── groen in stad en dorp (alleen op bebouwde plekken)
     stad = _stad_dorp_data(profiel)
@@ -1017,8 +1263,13 @@ def maak_rapport(
         Paragraph(f"<b>Let op.</b> {_esc(_disclaimer())} {_esc(DISCLAIMER_AANVULLING)}",
                   s["tekst"]),
     ]))
+    bronnen = list(BRONNENLIJST)
+    if plan_fotos_gebruikt:
+        bronnen.append(
+            "Foto's van landschapselementen: Wikimedia Commons; de maker en de "
+            "licentie staan onder elke foto en in de beeldverantwoording op de website.")
     story.append(Paragraph("Gebruikte bronnen", s["subkop"]))
-    story.extend(_bullets(list(BRONNENLIJST), s))
+    story.extend(_bullets(bronnen, s))
 
     # ── bouwen
     buf = BytesIO()
@@ -1026,13 +1277,13 @@ def maak_rapport(
         buf, pagesize=A4,
         leftMargin=MARGE, rightMargin=MARGE,
         topMargin=MARGE, bottomMargin=MARGE,
-        title=TITEL, author="Beplantingswijzer",
-        subject=f"Locatierapport voor {coordinaten}",
+        title=titel_tekst, author="Beplantingswijzer",
+        subject=f"{doctype} voor {coordinaten}",
     )
-    voettekst = f"Beplantingswijzer — locatierapport {coordinaten} — {_datum_nl()}"
+    voettekst = f"Beplantingswijzer — {doctype.lower()} {coordinaten} — {_datum_nl()}"
 
     def _op_pagina(canv, doc_):
-        _paginadecoratie(canv, doc_, voettekst)
+        _paginadecoratie(canv, doc_, voettekst, doctype)
 
     doc.build(story, onFirstPage=_op_pagina, onLaterPages=_op_pagina,
               canvasmaker=_GenummerdCanvas)

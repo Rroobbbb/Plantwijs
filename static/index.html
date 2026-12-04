@@ -294,10 +294,6 @@
 
         <div id="tableEmpty" class="table-empty" hidden></div>
         <nav id="pager" class="pager" aria-label="Bladeren door de soortenlijst" hidden></nav>
-        <p class="hint">
-          Invasieve soorten — soorten die zich zo sterk uitbreiden dat ze andere
-          planten verdringen — laten we altijd weg uit de lijst.
-        </p>
       </section>
 
       <!-- f. Meenemen -->
@@ -325,6 +321,7 @@
           Kaartwaarden zijn indicatief: kijk altijd ook zelf op de plek.
         </p>
         <p class="foot-links">
+          <a href="/static/beeldverantwoording.html" target="_blank" rel="noopener">Beeldverantwoording</a> ·
           <a href="/docs" target="_blank" rel="noopener">Voor ontwikkelaars (API)</a> ·
           <a href="/llms.txt" target="_blank" rel="noopener">Voor AI-assistenten</a> ·
           <a href="/legacy">Oude weergave</a>
@@ -351,11 +348,20 @@
   <div class="plan-backdrop" data-plan-close></div>
   <div class="plan-dialog" role="document">
     <header class="plan-head">
-      <h2 id="planModalTitle" class="plan-title">Jouw beplantingsplan</h2>
+      <div class="plan-head-tekst">
+        <h2 id="planModalTitle" class="plan-title">Jouw beplantingsplan</h2>
+        <!-- Stappen; plan.js zet is-actief op de juiste stap. -->
+        <ol id="planStappen" class="plan-stappen" aria-hidden="true">
+          <li class="plan-stap is-actief" data-stap="1">Kies je elementen</li>
+          <li class="plan-stap" data-stap="2">Jouw plan</li>
+        </ol>
+      </div>
       <button type="button" class="icon-btn plan-close" data-plan-close
               aria-label="Planner sluiten">&times;</button>
     </header>
     <div id="planBody" class="plan-body"></div>
+    <!-- Vaste voet van de dialoog: de hoofdknoppen blijven altijd in beeld. -->
+    <footer id="planFoot" class="plan-foot" hidden></footer>
   </div>
 </div>
 
@@ -367,6 +373,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- De versieparameter dwingt een verse main.js af bij wie de pagina al
      eerder laadde; de overige modules revalideren via Cache-Control. -->
-<script type="module" src="/static/js/main.js?v=2026-12-03b"></script>
+<script type="module" src="/static/js/main.js?v=2026-12-04a"></script>
 </body>
 </html>

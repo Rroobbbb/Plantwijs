@@ -10,7 +10,7 @@ from fastapi import APIRouter, Query
 from fastapi.responses import Response, StreamingResponse
 
 from ..services.dataset import _filter_plants_df, rapport_status_defaults
-from ..services.report import BESTANDSNAAM, maak_rapport
+from ..services.report import BESTANDSNAAM, BESTANDSNAAM_ERFADVIES, maak_rapport
 
 router = APIRouter(tags=["export"])
 
@@ -120,11 +120,12 @@ def advies_pdf(
         beplantingstype=beplantingstype,
         plan_items=plan_items,
     )
+    bestandsnaam = BESTANDSNAAM_ERFADVIES if plan_items else BESTANDSNAAM
     return Response(
         content=pdf,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="{BESTANDSNAAM}"',
+            "Content-Disposition": f'attachment; filename="{bestandsnaam}"',
             "Content-Length": str(len(pdf)),
             "Cache-Control": "no-store",
         },

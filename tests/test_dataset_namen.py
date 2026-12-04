@@ -126,3 +126,28 @@ def test_plants_geeft_nederlandse_naam_terug(client: TestClient):
 def test_nederlandse_zoektermen_werken(client: TestClient, term: str):
     r = client.get("/api/plants", params={"q": term})
     assert r.json()["count"] > 0, term
+
+
+# ───────────────────── invasieve soorten (dec 2026)
+def test_bekende_invasieve_soorten_zijn_gemarkeerd_en_gefilterd():
+    """De bronkolom `invasief` is leeg; het laden zet de vlag zelf (NVWA-lijst).
+
+    Zo filtert `exclude_invasief` (standaard aan) Amerikaanse vogelkers en
+    andere bekende invasieve exoten overal weg — ook hun cultivars.
+    """
+    from plantwijs.services.dataset import _filter_plants_df, get_df, is_invasief_bekend
+
+    assert is_invasief_bekend("Prunus serotina")
+    assert is_invasief_bekend("Quercus rubra 'Aurea'")  # cultivar erft
+    assert not is_invasief_bekend("Quercus robur")
+    assert not is_invasief_bekend("Prunus serotina-achtige")  # geen woordgrens → geen match
+
+    df = get_df()
+    gemarkeerd = df[df["invasief"].astype(str).str.lower() == "ja"]
+    assert len(gemarkeerd) >= 10, "verwacht tientallen gemarkeerde rijen (incl. cultivars)"
+
+    gefilterd = _filter_plants_df("", False, None, None, None, True,
+                                  [], [], [], [], "naam", False)
+    namen = gefilterd["wetenschappelijke_naam"].astype(str).str.lower()
+    assert not namen.str.startswith("prunus serotina").any()
+    assert not namen.str.startswith("quercus rubra").any()

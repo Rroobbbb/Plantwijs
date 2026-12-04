@@ -66,7 +66,7 @@ def test_volledige_input_vult_alle_blokken():
     vormen = r["aanbevolen_beplanting"]
     assert 3 <= len(vormen) <= 5
     for v in vormen:
-        assert set(v) == {"vorm", "omschrijving", "waarom_hier", "voorbeeldsoorten"}
+        assert set(v) == {"id", "vorm", "omschrijving", "waarom_hier", "voorbeeldsoorten"}
         assert v["vorm"] and v["omschrijving"] and v["waarom_hier"]
         assert v["voorbeeldsoorten"]
     # de houtwal is dé vorm van de hogere zandgronden en moet bovenaan staan

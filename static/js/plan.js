@@ -1,16 +1,17 @@
 /**
  * Beplantingsplan-maker: van "dit past hier" naar "dit ga ik aanleggen".
  *
- * De gebruiker kiest in een modal de vormen uit zijn advies (top-5 plus
- * "past hier ook"), geeft per vorm een hoeveelheid op (meters, m² of stuks)
- * en krijgt een concreet plan terug van /api/plan: aantallen per soort,
- * plantmateriaal, plantperiode, aanleg- en beheeradvies.
+ * Stap 1 — kies je elementen: fotokaarten van alle vormen die hier passen
+ * (adviesvolgorde), met korte uitleg; aanvinken opent het hoeveelheid-veld.
+ * Stap 2 — jouw plan: totaal, per vorm de soorten als fototegels (klik een
+ * soort uit of aan en de aantallen verdelen zich opnieuw), plantmateriaal,
+ * plantperiode, aanleg en beheer.
  *
- * In het resultaat zijn de soorten tegels met een afbeelding (of een
- * initialen-tegel zolang er geen foto is): klik een soort uit of aan en de
- * aantallen worden opnieuw verdeeld over de overgebleven soorten. Het plan is
- * te downloaden als tekst en als volledig erfadvies-rapport (PDF, inclusief
- * landschapsverhaal en soortenlijst).
+ * De hoofdknoppen staan in een vaste voet van de dialoog (#planFoot), zodat
+ * ze altijd in beeld zijn. Het plan is te downloaden als tekst en als
+ * volledig erfadvies-rapport (PDF, inclusief landschapsverhaal en
+ * soortenlijst); de "PDF-rapport"-knop in het paneel neemt het laatste
+ * berekende plan ook mee (zie huidigePlanParams).
  */
 
 import { esc, qs, text, toast } from './dom.js';
@@ -40,10 +41,56 @@ export function setPlanContext(data) {
   }
 }
 
+/**
+ * De vorm-parameters van het laatste berekende plan, voor het
+ * erfadvies-rapport (PDF). Null zolang er geen plan is berekend.
+ * @returns {URLSearchParams|null}
+ */
+export function huidigePlanParams() {
+  return laatsteParams ? new URLSearchParams(laatsteParams) : null;
+}
+
 export function initPlan() {
   qs('#btnPlan')?.addEventListener('click', openModal);
-  // Eén gedelegeerde listener voor de soort-tegels (re-renders stapelen anders).
-  qs('#planBody')?.addEventListener('change', bijSoortToggle);
+
+  const body = qs('#planBody');
+  // Eén gedelegeerde set listeners: re-renders stapelen anders handlers.
+  body?.addEventListener('change', (ev) => {
+    const doel = /** @type {Element} */ (ev.target);
+    if (doel.matches?.('[data-plan-soort]')) {
+      bijSoortToggle(doel);
+    } else if (doel.matches?.('[data-plan-aan], [data-plan-waarde]')) {
+      bewaarKeuze();
+      if (doel.matches('[data-plan-aan]')) verfKaart(doel);
+      verfVoetFormulier();
+    }
+  });
+  body?.addEventListener('click', (ev) => {
+    const doel = /** @type {Element} */ (ev.target);
+    // De hele fotokaart klikt aan/uit. Kliks binnen een label (naam, vinkje)
+    // toggelt de browser zelf al — die hier nóg eens omzetten zou de klik
+    // per saldo tenietdoen. Invoerveld en knoppen blijven ook buiten schot.
+    const kaart = doel.closest?.('.plan-pick');
+    if (!kaart || doel.closest('input, label, a, button')) return;
+    const vink = /** @type {HTMLInputElement|null} */ (kaart.querySelector('[data-plan-aan]'));
+    if (!vink) return;
+    vink.checked = !vink.checked;
+    bewaarKeuze();
+    verfKaart(vink);
+    verfVoetFormulier();
+  });
+
+  qs('#planFoot')?.addEventListener('click', (ev) => {
+    const knop = /** @type {Element} */ (ev.target).closest('[data-plan-actie]');
+    if (!knop) return;
+    const actie = knop.getAttribute('data-plan-actie');
+    if (actie === 'bereken') berekenPlan();
+    else if (actie === 'terug') renderFormulier();
+    else if (actie === 'kopieer') kopieerPlan();
+    else if (actie === 'download') downloadPlan();
+    else if (actie === 'pdf') openPdf();
+  });
+
   const modal = qs('#planModal');
   if (!modal) return;
   modal.addEventListener('click', (ev) => {
@@ -60,7 +107,8 @@ function openModal() {
   if (!modal) return;
   modal.hidden = false;
   document.body.classList.add('plan-open');
-  renderFormulier();
+  if (laatstePlan) renderResultaat();
+  else renderFormulier();
 }
 
 function closeModal() {
@@ -77,13 +125,26 @@ async function laadOpties() {
   return opties;
 }
 
-/** De vormen van deze plek, in adviesvolgorde, met badge. */
+/** Zet de stappenindicator en de voetinhoud. */
+function setStap(nummer, voetHtml) {
+  for (const li of document.querySelectorAll('#planStappen .plan-stap')) {
+    li.classList.toggle('is-actief', li.getAttribute('data-stap') === String(nummer));
+    li.classList.toggle('is-af', Number(li.getAttribute('data-stap')) < nummer);
+  }
+  const voet = qs('#planFoot');
+  if (voet) {
+    voet.innerHTML = voetHtml || '';
+    voet.hidden = !voetHtml;
+  }
+}
+
+/** De vormen van deze plek, in adviesvolgorde, met badge en vorm-id. */
 function adviesVormen() {
   const top = Array.isArray(context?.aanbevolen_beplanting) ? context.aanbevolen_beplanting : [];
   const ook = Array.isArray(context?.ook_passend) ? context.ook_passend : [];
   return [
-    ...top.map((v) => ({ naam: text(v.vorm), badge: 'past het best', best: true })),
-    ...ook.map((v) => ({ naam: text(v.vorm), badge: 'past ook', best: false })),
+    ...top.map((v) => ({ id: text(v.id), naam: text(v.vorm), badge: 'past het best', best: true })),
+    ...ook.map((v) => ({ id: text(v.id), naam: text(v.vorm), badge: 'past ook', best: false })),
   ].filter((v) => v.naam);
 }
 
@@ -97,14 +158,25 @@ function fout(melding) {
       </div>`;
     qs('#planRetry')?.addEventListener('click', renderFormulier);
   }
+  setStap(1, '');
 }
 
-/* ───────────────────────── stap 1: vormen kiezen ───────────────────────── */
+/** Fotoblok met nette terugval: foto → pictogram → geen beeld. */
+function vormFotoHtml(id, klas) {
+  const veilig = esc(String(id || '').replace(/[^a-z0-9_-]/g, ''));
+  if (!veilig) return `<span class="${klas} is-leeg"></span>`;
+  return `
+    <span class="${klas}"><img src="/static/assets/vormen/${veilig}.jpg" alt="" loading="lazy"
+      onerror="if(this.src.endsWith('.jpg')){this.src='/static/assets/vormen/${veilig}.svg';}else{this.parentElement.classList.add('is-leeg');this.remove();}"></span>`;
+}
+
+/* ───────────────────────── stap 1: elementen kiezen ───────────────────────── */
 
 async function renderFormulier() {
   const body = qs('#planBody');
   if (!body) return;
   body.innerHTML = '<p class="plan-note">Rekenregels laden…</p>';
+  setStap(1, '');
 
   let data;
   try {
@@ -118,66 +190,95 @@ async function renderFormulier() {
     return;
   }
 
+  const perId = new Map((data.vormen || []).map((o) => [o.id, o]));
   const perNaam = new Map((data.vormen || []).map((o) => [o.naam, o]));
   const rows = adviesVormen()
-    .map((v) => ({ ...v, optie: perNaam.get(v.naam) }))
+    .map((v) => ({ ...v, optie: perId.get(v.id) || perNaam.get(v.naam) }))
     .filter((v) => v.optie);
   if (!rows.length) {
     fout('Voor de vormen van deze plek zijn nog geen rekenregels beschikbaar.');
     return;
   }
 
-  const rijHtml = rows.map(({ naam, badge, best, optie }) => {
+  const kaarten = rows.map(({ naam, badge, best, optie }) => {
     const bewaard = keuze.get(optie.id);
     const aan = bewaard ? bewaard.aan : false;
     const waarde = bewaard?.waarde ?? (optie.standaard ?? optie.min ?? 1);
     const eenheid = esc(text(optie.eenheid_label) || optie.eenheid);
     const kort = text(optie.kort);
     return `
-      <div class="plan-row" data-id="${esc(optie.id)}">
-        <img class="plan-vorm-thumb" src="/static/assets/vormen/${esc(optie.id)}.svg"
-             alt="" loading="lazy" onerror="this.style.visibility='hidden'">
-        <div class="plan-row-main">
-          <label class="plan-check">
-            <input type="checkbox" data-plan-aan ${aan ? 'checked' : ''}>
-            <span>${esc(naam)}</span>
+      <article class="plan-pick${aan ? ' is-aan' : ''}" data-id="${esc(optie.id)}">
+        ${vormFotoHtml(optie.id, 'plan-pick-foto')}
+        <div class="plan-pick-body">
+          <label class="plan-pick-kop">
+            <input type="checkbox" class="sr-only" data-plan-aan ${aan ? 'checked' : ''}
+                   aria-label="${esc(naam)} opnemen in het plan">
+            <span class="plan-pick-vink" aria-hidden="true"></span>
+            <span class="plan-pick-naam">${esc(naam)}</span>
             <span class="plan-badge${best ? ' best' : ''}">${esc(badge)}</span>
           </label>
           ${kort ? `<p class="plan-kort">${esc(kort)}</p>` : ''}
-          <span class="plan-amount">
-            <input type="number" data-plan-waarde inputmode="decimal"
-                   min="${esc(String(optie.min ?? 1))}" max="${esc(String(optie.max ?? 100000))}"
-                   step="1" value="${esc(String(waarde))}"
-                   aria-label="${esc(text(optie.invoer_label) || `hoeveelheid in ${eenheid}`)}">
-            <span class="plan-unit">${eenheid}</span>
+          <span class="plan-pick-invoer plan-amount">
+            <label class="plan-amount-label">
+              ${esc(text(optie.invoer_label) || `hoeveelheid in ${eenheid}`)}
+              <span class="plan-amount-veld">
+                <input type="number" data-plan-waarde inputmode="decimal"
+                       min="${esc(String(optie.min ?? 1))}" max="${esc(String(optie.max ?? 100000))}"
+                       step="1" value="${esc(String(waarde))}">
+                <span class="plan-unit">${eenheid}</span>
+              </span>
+            </label>
           </span>
           ${optie.advies_only ? '<p class="plan-note plan-note-rij">Geen plantaantallen: je krijgt aanleg- en beheeradvies.</p>' : ''}
         </div>
-      </div>`;
+      </article>`;
   }).join('');
 
   body.innerHTML = `
     <p class="plan-intro">
-      Vink aan wat je wilt aanleggen en pas de hoeveelheid aan. De volgorde is
-      die van je advies: bovenaan wat het best bij dit landschap past.
+      Kies wat je wilt aanleggen; bovenaan staat wat het best bij dit landschap
+      past. Aanvinken opent het veld voor de maat of het aantal.
     </p>
-    <form id="planForm">${rijHtml}
-      <div class="plan-actions">
-        <button type="submit" class="btn btn-accent">Bereken mijn plan</button>
-      </div>
-    </form>`;
+    <div class="plan-picks" id="planForm">${kaarten}</div>`;
 
-  const form = qs('#planForm');
-  form?.addEventListener('change', () => bewaarKeuze(form));
-  form?.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    bewaarKeuze(form);
-    berekenPlan();
-  });
+  verfVoetFormulier();
 }
 
-function bewaarKeuze(form) {
-  for (const rij of form.querySelectorAll('.plan-row')) {
+/** Voet van stap 1: teller + berekenknop.
+ *
+ * Bestaat de voet al, dan werken we hem in place bij: een klik op de knop
+ * vuurt eerst `change` op het verlaten invoerveld, en zou de knop anders
+ * vervangen vóór de klik aankomt.
+ */
+function verfVoetFormulier() {
+  const n = [...keuze.values()].filter((k) => k.aan).length;
+  const tekst = n ? `${n} element${n === 1 ? '' : 'en'} gekozen` : 'Nog niets gekozen';
+  const voet = qs('#planFoot');
+  const info = voet?.querySelector('.plan-foot-info');
+  const knop = /** @type {HTMLButtonElement|null} */ (
+    voet?.querySelector('[data-plan-actie="bereken"]'));
+  if (info && knop) {
+    info.textContent = tekst;
+    knop.disabled = !n;
+    return;
+  }
+  setStap(1, `
+    <span class="plan-foot-info">${esc(tekst)}</span>
+    <button type="button" class="btn btn-accent" data-plan-actie="bereken" ${n ? '' : 'disabled'}>
+      Bereken mijn plan
+    </button>`);
+}
+
+/** Vinkstatus → kaartstijl. */
+function verfKaart(checkbox) {
+  const kaart = checkbox.closest('.plan-pick');
+  if (kaart) kaart.classList.toggle('is-aan', checkbox.checked);
+}
+
+function bewaarKeuze() {
+  const form = qs('#planForm');
+  if (!form) return;
+  for (const rij of form.querySelectorAll('.plan-pick')) {
     const id = rij.getAttribute('data-id') || '';
     const aan = /** @type {HTMLInputElement|null} */ (rij.querySelector('[data-plan-aan]'))?.checked || false;
     const waarde = /** @type {HTMLInputElement|null} */ (rij.querySelector('[data-plan-waarde]'))?.value || '';
@@ -260,7 +361,8 @@ function soortTegelHtml(vormId, s) {
         src="/static/assets/soorten/${esc(slug)}.jpg" alt="" loading="lazy"
         onerror="this.remove()"></span>
       <span class="plan-soort-aantal">${s.actief ? `${s.aantal} ×` : 'uit het plan'}</span>
-      <span class="plan-soort-naam">${esc(s.naam)}</span>
+      <span class="plan-soort-naam">${esc(nederlands)}</span>
+      <span class="plan-soort-latijn">${esc(latijn !== s.naam ? latijn : '')}</span>
     </label>`;
 }
 
@@ -278,84 +380,77 @@ function renderResultaat() {
   const kaarten = vormen.map((v) => {
     const hoeveelheid = `${Number(v.hoeveelheid) % 1 ? Number(v.hoeveelheid).toFixed(1) : Number(v.hoeveelheid).toFixed(0)} ${esc(text(v.eenheid_label))}`;
     let soortenHtml = '';
-    let kop = '';
+    let aantalChip = '';
     if (v.aantal_planten) {
       const soorten = actueleSoorten(v);
       const actiefTotaal = soorten.reduce((som, s) => som + (s.actief ? s.aantal : 0), 0);
       totaal += actiefTotaal;
-      kop = actiefTotaal
-        ? `<p class="plan-count">${actiefTotaal} planten nodig</p>`
-        : '<p class="plan-note">Alle soorten staan uit; zet er minstens één aan.</p>';
+      aantalChip = actiefTotaal
+        ? `<span class="plan-aantal-chip">${actiefTotaal} planten</span>`
+        : '<span class="plan-aantal-chip is-leeg">geen soorten aan</span>';
       soortenHtml = `
         <div class="plan-soorten">${soorten.map((s) => soortTegelHtml(v.id, s)).join('')}</div>
-        <p class="plan-note">Klik een soort aan of uit; de aantallen verdelen zich opnieuw.</p>`;
+        <p class="plan-note">Klik een soort aan of uit; de aantallen verdelen zich opnieuw over de rest.</p>`;
     } else {
-      kop = '<p class="plan-note">Geen plantaantallen voor deze vorm; zie het aanlegadvies.</p>';
+      aantalChip = '<span class="plan-aantal-chip is-advies">aanlegadvies</span>';
     }
+
+    const kvs = [
+      ['Plantmateriaal', text(v.materiaal)],
+      ['Wanneer planten', text(v.plantperiode)],
+      ['Aanleg', text(v.aanleg)],
+      ['Beheer', text(v.beheer)],
+    ].filter(([, waarde]) => waarde)
+      .map(([label, waarde]) => `
+        <div class="plan-kv">
+          <span class="plan-kv-label">${esc(label)}</span>
+          <span class="plan-kv-waarde">${esc(waarde)}</span>
+        </div>`).join('');
+
     return `
       <article class="plan-result-card">
-        <h3 class="plan-result-title">${esc(text(v.vorm))} <span class="plan-result-sub">— ${hoeveelheid}</span></h3>
-        ${kop}
+        <header class="plan-result-head">
+          ${vormFotoHtml(v.id, 'plan-result-foto')}
+          <div class="plan-result-koptekst">
+            <h3 class="plan-result-title">${esc(text(v.vorm))}</h3>
+            <p class="plan-result-sub">${hoeveelheid}</p>
+          </div>
+          ${aantalChip}
+        </header>
         ${soortenHtml}
-        ${text(v.materiaal) ? `<p class="plan-kv"><strong>Plantmateriaal:</strong> ${esc(text(v.materiaal))}</p>` : ''}
-        ${text(v.plantperiode) ? `<p class="plan-kv"><strong>Wanneer planten:</strong> ${esc(text(v.plantperiode))}</p>` : ''}
-        ${text(v.aanleg) ? `<p class="plan-kv"><strong>Aanleg:</strong> ${esc(text(v.aanleg))}</p>` : ''}
-        ${text(v.beheer) ? `<p class="plan-kv"><strong>Beheer:</strong> ${esc(text(v.beheer))}</p>` : ''}
+        ${kvs ? `<div class="plan-kvs">${kvs}</div>` : ''}
         ${text(v.bron) ? `<p class="plan-bron">Bron: ${esc(text(v.bron))}</p>` : ''}
       </article>`;
   }).join('');
 
+  const plek = locatieKort();
   body.innerHTML = `
+    <header class="plan-hero">
+      <p class="plan-hero-kicker">Jouw beplantingsplan${plek ? ` · ${esc(plek)}` : ''}</p>
+      <p class="plan-hero-getal">${totaal ? `${totaal} <span>planten</span>` : 'Aanlegadvies'}</p>
+      <p class="plan-hero-sub">${vormen.length} element${vormen.length === 1 ? '' : 'en'} ·
+        pas hieronder je soorten aan of reken met andere maten.</p>
+    </header>
     ${kaarten}
-    ${totaal ? `<p class="plan-total">Totaal: ${totaal} planten</p>` : ''}
     <p class="plan-note">${esc(text(plan.disclaimer))}</p>
-    <div class="plan-actions">
-      <button type="button" class="btn btn-quiet" id="planTerug">Aanpassen</button>
-      <button type="button" class="btn btn-quiet" id="planKopieer">Kopieer als tekst</button>
-      <button type="button" class="btn btn-quiet" id="planDownload">Download (.md)</button>
-      <button type="button" class="btn btn-accent" id="planPdf">Erfadvies-rapport (PDF)</button>
-    </div>
     <p class="plan-note">
-      Het PDF-rapport bundelt alles: jouw plek, het landschapsverhaal, de
-      wortelruimte, dit beplantingsplan en de passende soortenlijst.
+      Het erfadvies-rapport (PDF) bundelt alles: jouw plek, het
+      landschapsverhaal, de wortelruimte, dit beplantingsplan en de passende
+      soortenlijst.
     </p>`;
 
-  qs('#planTerug')?.addEventListener('click', renderFormulier);
-  qs('#planKopieer')?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(bouwPlanTekst());
-      toast('Plan gekopieerd.');
-    } catch (err) {
-      toast('Kopiëren lukte niet; gebruik Download.');
-    }
-  });
-  qs('#planDownload')?.addEventListener('click', () => {
-    const blob = new Blob([bouwPlanTekst()], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'beplantingsplan.md';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-  });
-  qs('#planPdf')?.addEventListener('click', () => {
-    const loc = context?.locatie || {};
-    if (!Number.isFinite(loc.lat) || !Number.isFinite(loc.lon) || !laatsteParams) {
-      toast('Geen locatie bekend voor het rapport.');
-      return;
-    }
-    const params = new URLSearchParams(laatsteParams);
-    params.set('lat', String(loc.lat));
-    params.set('lon', String(loc.lon));
-    window.open(`/advies/pdf?${params.toString()}`, '_blank', 'noopener');
-  });
+  setStap(2, `
+    <button type="button" class="btn btn-quiet" data-plan-actie="terug">← Aanpassen</button>
+    <span class="plan-foot-ruimte"></span>
+    <button type="button" class="btn btn-quiet" data-plan-actie="kopieer">Kopieer</button>
+    <button type="button" class="btn btn-quiet" data-plan-actie="download">Download (.md)</button>
+    <button type="button" class="btn btn-accent" data-plan-actie="pdf">Erfadvies-rapport (PDF)</button>`);
+
+  // Totaal in de voet van het paneel bijwerken kan hier niet misgaan: de
+  // chips in de kaartkoppen zijn al geschilderd met dezelfde telling.
 }
 
-function bijSoortToggle(ev) {
-  const doel = /** @type {Element} */ (ev.target);
-  if (!doel.matches?.('[data-plan-soort]')) return;
+function bijSoortToggle(doel) {
   const tegel = doel.closest('.plan-soort');
   const vormId = tegel?.getAttribute('data-vorm') || '';
   const soort = tegel?.getAttribute('data-soort') || '';
@@ -365,6 +460,48 @@ function bijSoortToggle(ev) {
   else set.add(soort);
   uitgezet.set(vormId, set);
   renderResultaat();
+}
+
+/* ───────────────────────── acties in de voet ───────────────────────── */
+
+async function kopieerPlan() {
+  try {
+    await navigator.clipboard.writeText(bouwPlanTekst());
+    toast('Plan gekopieerd.');
+  } catch (err) {
+    toast('Kopiëren lukte niet; gebruik Download.');
+  }
+}
+
+function downloadPlan() {
+  const blob = new Blob([bouwPlanTekst()], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'beplantingsplan.md';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function openPdf() {
+  const loc = context?.locatie || {};
+  if (!Number.isFinite(loc.lat) || !Number.isFinite(loc.lon) || !laatsteParams) {
+    toast('Geen locatie bekend voor het rapport.');
+    return;
+  }
+  const params = new URLSearchParams(laatsteParams);
+  params.set('lat', String(loc.lat));
+  params.set('lon', String(loc.lon));
+  window.open(`/advies/pdf?${params.toString()}`, '_blank', 'noopener');
+}
+
+/** Korte plekvermelding voor de hero (gemeente, provincie). */
+function locatieKort() {
+  const prov = context?.provincie;
+  if (!prov || typeof prov !== 'object') return '';
+  return [text(prov.gemeente), text(prov.naam)].filter(Boolean).join(', ');
 }
 
 /* ───────────────────────── plan als tekst (met jouw soortkeuze) ───────────────────────── */

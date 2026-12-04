@@ -42,8 +42,28 @@
 > `/advies/pdf?vorm=id:hoeveelheid` maakt van het rapport een volledig
 > erfadvies mét beplantingsplan — de knop "Erfadvies-rapport (PDF)" in de
 > planner. Testsuite: 384 groen.
-> Nog open: livegang (docs/LIVEGANG.md, actie eigenaar); echte vorm- en
-> soortfoto's (rechtenvrij) ter vervanging van de placeholders.
+>
+> **U9 (4 december 2026) — fotoronde, erfadvies-opmaak en één weergave:**
+> echte foto's voor alle 20 vormen en 48 voorbeeldsoorten (Wikimedia Commons,
+> alleen PD/CC0/CC BY/CC BY-SA; `scripts/haal_fotos.py`, herdraaibaar) met
+> volledige naamsvermelding in `content/fotoverantwoording.yaml` en de pagina
+> `static/beeldverantwoording.html` (gelinkt in de voettekst); "Past hier ook"
+> opgegaan in één weergave — alle passende vormen als gelijke fotokaarten in
+> "Wat kun jij doen" (adviesitems hebben nu een `id`-veld); bij onbekende
+> vochtklasse (bebouwd gebied: Gt-kaart leeg) zakt de ook-drempel van 3 naar
+> 2, zodat bv. de hoogstamboomgaard in een kom zichtbaar blijft; planner-wizard
+> herbouwd (fotokaarten, stappenindicator, vaste knoppenvoet, hero-samenvatting,
+> soorttegels met foto en Latijnse naam); PDF herontworpen tot erfadvies
+> (groene kopband, "In het kort"-samenvatting, vormfoto's mét fotocredit in de
+> plansectie, soortverdeling in twee kolommen, totaalkader; bestandsnaam
+> `beplantingswijzer_erfadvies.pdf` zodra er een plan in zit) en de
+> "PDF-rapport"-knop onder Meenemen stuurt het laatst berekende plan mee;
+> invasieve soorten nu écht in de backend gefilterd (de bronkolom bleek leeg:
+> `INVASIEF_BEKEND` in services/dataset.py zet de vlag bij het laden, cultivars
+> erven mee — Amerikaanse vogelkers en Amerikaanse eik staan niet meer in de
+> lijst) en de voetnoot erover is weg; invasief-voetnoot en aparte
+> ook-uitklapper verwijderd. Testsuite: 390 groen.
+> Nog open: livegang (docs/LIVEGANG.md, actie eigenaar).
 
 *3 december 2026. Aanleiding: De Landschapswijzer (Landschap Erfgoed Utrecht, maart 2021, i.o.v.
 Platform Kleine Landschapselementen provincie Utrecht; auteur Hein Pasman) + de vraag of de tool

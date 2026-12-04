@@ -538,66 +538,55 @@ function renderWortelHtml(wortel) {
 }
 
 /**
- * "Wat kun jij doen": kaartjes per beplantingsvorm.
- * @param {unknown} list
+ * "Wat kun jij doen": kaartjes per beplantingsvorm. Eén uniforme weergave;
+ * `aanbevolen_beplanting` en `ook_passend` staan samen in één raster,
+ * gesorteerd op hoe goed ze passen (de volgorde van het advies).
  * @returns {string} lege string als er niets is.
  */
-function doenCardHtml(item, extraClass = '', compact = false) {
+function doenCardHtml(item) {
   if (!item || typeof item !== 'object') return '';
   const vorm = text(item.vorm);
-  let omschrijving = text(item.omschrijving);
+  const omschrijving = text(item.omschrijving);
   const waarom = text(item.waarom_hier);
+  const id = text(item.id).replace(/[^a-z0-9_-]/g, '');
   const soorten = Array.isArray(item.voorbeeldsoorten)
     ? item.voorbeeldsoorten.map(text).filter(Boolean)
     : [];
   if (!vorm && !omschrijving) return '';
 
-  if (compact && omschrijving) {
-    // Alleen de eerste zin: de volledige uitleg staat in de planner.
-    const m = omschrijving.match(/^.*?[.!?](?=\s|$)/);
-    if (m) omschrijving = m[0];
-  }
+  // Foto van het element; valt terug op het pictogram, en anders géén beeld.
+  const foto = id
+    ? `<span class="doen-foto"><img src="/static/assets/vormen/${esc(id)}.jpg" alt=""
+         loading="lazy" onerror="if(this.src.endsWith('.jpg')){this.src='/static/assets/vormen/${esc(id)}.svg';}else{this.parentElement.remove();}"></span>`
+    : '';
+
+  const MAX_CHIPS = 5;
+  const chips = soorten.slice(0, MAX_CHIPS)
+    .map((s) => `<span class="species-chip">${esc(s)}</span>`)
+    .join('');
+  const meer = soorten.length > MAX_CHIPS
+    ? `<span class="species-chip species-chip-meer">+${soorten.length - MAX_CHIPS} meer</span>`
+    : '';
 
   return `
-    <article class="doen-card${extraClass ? ` ${extraClass}` : ''}">
-      <h3 class="doen-title">${icon('trees', { size: 18 })}${esc(vorm || 'Beplantingsvorm')}</h3>
-      ${omschrijving ? `<p class="doen-text">${esc(omschrijving)}</p>` : ''}
-      ${!compact && waarom ? `<p class="doen-why"><strong>Waarom hier</strong>${esc(waarom)}</p>` : ''}
-      ${
-        !compact && soorten.length
-          ? `<div class="species-chips">${soorten
-              .map((s) => `<span class="species-chip">${esc(s)}</span>`)
-              .join('')}</div>`
-          : ''
-      }
+    <article class="doen-card">
+      ${foto}
+      <div class="doen-body">
+        <h3 class="doen-title">${icon('trees', { size: 18 })}${esc(vorm || 'Beplantingsvorm')}</h3>
+        ${omschrijving ? `<p class="doen-text">${esc(omschrijving)}</p>` : ''}
+        ${waarom ? `<p class="doen-why"><strong>Waarom hier</strong>${esc(waarom)}</p>` : ''}
+        ${soorten.length ? `<div class="species-chips">${chips}${meer}</div>` : ''}
+      </div>
     </article>`;
 }
 
 function renderDoenHtml(list, ookList, provincieBlok) {
   if (!Array.isArray(list) || !list.length) return '';
 
-  const cards = list.map((item) => doenCardHtml(item)).filter(Boolean).join('');
+  const alle = [...list, ...(Array.isArray(ookList) ? ookList : [])];
+  const cards = alle.map((item) => doenCardHtml(item)).filter(Boolean).join('');
   if (!cards) return '';
-  return cards + renderOokHtml(ookList) + renderOrganisatieFootHtml(provincieBlok);
-}
-
-/**
- * "Past hier ook": vormen die net buiten de top-5 vallen maar wél kunnen
- * (veld `ook_passend` van /advies/geo), ingeklapt onder de hoofdkaartjes.
- * @param {unknown} list
- * @returns {string}
- */
-function renderOokHtml(list) {
-  if (!Array.isArray(list) || !list.length) return '';
-  const cards = list.map((item) => doenCardHtml(item, 'doen-card-ook', true)).filter(Boolean);
-  if (!cards.length) return '';
-  return `
-    <details class="doen-ook" open>
-      <summary>Past hier ook <span class="doen-ook-count">${cards.length}</span>
-        <span class="doen-ook-sub">deze vormen kunnen ook; ze horen alleen minder specifiek bij dit landschapstype</span>
-      </summary>
-      <div class="doen-grid">${cards.join('')}</div>
-    </details>`;
+  return cards + renderOrganisatieFootHtml(provincieBlok);
 }
 
 /**

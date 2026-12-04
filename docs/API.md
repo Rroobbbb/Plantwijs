@@ -45,7 +45,9 @@ Response (bestaande velden ongewijzigd):
     "indicatie": str, "toelichting": str
   } | null,
   "aanbevolen_beplanting": [
-    { "vorm": "Houtwal", "omschrijving": str, "waarom_hier": str, "voorbeeldsoorten": [str] }
+    { "id": "houtwal",                 // vorm-id (additief, dec 2026): koppelt
+                                       //  de vormfoto's en de planner-rekenregels
+      "vorm": "Houtwal", "omschrijving": str, "waarom_hier": str, "voorbeeldsoorten": [str] }
   ],
   // ── NIEUW 3 dec 2026 (additief): vormen die nét buiten de top-5 vallen
   //    maar wél passen (score ≥ 3, nooit uitgesloten op vocht of streek).
@@ -121,7 +123,15 @@ Sinds 3 dec 2026 ook optioneel, herhaalbaar: `vorm=<id>:<hoeveelheid>` (zelfde
 notatie als /api/plan). Dan wordt het rapport een volledig **erfadvies**: de
 sectie "Jouw beplantingsplan" (aantallen per soort, plantmateriaal,
 plantperiode, aanleg en beheer) komt tussen "Wat kun jij doen" en de
-soortenlijst te staan. De webplanner linkt hier rechtstreeks naartoe.
+soortenlijst te staan. De webplanner linkt hier rechtstreeks naartoe, en de
+PDF-knop onder "Meenemen" stuurt het laatst berekende plan automatisch mee.
+Met plan heet het document en het bestand `beplantingswijzer_erfadvies.pdf`;
+zonder plan blijft het `beplantingswijzer_rapport.pdf`. Elk rapport opent met
+het kader "In het kort" (plek, landschap, bodem/vocht, wortelruimte, beste
+vormen en — indien aanwezig — het plan in één regel). Vormfoto's in de
+plansectie komen uit `static/assets/vormen/` en dragen de naamsvermelding uit
+`content/fotoverantwoording.yaml`; zonder die verantwoording wordt een foto
+niet gebruikt.
 
 ## GET /export/csv en /export/xlsx
 Ongewijzigd; zelfde query-params als /api/plants.

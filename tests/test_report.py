@@ -145,7 +145,8 @@ def test_pdf_bevat_alle_secties(client: TestClient, monkeypatch):
     tekst = _pdf_tekst(client.get("/advies/pdf",
                                   params={"lat": 52.078, "lon": 5.89}).content)
 
-    for kop in ("Beplantingswijzer — Locatierapport", "Jouw plek", "Jouw landschap",
+    for kop in ("Beplantingswijzer — Locatierapport", "In het kort",
+                "Jouw plek", "Jouw landschap",
                 "Wortelruimte", "Wat kun jij doen", "Passende soorten",
                 "Over dit rapport", "Gebruikte bronnen"):
         assert kop in tekst, kop
@@ -159,15 +160,23 @@ def test_pdf_met_vormen_bevat_beplantingsplan(client: TestClient, monkeypatch):
     """Erfadvies: met vorm-parameters krijgt het rapport het beplantingsplan."""
     _mock_bronnen(monkeypatch)
     _mock_tiles(monkeypatch)
-    tekst = _pdf_tekst(client.get("/advies/pdf", params=[
+    r = client.get("/advies/pdf", params=[
         ("lat", "52.078"), ("lon", "5.89"),
         ("vorm", "houtsingel:100"), ("vorm", "poel:150"),
-    ]).content)
+    ])
+    # mét plan heet het document een erfadvies, ook in de bestandsnaam
+    assert r.headers["content-disposition"] == (
+        'attachment; filename="beplantingswijzer_erfadvies.pdf"')
+    tekst = _pdf_tekst(r.content)
+    assert "Beplantingswijzer — Erfadvies" in tekst
     assert "Jouw beplantingsplan" in tekst
     assert "Houtsingel of erfsingel — 100 meter" in tekst
     assert "Benodigde planten: 201" in tekst  # 100 m / 1,5 m × 3 rijen
     assert "Poel of veedrinkpoel — 150" in tekst
     assert "Totaal benodigde planten: 201" in tekst
+    # samenvatting bovenaan noemt het plan
+    assert "In het kort" in tekst
+    assert "Jouw plan" in tekst
 
 
 def test_pdf_zonder_vormen_heeft_geen_plansectie(client: TestClient, monkeypatch):

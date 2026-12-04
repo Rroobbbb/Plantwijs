@@ -12,7 +12,7 @@ import { esc, qs, text, toast } from './dom.js';
 import { icon } from './icons.js';
 import { initMap } from './map.js';
 import { initPanel, locationLabel, renderAdvies, showError, showSkeletons, showStart } from './panel.js';
-import { initPlan, setPlanContext } from './plan.js';
+import { huidigePlanParams, initPlan, setPlanContext } from './plan.js';
 import { addSearchControl } from './search.js';
 import { initSheet } from './sheet.js';
 import { getTheme, hasThemePreference, on, setTheme, state } from './state.js';
@@ -291,7 +291,9 @@ function refreshTakeaway() {
 }
 
 /**
- * URL van het PDF-rapport voor de huidige plek.
+ * URL van het PDF-rapport voor de huidige plek. Is er in de planner een plan
+ * berekend, dan gaan de vorm-parameters mee en wordt het rapport een volledig
+ * erfadvies met de sectie "Jouw beplantingsplan".
  * @returns {string|null}
  */
 function pdfUrl() {
@@ -299,6 +301,8 @@ function pdfUrl() {
   const params = buildSpeciesQuery(state.filters, state.context);
   params.set('lat', String(state.point.lat));
   params.set('lon', String(state.point.lon));
+  const plan = huidigePlanParams();
+  if (plan) for (const waarde of plan.getAll('vorm')) params.append('vorm', waarde);
   return `/advies/pdf?${params}`;
 }
 

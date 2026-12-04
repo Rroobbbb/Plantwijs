@@ -209,3 +209,30 @@ def test_bestaande_natte_vormen_blijven_op_petgaten():
                    vocht="zeer nat", gt_code="Ia")
     assert "Elzensingel" in namen and "Griend" in namen
     assert len(namen) <= 5
+
+
+def test_ook_passend_drempel_zakt_bij_onbekend_vocht():
+    """In bebouwd gebied heeft de Gt-kaart geen waarde (vocht = 'onbekend').
+
+    Zonder vochtklasse kan geen vorm de vocht-score (gewicht 2) verdienen;
+    de drempel voor "past hier ook" zakt dan van 3 naar 2, zodat bv. de
+    hoogstamboomgaard in een rivierkom zichtbaar blijft (Duiven-casus).
+    """
+    from plantwijs.services import context as ctx
+    from plantwijs.services.advies import _rangschik
+
+    ids = {
+        "fgr": ctx.entry_id("fgr", "Rivierengebied"),
+        "nsn": ctx.entry_id("nsn", "Rivierkom"),
+        "vocht": ctx.entry_id("vocht", None),  # → "onbekend"
+        "bodem": ctx.entry_id("bodem", "klei"),
+    }
+    _gekozen, ook = _rangschik(ids, provincie="gelderland")
+    ook_ids = [v["id"] for v, _tr in ook]
+    assert "hoogstamboomgaard" in ook_ids
+
+    # mét bekende vochtklasse blijft de gewone drempel (3) gelden
+    ids_met_vocht = dict(ids, vocht="vochtig")
+    _g, ook2 = _rangschik(ids_met_vocht, provincie="gelderland")
+    assert all(len(tr) >= 2 or v["id"] for v, tr in ook2)  # sanity: lijst blijft gevuld
+    assert "knipheg" in [v["id"] for v, _tr in ook2]

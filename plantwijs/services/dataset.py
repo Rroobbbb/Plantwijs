@@ -140,6 +140,10 @@ def _load_df(path: str) -> pd.DataFrame:
     # Nederlandse namen uit SL2020 (WP2b)
     df = _verrijk_namen(df)
 
+    # Invasief-vlag zetten: de bronkolom is leeg, dus zonder deze stap zou
+    # `exclude_invasief` een lege filter zijn (cultivars erven van de soort).
+    df = _markeer_invasief(df)
+
     return df
 
 
@@ -149,6 +153,49 @@ def _norm_naam(s: Any) -> str:
     t = str(s or "")
     t = t.replace("×", "x").replace("’", "'").replace("‘", "'")
     return " ".join(t.strip().lower().split())
+
+
+# ───────────────────── invasieve soorten markeren
+# De kolom `invasief` is in de huidige TreeEbb-dataset leeg; deze houtige
+# soorten gelden in Nederland als invasief (NVWA/Naturalis-veldgids 2022;
+# hemelboom staat op de EU-Unielijst). De vlag wordt bij het laden gezet,
+# zodat `exclude_invasief` overal werkt: /api/plants, exports en rapporten.
+INVASIEF_BEKEND = {
+    "prunus serotina",          # Amerikaanse vogelkers
+    "rhododendron ponticum",    # Pontische rododendron
+    "amelanchier lamarckii",    # Amerikaans krentenboompje
+    "robinia pseudoacacia",     # Robinia
+    "quercus rubra",            # Amerikaanse eik
+    "ailanthus altissima",      # hemelboom (EU-Unielijst)
+    "rosa rugosa",              # rimpelroos
+    "prunus laurocerasus",      # laurierkers
+    "buddleja davidii",         # vlinderstruik
+    "rhus typhina",             # azijnboom
+    "cornus sericea",           # Canadese kornoelje
+    "mahonia aquifolium",       # mahonie
+    "berberis aquifolium",      # mahonie (synoniem)
+}
+
+
+def is_invasief_bekend(wetenschappelijke_naam: Any) -> bool:
+    """Is deze (cultivar van een) soort bekend als invasief in Nederland?"""
+    naam = _norm_naam(wetenschappelijke_naam)
+    if not naam:
+        return False
+    if naam in INVASIEF_BEKEND:
+        return True
+    # cultivars en variëteiten: "Quercus rubra 'Aurea'" erft van de soort
+    return any(naam.startswith(soort + " ") for soort in INVASIEF_BEKEND)
+
+
+def _markeer_invasief(df: pd.DataFrame) -> pd.DataFrame:
+    kolom = "wetenschappelijke_naam" if "wetenschappelijke_naam" in df.columns else None
+    if not kolom or "invasief" not in df.columns:
+        return df
+    vlag = df[kolom].map(is_invasief_bekend)
+    if vlag.any():
+        df.loc[vlag, "invasief"] = "ja"
+    return df
 
 
 def _sl2020_lookup() -> Dict[str, str]:

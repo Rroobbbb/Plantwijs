@@ -74,6 +74,7 @@ import yaml
 from ..config import CONTENT_DIR
 from . import context as ctx
 from . import wortel
+from .dataset import INVASIEF_BEKEND as _INVASIEF_BEKEND
 
 MAATREGELEN_YAML_PATH = os.path.join(CONTENT_DIR, "maatregelen.yaml")
 
@@ -291,6 +292,9 @@ def _vorm_naar_advies(
     if regionaal:
         omschrijving = f"{omschrijving} {regionaal}".strip()
     return {
+        # `id` is additief (dec 2026): de frontend koppelt er de vormfoto's
+        # en de planner-rekenregels aan (docs/API.md).
+        "id": str(vorm.get("id") or "").strip(),
         "vorm": str(vorm.get("naam") or vorm.get("id") or "").strip(),
         "omschrijving": omschrijving,
         "waarom_hier": _waarom_hier(vorm, treffers, ids),
@@ -364,11 +368,16 @@ def _rangschik(
                 gekozen_ids.add(v.get("id"))
 
     # "Past hier ook": de volgende vormen met een serieuze score, nooit
-    # uitgesloten of al gekozen.
+    # uitgesloten of al gekozen. Is de vochtklasse onbekend (vaak in bebouwd
+    # gebied: de Gt-kaart heeft daar geen waarde), dan kan níets de
+    # vocht-score (gewicht 2) verdienen en gaat de drempel één punt omlaag;
+    # ontbrekende kaartdata mag het advies niet verschralen.
+    vocht_onbekend = str(ids.get("vocht") or "").strip().lower() in ("", "onbekend")
+    drempel = OOK_PASSEND_MIN_SCORE - (1 if vocht_onbekend else 0)
     al_gekozen = {v.get("id") for v, _ in gekozen}
     ook: List[Tuple[dict, List[str]]] = []
     for s, _r, _i, v, tr in gescoord[MAX_VORMEN:]:
-        if s < OOK_PASSEND_MIN_SCORE:
+        if s < drempel:
             break  # gesorteerd aflopend, dus de rest is ook te laag
         if v.get("id") in al_gekozen:
             continue
@@ -467,26 +476,10 @@ MAX_HOOGTE_KLEINE_TUIN_M = 12.0
 # Een boom of grote heester: lager dan dit is eerder onderbeplanting.
 MIN_HOOGTE_KLEINE_TUIN_M = 3.0
 
-# De kolom `invasief` is in de huidige dataset leeg; deze houtige soorten
-# gelden in Nederland als invasief (NVWA/Naturalis-veldgids 2022; hemelboom
-# staat bovendien op de EU-Unielijst) en adviseren we daarom nooit, ook al
-# zijn ze ingeburgerd. Defensief ruim gehouden voor het geval de statuskolom
-# in een toekomstige dataset verandert.
-_INVASIEF_BEKEND = {
-    "prunus serotina",          # Amerikaanse vogelkers
-    "rhododendron ponticum",    # Pontische rododendron
-    "amelanchier lamarckii",    # Amerikaans krentenboompje
-    "robinia pseudoacacia",     # Robinia
-    "quercus rubra",            # Amerikaanse eik
-    "ailanthus altissima",      # hemelboom (EU-Unielijst)
-    "rosa rugosa",              # rimpelroos
-    "prunus laurocerasus",      # laurierkers
-    "buddleja davidii",         # vlinderstruik
-    "rhus typhina",             # azijnboom
-    "cornus sericea",           # Canadese kornoelje
-    "mahonia aquifolium",       # mahonie
-    "berberis aquifolium",      # mahonie (synoniem)
-}
+# De lijst met bekende invasieve houtige soorten leeft sinds dec 2026 in
+# services.dataset (INVASIEF_BEKEND, hierboven geïmporteerd als
+# _INVASIEF_BEKEND): daar wordt bij het laden de kolom `invasief` gezet,
+# zodat `exclude_invasief` overal werkt.
 
 _STAD_CACHE: Dict[str, Any] = {"data": None, "mtime": None, "path": None}
 _STAD_LOCK = threading.Lock()

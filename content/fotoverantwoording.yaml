@@ -1,0 +1,479 @@
+meta:
+  omschrijving: Herkomst en licenties van de foto's; gegenereerd door scripts/haal_fotos.py.
+fotos:
+- bestand: vormen/houtwal.jpg
+  onderwerp: Houtwal
+  titel: File:Houtwal aan begin van Blokslootpolder. 17-04-2020. (actm.) 02.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Houtwal_aan_begin_van_Blokslootpolder._17-04-2020._(actm.)_02.jpg
+  maker: Agnes Monkelbaan
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: vormen/houtsingel.jpg
+  onderwerp: Houtsingel
+  titel: File:Boomwal. Locatie. De Famberhorst. 26-04-2020. (actm.) 01.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Boomwal._Locatie._De_Famberhorst._26-04-2020._(actm.)_01.jpg
+  maker: Agnes Monkelbaan
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: vormen/struweelhaag.jpg
+  onderwerp: Struweelhaag
+  titel: File:Struweelhaag van de Rhamno-Prunetea.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Struweelhaag_van_de_Rhamno-Prunetea.jpg
+  maker: Lendskaip
+  licentie: CC0
+  licentie_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+- bestand: vormen/knipheg.jpg
+  onderwerp: Knipheg
+  titel: File:Maarkedal Bossenaarstraat 10-12 geschoren haag als erfafsluiting - 192040 - onroerenderfgoed.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Maarkedal_Bossenaarstraat_10-12_geschoren_haag_als_erfafsluiting_-_192040_-_onroerenderfgoed.jpg
+  maker: Van der Linden, Geert
+  licentie: CC BY 4.0
+  licentie_url: https://creativecommons.org/licenses/by/4.0
+- bestand: vormen/bomenrij_laan.jpg
+  onderwerp: Bomenrij / laan
+  titel: File:Bomenlaan in mild avondlicht. Locatie, het Katlijker Schar (Ketliker Skar) 02.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Bomenlaan_in_mild_avondlicht._Locatie,_het_Katlijker_Schar_(Ketliker_Skar)_02.jpg
+  maker: Dominicus Johannes Bergsma
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: vormen/solitaire_boom.jpg
+  onderwerp: Solitaire boom
+  titel: File:Solitaire eik. Locatie, Kroondomein Het Loo. 25-12-2020 (d.j.b.).jpg
+  bron: https://commons.wikimedia.org/wiki/File:Solitaire_eik._Locatie,_Kroondomein_Het_Loo._25-12-2020_(d.j.b.).jpg
+  maker: Dominicus Johannes Bergsma
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: vormen/hoogstamboomgaard.jpg
+  onderwerp: Hoogstamboomgaard
+  titel: File:Hoogstamboomgaard - 233011 - onroerenderfgoed.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Hoogstamboomgaard_-_233011_-_onroerenderfgoed.jpg
+  maker: De Haan, Aukje
+  licentie: CC BY 4.0
+  licentie_url: https://creativecommons.org/licenses/by/4.0
+- bestand: vormen/geriefbosje.jpg
+  onderwerp: Geriefbosje
+  titel: File:Geriefbosje.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Geriefbosje.jpg
+  maker: Erik Wannee
+  licentie: CC0
+  licentie_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+- bestand: vormen/knotbomen.jpg
+  onderwerp: Knotbomen
+  titel: File:Pollard willows, Arnhem, the Netherlands.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Pollard_willows,_Arnhem,_the_Netherlands.jpg
+  maker: Bj.schoenmakers
+  licentie: CC0
+  licentie_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+- bestand: vormen/griend.jpg
+  onderwerp: Griend
+  titel: File:Doorgeschoten griend in de biesbosch.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Doorgeschoten_griend_in_de_biesbosch.jpg
+  maker: DaMatriX
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: vormen/elzensingel.jpg
+  onderwerp: Elzensingel
+  titel: File:Elzen (Alnus) langs het Prinses Margrietkanaal. 17-01-2023. (actm.) 01.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Elzen_(Alnus)_langs_het_Prinses_Margrietkanaal._17-01-2023._(actm.)_01.jpg
+  maker: Agnes Monkelbaan
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: vormen/bloemrijke_zoom.jpg
+  onderwerp: Bloemrijke zoom
+  titel: File:Blühstreifen, Ehrenbach.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Bl%C3%BChstreifen,_Ehrenbach.jpg
+  maker: Gerda Arendt
+  licentie: CC0
+  licentie_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+- bestand: vormen/graft.jpg
+  onderwerp: Graft
+  titel: File:Sint-Martens-Voeren Veld houtkanten op graften - 191711 - onroerenderfgoed.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Sint-Martens-Voeren_Veld_houtkanten_op_graften_-_191711_-_onroerenderfgoed.jpg
+  maker: Van der Linden, Geert
+  licentie: CC BY 4.0
+  licentie_url: https://creativecommons.org/licenses/by/4.0
+- bestand: vormen/houtkade.jpg
+  onderwerp: Houtkade
+  titel: File:Coulisselandschap langs de Langbroekerwetering, gelegen tussen Odijk en Wijk bij Duurstede..jpg
+  bron: https://commons.wikimedia.org/wiki/File:Coulisselandschap_langs_de_Langbroekerwetering,_gelegen_tussen_Odijk_en_Wijk_bij_Duurstede..jpg
+  maker: Jan Dijkstra
+  licentie: Public domain
+  licentie_url: ''
+- bestand: vormen/vlechtheg.jpg
+  onderwerp: Vlechtheg
+  titel: File:Crataegus monogyna, hedgelaying.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Crataegus_monogyna,_hedgelaying.jpg
+  maker: Cultureel Gelderland
+  licentie: CC0
+  licentie_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+- bestand: vormen/natuurvriendelijke_oever.jpg
+  onderwerp: Natuurvriendelijke oever
+  titel: File:Natuurvriendelijke oever (31961696068).jpg
+  bron: https://commons.wikimedia.org/wiki/File:Natuurvriendelijke_oever_(31961696068).jpg
+  maker: Nanda Sluijsmans from Den Haag, Nederland
+  licentie: CC BY-SA 2.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/2.0
+- bestand: vormen/poel.jpg
+  onderwerp: Poel
+  titel: File:Kikkerpoel driehoek.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Kikkerpoel_driehoek.jpg
+  maker: Jelmer Bos
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: vormen/rietzoom.jpg
+  onderwerp: Rietzoom
+  titel: File:Langweerderwielen (Langwarder Wielen) in de mist. 01-04-2026. (d.j.b.) 08.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Langweerderwielen_(Langwarder_Wielen)_in_de_mist._01-04-2026._(d.j.b.)_08.jpg
+  maker: Dominicus Johannes Bergsma.
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: vormen/boomgroep.jpg
+  onderwerp: Boomgroep
+  titel: File:Grass field and clump of trees - geograph.org.uk - 6790586.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Grass_field_and_clump_of_trees_-_geograph.org.uk_-_6790586.jpg
+  maker: Jonathan Thacker
+  licentie: CC BY-SA 2.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/2.0
+- bestand: vormen/leiboom.jpg
+  onderwerp: Leiboom
+  titel: File:Schalkwijk GM Provincialeweg 48-48a Leilinde en Hek.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Schalkwijk_GM_Provincialeweg_48-48a_Leilinde_en_Hek.jpg
+  maker: HenkvD
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/quercus-robur.jpg
+  onderwerp: Zomereik (Quercus robur)
+  titel: File:Quercus robur.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Quercus_robur.jpg
+  maker: NickShaforostoff (uploader op Wikimedia Commons)
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/betula-pendula.jpg
+  onderwerp: Ruwe berk (Betula pendula)
+  titel: File:Betula pendula Finland.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Betula_pendula_Finland.jpg
+  maker: Percita at Flickr
+  licentie: CC BY-SA 2.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/2.0
+- bestand: soorten/corylus-avellana.jpg
+  onderwerp: Hazelaar (Corylus avellana)
+  titel: File:Corylus avellana.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Corylus_avellana.jpg
+  maker: Lemmikkipuu (uploader op Wikimedia Commons)
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/sorbus-aucuparia.jpg
+  onderwerp: Lijsterbes (Sorbus aucuparia)
+  titel: File:Rowan tree 20081002b.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Rowan_tree_20081002b.jpg
+  maker: Eeno11
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
+- bestand: soorten/frangula-alnus.jpg
+  onderwerp: Sporkehout (Frangula alnus)
+  titel: File:Frangula-alnus-fruits.JPG
+  bron: https://commons.wikimedia.org/wiki/File:Frangula-alnus-fruits.JPG
+  maker: Sten Porse
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
+- bestand: soorten/prunus-spinosa.jpg
+  onderwerp: Sleedoorn (Prunus spinosa)
+  titel: File:Closeup of blackthorn aka sloe aka prunus spinosa sweden 20050924.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg
+  maker: Martin Olsson (mnemo on en/sv wikipedia and commons, martin@minimum.se)
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/alnus-glutinosa.jpg
+  onderwerp: Zwarte els (Alnus glutinosa)
+  titel: File:20120904Alnus glutinosa01.jpg
+  bron: https://commons.wikimedia.org/wiki/File:20120904Alnus_glutinosa01.jpg
+  maker: AnRo0002
+  licentie: CC0
+  licentie_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+- bestand: soorten/viburnum-opulus.jpg
+  onderwerp: Gelderse roos (Viburnum opulus)
+  titel: File:Viburnum 01.JPG
+  bron: https://commons.wikimedia.org/wiki/File:Viburnum_01.JPG
+  maker: Lestat (Jan Mehlich)
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/salix-caprea.jpg
+  onderwerp: Boswilg (Salix caprea)
+  titel: File:Waterwilg (DSC 2539).jpg
+  bron: https://commons.wikimedia.org/wiki/File:Waterwilg_(DSC_2539).jpg
+  maker: Trougnouf (Benoit Brummer)
+  licentie: CC BY 4.0
+  licentie_url: https://creativecommons.org/licenses/by/4.0
+- bestand: soorten/sambucus-nigra.jpg
+  onderwerp: Gewone vlier (Sambucus nigra)
+  titel: File:Sambucus nigra 004.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Sambucus_nigra_004.jpg
+  maker: Willow
+  licentie: CC BY 2.5
+  licentie_url: https://creativecommons.org/licenses/by/2.5
+- bestand: soorten/crataegus-monogyna.jpg
+  onderwerp: Eenstijlige meidoorn (Crataegus monogyna)
+  titel: File:Hawthorn fruit.JPG
+  bron: https://commons.wikimedia.org/wiki/File:Hawthorn_fruit.JPG
+  maker: Elstro
+  licentie: CC BY 3.0
+  licentie_url: https://creativecommons.org/licenses/by/3.0
+- bestand: soorten/rosa-canina.jpg
+  onderwerp: Hondsroos (Rosa canina)
+  titel: File:Divlja ruza cvijet 270508.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Divlja_ruza_cvijet_270508.jpg
+  maker: Roberta F.
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
+- bestand: soorten/cornus-sanguinea.jpg
+  onderwerp: Rode kornoelje (Cornus sanguinea)
+  titel: File:Cornus sanguinea in May.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Cornus_sanguinea_in_May.jpg
+  maker: Ввласенко
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/euonymus-europaeus.jpg
+  onderwerp: Kardinaalsmuts (Euonymus europaeus)
+  titel: File:Euonymus europaeus 2024 G2.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Euonymus_europaeus_2024_G2.jpg
+  maker: George Chernilevsky
+  licentie: CC BY 4.0
+  licentie_url: https://creativecommons.org/licenses/by/4.0
+- bestand: soorten/carpinus-betulus.jpg
+  onderwerp: Haagbeuk (Carpinus betulus)
+  titel: File:Carpinus betulus - Hunsrück 001.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Carpinus_betulus_-_Hunsr%C3%BCck_001.jpg
+  maker: Willow
+  licentie: CC BY 2.5
+  licentie_url: https://creativecommons.org/licenses/by/2.5
+- bestand: soorten/fagus-sylvatica.jpg
+  onderwerp: Beuk (Fagus sylvatica)
+  titel: File:Fagus-sylvatica-cansiglio-forest-italy.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Fagus-sylvatica-cansiglio-forest-italy.jpg
+  maker: GooseCanada
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/acer-campestre.jpg
+  onderwerp: Veldesdoorn (Acer campestre)
+  titel: File:Acer campestre in Appennino2.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Acer_campestre_in_Appennino2.jpg
+  maker: Galloramenu
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
+- bestand: soorten/taxus-baccata.jpg
+  onderwerp: Taxus (Taxus baccata)
+  titel: File:Taxus baccata MHNT.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Taxus_baccata_MHNT.jpg
+  maker: Didier Descouens
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/ilex-aquifolium.jpg
+  onderwerp: Hulst (Ilex aquifolium)
+  titel: File:Ilex-aquifolium (Europaeische Stechpalme-1).jpg
+  bron: https://commons.wikimedia.org/wiki/File:Ilex-aquifolium_(Europaeische_Stechpalme-1).jpg
+  maker: Jürgen Howaldt
+  licentie: CC BY-SA 2.0 de
+  licentie_url: https://creativecommons.org/licenses/by-sa/2.0/de/deed.en
+- bestand: soorten/tilia-cordata.jpg
+  onderwerp: Winterlinde (Tilia cordata)
+  titel: File:Tilia-cordata2.JPG
+  bron: https://commons.wikimedia.org/wiki/File:Tilia-cordata2.JPG
+  maker: JoJan (uploader op Wikimedia Commons)
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/tilia-x-europaea.jpg
+  onderwerp: Hollandse linde (Tilia x europaea)
+  titel: File:Common limes, avenue.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Common_limes,_avenue.jpg
+  maker: Ptelea
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/ulmus-laevis.jpg
+  onderwerp: Fladderiep (Ulmus laevis)
+  titel: File:UlmusLaevis1+2.jpg
+  bron: https://commons.wikimedia.org/wiki/File:UlmusLaevis1%2B2.jpg
+  maker: Christian Fischer
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/prunus-avium.jpg
+  onderwerp: Zoete kers (Prunus avium)
+  titel: File:Prunus avium fruit.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Prunus_avium_fruit.jpg
+  maker: MPF
+  licentie: CC BY 2.5
+  licentie_url: https://creativecommons.org/licenses/by/2.5
+- bestand: soorten/juglans-regia.jpg
+  onderwerp: Walnoot (Juglans regia)
+  titel: File:Noyer centenaire en automne.JPG
+  bron: https://commons.wikimedia.org/wiki/File:Noyer_centenaire_en_automne.JPG
+  maker: Thesupermat
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
+- bestand: soorten/castanea-sativa.jpg
+  onderwerp: Tamme kastanje (Castanea sativa)
+  titel: File:Tamme kastanje.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Tamme_kastanje.jpg
+  maker: Amarant at Dutch Wikipedia
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/populus-nigra.jpg
+  onderwerp: Zwarte populier (Populus nigra)
+  titel: File:Populus nigra kz1.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Populus_nigra_kz1.jpg
+  maker: Kenraiz
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/malus-domestica.jpg
+  onderwerp: Appel (Malus domestica)
+  titel: File:Appelboomgaard.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Appelboomgaard.jpg
+  maker: Rasbak
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/pyrus-communis.jpg
+  onderwerp: Peer (Pyrus communis)
+  titel: File:Pears.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Pears.jpg
+  maker: Keith Weller
+  licentie: Public domain
+  licentie_url: ''
+- bestand: soorten/prunus-domestica.jpg
+  onderwerp: Pruim (Prunus domestica)
+  titel: File:Fruits Prunus domestica.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Fruits_Prunus_domestica.jpg
+  maker: YAMAMAYA
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
+- bestand: soorten/mespilus-germanica.jpg
+  onderwerp: Mispel (Mespilus germanica)
+  titel: File:Medlar pomes and leaves.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Medlar_pomes_and_leaves.jpg
+  maker: Solipsist~commonswiki (uploader op Wikimedia Commons)
+  licentie: CC BY-SA 2.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/2.0
+- bestand: soorten/cydonia-oblonga.jpg
+  onderwerp: Kweepeer (Cydonia oblonga)
+  titel: File:Quince Tree fruit. Cydonia oblonga Rosaceae (30291269278).jpg
+  bron: https://commons.wikimedia.org/wiki/File:Quince_Tree_fruit._Cydonia_oblonga_Rosaceae_(30291269278).jpg
+  maker: gailhampshire from Cradley, Malvern, U.K
+  licentie: CC BY 2.0
+  licentie_url: https://creativecommons.org/licenses/by/2.0
+- bestand: soorten/salix-alba.jpg
+  onderwerp: Schietwilg (Salix alba)
+  titel: File:Salix alba leaves.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Salix_alba_leaves.jpg
+  maker: MPF
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/salix-fragilis.jpg
+  onderwerp: Kraakwilg (Salix fragilis)
+  titel: File:Salix fragilis 003.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Salix_fragilis_003.jpg
+  maker: Willow
+  licentie: CC BY 2.5
+  licentie_url: https://creativecommons.org/licenses/by/2.5
+- bestand: soorten/fraxinus-excelsior.jpg
+  onderwerp: Gewone es (Fraxinus excelsior)
+  titel: File:Fraxinus excelsior.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Fraxinus_excelsior.jpg
+  maker: No machine-readable author provided. MPF assumed (based on copyright claims).
+  licentie: CC BY 2.5
+  licentie_url: https://creativecommons.org/licenses/by/2.5
+- bestand: soorten/ulmus-minor.jpg
+  onderwerp: Gladde iep (Ulmus minor)
+  titel: File:Elm leaves (Ulmus minor).jpg
+  bron: https://commons.wikimedia.org/wiki/File:Elm_leaves_(Ulmus_minor).jpg
+  maker: Daniel Capilla
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/salix-viminalis.jpg
+  onderwerp: Katwilg (Salix viminalis)
+  titel: File:Salix-viminalis.JPG
+  bron: https://commons.wikimedia.org/wiki/File:Salix-viminalis.JPG
+  maker: Dcoetzee (uploader op Wikimedia Commons)
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/salix-triandra.jpg
+  onderwerp: Amandelwilg (Salix triandra)
+  titel: File:Salix triandra female flower.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Salix_triandra_female_flower.jpg
+  maker: BCB
+  licentie: Public domain
+  licentie_url: ''
+- bestand: soorten/salix-purpurea.jpg
+  onderwerp: Bittere wilg (Salix purpurea)
+  titel: File:Salix purpurea 003.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Salix_purpurea_003.jpg
+  maker: Willow
+  licentie: CC BY-SA 2.5
+  licentie_url: https://creativecommons.org/licenses/by-sa/2.5
+- bestand: soorten/salix-cinerea.jpg
+  onderwerp: Grauwe wilg (Salix cinerea)
+  titel: File:Salix cinerea Habitus in spring Germany.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Salix_cinerea_Habitus_in_spring_Germany.jpg
+  maker: BCB
+  licentie: Public domain
+  licentie_url: ''
+- bestand: soorten/prunus-padus.jpg
+  onderwerp: Vogelkers (Prunus padus)
+  titel: File:Vogelkers bloesem.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Vogelkers_bloesem.jpg
+  maker: Rasbak
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/rosa-rubiginosa.jpg
+  onderwerp: Egelantier (Rosa rubiginosa)
+  titel: File:Wild Rosa rubiginosa.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Wild_Rosa_rubiginosa.jpg
+  maker: Dontreya
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/deschampsia-cespitosa.jpg
+  onderwerp: Ruwe smele (Deschampsia cespitosa)
+  titel: File:DeschampsiaCesp.jpg
+  bron: https://commons.wikimedia.org/wiki/File:DeschampsiaCesp.jpg
+  maker: Christian Fischer
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
+- bestand: soorten/molinia-caerulea.jpg
+  onderwerp: Pijpenstrootje (Molinia caerulea)
+  titel: File:Molinia caerulea kz05.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Molinia_caerulea_kz05.jpg
+  maker: Krzysztof Ziarnek, Kenraiz
+  licentie: CC BY-SA 4.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/4.0
+- bestand: soorten/cornus-mas.jpg
+  onderwerp: Gele kornoelje (Cornus mas)
+  titel: File:CornusMas Fruits 01.jpg
+  bron: https://commons.wikimedia.org/wiki/File:CornusMas_Fruits_01.jpg
+  maker: B.navez
+  licentie: CC BY-SA 3.0
+  licentie_url: http://creativecommons.org/licenses/by-sa/3.0/
+- bestand: soorten/viburnum-lantana.jpg
+  onderwerp: Wollige sneeuwbal (Viburnum lantana)
+  titel: File:Viburnum lantana a1.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Viburnum_lantana_a1.jpg
+  maker: Opioła Jerzy
+  licentie: CC BY 2.5
+  licentie_url: https://creativecommons.org/licenses/by/2.5
+- bestand: soorten/crataegus-laevigata.jpg
+  onderwerp: Tweestijlige meidoorn (Crataegus laevigata)
+  titel: File:Crataegus laevigata-flowers.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Crataegus_laevigata-flowers.jpg
+  maker: Sten Porse
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
+- bestand: soorten/salix-aurita.jpg
+  onderwerp: Geoorde wilg (Salix aurita)
+  titel: File:Salix aurita 007.jpg
+  bron: https://commons.wikimedia.org/wiki/File:Salix_aurita_007.jpg
+  maker: Willow
+  licentie: CC BY 2.5
+  licentie_url: https://creativecommons.org/licenses/by/2.5
+- bestand: soorten/tilia-platyphyllos.jpg
+  onderwerp: Zomerlinde (Tilia platyphyllos)
+  titel: File:Lípa u Horního Záblatí v roce 2011 (1).JPG
+  bron: https://commons.wikimedia.org/wiki/File:L%C3%ADpa_u_Horn%C3%ADho_Z%C3%A1blat%C3%AD_v_roce_2011_(1).JPG
+  maker: Chmee2
+  licentie: CC BY-SA 3.0
+  licentie_url: https://creativecommons.org/licenses/by-sa/3.0
